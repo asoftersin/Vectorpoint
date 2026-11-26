@@ -2734,9 +2734,9 @@ html.is-booking { overflow: hidden; }
 @media (max-width: 560px) {
   .hero__lead-more { display: none; }
   .prompt { gap: 10px; }
-  .prompt__box { flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 6px 6px 16px; }
-  .prompt__input { padding: 10px 8px 4px 0; min-height: 52px; font-size: 1rem; }
-  .prompt__send { justify-content: center; margin-left: -10px; min-height: 48px; }
+  .prompt__box { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 12px 12px 16px; }
+  .prompt__input { padding: 4px 4px 0 0; min-height: 52px; font-size: 1rem; }
+  .prompt__send { align-self: flex-end; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: .88rem; }
   /* Chipsen på en rad som går att svepa, så hjälten inte växer. */
   .prompt__chips {
     flex-wrap: nowrap;
@@ -2814,4 +2814,40 @@ html.is-booking { overflow: hidden; }
 @media (max-width: 760px) {
   .journey__inner { flex-direction: column; }
   .journey__title { flex: none; }
+}
+
+/* Mobil: ansiktet ska synas utan att man scrollar. Porträttet flyttas upp mellan rubriken och ingressen. */
+@media (max-width: 560px) {
+  .hero { padding-top: 92px; }
+  .hero__frame { gap: 18px; }
+  .hero__main { display: contents; }
+  .hero__eyebrow { order: 1; }
+  .hero__eyebrow-more { display: none; }
+  .hero__title { order: 2; }
+  .hero .founder { order: 3; max-width: none; width: 100%; margin: 10px 0 -4px; border: 0; border-radius: 0; }
+  .hero .founder .founder__stage { aspect-ratio: auto; display: flex; justify-content: center; }
+  .hero .founder .founder__photo {
+    position: relative; width: 76%; height: auto; transform: translateX(-5%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 98%);
+    mask-composite: intersect;
+  }
+  .hero .founder .founder__word { font-size: 31cqw; top: 44%; color: #d9d0bf; }
+  .hero__lead { order: 4; }
+  .prompt { order: 5; }
+  .hero__prompt-note { order: 6; margin-top: -8px; }
+  .hero__alt { order: 7; }
+  .hero__facts { order: 8; }
+  .hero .clients { order: 9; margin-top: 10px; }
+}
+
+/* Om-sektionen i samma stil som heron: utklipp framför efternamnet. */
+.about__photo--cut { position: relative; background: var(--bg-alt); container-type: inline-size; display: flex; align-items: flex-end; justify-content: center; }
+.about__word { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-family: var(--font-body); font-weight: 800; font-size: 31cqw; line-height: .8; letter-spacing: -.06em; color: #d9d0bf; white-space: nowrap; pointer-events: none; }
+.about__photo--cut img { position: relative; width: 100%; height: auto; object-fit: contain; }
+
+/* Mobil: kortare väg till logotyperna. Löftena och notisen finns kvar längre ner och på dator. */
+@media (max-width: 560px) {
+  .hero__facts, .hero__prompt-note { display: none; }
 }
