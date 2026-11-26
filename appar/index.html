@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Apps: gör om det Claude bygger till en riktig app · Vectorpoint</title>
+  <meta name="description" content="Be Claude bygga ett litet program och installera det som en app på din Mac eller Windows-dator. Fem steg, en prompt att kopiera och vad du ska tänka på med behörigheterna.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Claude Apps: gör om det Claude bygger till en riktig app">
+  <meta property="og:description" content="Be Claude bygga ett litet program och installera det som en app på din Mac eller Windows-dator. Fem steg, en prompt att kopiera och vad du ska tänka på med behörigheterna.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/appar/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/appar/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="appar-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="appar-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guide · Claude Apps</p>
+      <h1>Installera det Claude bygger som en app</h1>
+      <p class="lead">Allt Claude bygger åt dig i en chatt kan nu bli en riktig app på datorn, med eget fönster och egen ikon. Så här gör du, från första prompten till appen i Docken.</p>
+      <p class="note">Gör det i <strong>Claude Desktop</strong> på Mac eller Windows, version 6.28899.0 eller senare. Funktionen är i beta och rullas ut på alla planer, även gratisplanen. Den finns inte på webben, i mobilen eller på Linux.</p>
+
+      <ol class="steps">
+        <li>
+          <h2>Uppdatera Claude Desktop</h2>
+          <p>Öppna Claude-appen på datorn och kolla att du har version 6.28899.0 eller senare. Har du inte appen, ladda ner den från claude.ai/download.</p>
+        </li>
+
+        <li>
+          <h2>Be Claude bygga appen</h2>
+          <p>Starta en ny chatt och beskriv vad du vill ha. Samma exempel som i videon:</p>
+          <div class="copy"><pre>Gör en Pomodoro-timer som bor i menyraden. 25 minuters fokus, 5 minuters paus, och en notis när tiden är slut.</pre><button type="button" data-goatcounter-click="appar-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Installera den som app</h2>
+          <p>Öppna det Claude byggt i huvudfönstret. Klicka på titeln högst upp eller högerklicka på det, välj <span class="path">Install as app</span> och bekräfta med <span class="path">Install</span>.</p>
+        </li>
+
+        <li>
+          <h2>Öppna appen</h2>
+          <p><strong>Mac:</strong> appen ligger i mappen <span class="path">Claude Apps</span> under Program och syns i Spotlight. Vill du ha den i Docken, högerklicka på ikonen och välj <span class="path">Options</span> → <span class="path">Keep in Dock</span>. <strong>Windows:</strong> öppna den från Start-menyn, mappen <span class="path">Claude Apps</span>, eller från genvägen på skrivbordet.</p>
+        </li>
+
+        <li>
+          <h2>Ge den bara de behörigheter den behöver</h2>
+          <p>Appen kan be om att få skicka notiser, svara på kortkommandon, ligga ovanpå andra fönster och visa en ikon i menyraden. Den kan också be om <strong>full åtkomst</strong> till datorn: köra program och läsa, ändra eller radera dina filer utan att fråga varje gång. En timer behöver bara notiser.</p>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>En sak att hålla koll på.</strong> Anthropic granskar inte apparna innan du installerar dem. Ge därför bara full åtkomst till appar du själv har byggt eller litar på. På Team- och Enterprise-konton bestämmer administratören om funktionen och full åtkomst är påslagna.</div>
+
+      <section class="cta">
+        <h3>Fler AI-nyheter du kan använda direkt</h3>
+        <p>Jag visar nya AI-verktyg varje vecka och hur du använder dem på jobbet.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="appar-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni ha hjälp att få AI att göra nytta på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="appar-boka">Boka 15 minuter med mig</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
