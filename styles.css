@@ -2513,8 +2513,8 @@ html.is-booking { overflow: hidden; }
 }
 .hero .founder__photo {
   grid-column: 1; grid-row: auto;
-  width: 100%; height: 210px; aspect-ratio: auto;
-  border-radius: 12px; object-position: 50% 28%;
+  width: 100%; height: auto; aspect-ratio: 4 / 5;
+  border-radius: 12px; object-position: 50% 30%;
   filter: none; margin-bottom: 16px;
 }
 .hero .founder__body { display: contents; }
@@ -2755,3 +2755,63 @@ html.is-booking { overflow: hidden; }
   .prompt__dot { animation: none; }
 }
 
+
+.points--build { margin-top: 8px; }
+
+/* Grundaren i hero (storyboard 09): stort utklippt porträtt framför efternamnet, stående på linjen ovanför tidigare arbeten. */
+.hero__main { position: relative; z-index: 2; }
+.hero .founder {
+  display: block; align-self: stretch; position: relative; z-index: 1; padding: 0; margin: 0 0 -28px;
+  background: transparent; border: 0; box-shadow: none; overflow: visible; container-type: size; min-height: 420px;
+}
+.founder__stage { position: absolute; inset: 0; }
+.founder__word {
+  position: absolute; right: -4%; top: 33%; z-index: 0;
+  font-family: var(--font-body); font-weight: 800; font-size: 36cqh; line-height: .8;
+  letter-spacing: -.06em; color: #dcd4c5; white-space: nowrap; user-select: none; pointer-events: none;
+}
+.hero .founder__photo {
+  position: absolute; right: 0; bottom: 0; z-index: 1; display: block; height: 86%; width: auto; max-width: none;
+  aspect-ratio: 640 / 650; margin: 0; border-radius: 0; object-fit: cover; background: none; filter: none;
+}
+.hero .clients { margin-top: 28px; position: relative; z-index: 2; }
+@media (min-width: 1000px) {
+  .hero__frame { grid-template-columns: minmax(0, 660px) 460px; gap: 0 32px; justify-content: space-between; }
+}
+@media (max-width: 999px) {
+  .hero .founder { container-type: inline-size; min-height: 0; max-width: 420px; width: 100%; margin: 24px auto -28px; justify-self: center; }
+  .founder__stage { position: relative; inset: auto; aspect-ratio: 640 / 650; }
+  .hero .founder__photo { width: 100%; height: auto; }
+  .founder__word { font-size: 36cqw; right: 50%; transform: translateX(50%); top: 40%; }
+}
+
+/* Kompakt tidslinje i hero: de tolv åren som en rad med punkter. */
+.hero__timeline {
+  list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 12px;
+  margin: 0; padding: 0; position: relative; flex: 1;
+}
+.hero__timeline::before { content: ""; position: absolute; left: 4px; right: 0; top: 4px; height: 2px; background: var(--line); }
+.hero__timeline li { position: relative; padding-top: 18px; font-size: .78rem; line-height: 1.35; color: var(--text-dim); }
+.hero__timeline li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); box-sizing: border-box;
+}
+.hero__timeline li.is-now::before { background: var(--accent); }
+.hero__timeline li.is-now { color: var(--text); font-weight: 600; }
+.hero__timeline b { display: block; font-family: var(--font-mono); font-size: .78rem; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+@media (max-width: 560px) {
+  .hero__timeline { grid-template-columns: 1fr; gap: 8px; }
+  .hero__timeline::before { left: 4px; right: auto; top: 4px; bottom: 4px; width: 2px; height: auto; }
+  .hero__timeline li { padding: 0 0 0 22px; }
+  .hero__timeline li::before { top: 4px; }
+  .hero__timeline::before { background: var(--line-strong); }
+  .hero__timeline b { display: inline-block; width: 3.4em; margin: 0; }
+}
+
+.journey { padding: 28px var(--pad-x); border-bottom: 1px solid var(--line); background: var(--bg); }
+.journey__inner { max-width: 1256px; margin: 0 auto; display: flex; align-items: flex-start; gap: 24px 48px; }
+.journey__title { flex: 0 0 200px; font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+@media (max-width: 760px) {
+  .journey__inner { flex-direction: column; }
+  .journey__title { flex: none; }
+}

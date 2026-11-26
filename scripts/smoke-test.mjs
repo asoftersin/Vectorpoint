@@ -6,6 +6,7 @@ const requiredFiles = [
   "styles.css",
   "script.js",
   "assets/johan-portrait.jpg",
+  "assets/johan-cutout.webp",
   "assets/brand/vectorpoint-logo.svg",
   "assets/brand/vectorpoint-logo-white.svg",
   "assets/og-image.png",
@@ -40,10 +41,9 @@ const checks = [
     html.includes("<title>Vectorpoint — Från AI-idé till mätbar effekt</title>") && html.includes("från idé till mätbar effekt.</p>")],
   ["examples are progressively enhanced tabs", html.includes('id="exampleTabs" role="tablist"') && html.includes('aria-controls="work-report"') && js.includes('panel.setAttribute("role", "tabpanel")') && css.includes("[hidden] { display: none !important; }")],
   ["prototype offer outside every panel", html.indexOf('id="prototype"') > html.indexOf('id="demoReport"') && html.includes("Fast pris och omfattning bestäms före start.")],
-  ["founder and direct contact details in hero", (() => {
+  ["founder portrait in hero", (() => {
     const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf("</section>", html.indexOf('<section class="hero"')));
-    return hero.includes('class="founder"') && hero.includes('src="assets/johan-portrait.jpg" alt="Johan Studt"') &&
-      hero.includes('href="mailto:johan@vectorpoint.se"') && hero.includes("https://www.linkedin.com/in/johan-studt/") &&
+    return hero.includes('class="founder"') && hero.includes('src="assets/johan-cutout.webp" alt="Johan Studt"') &&
       hero.includes("Vector Point AB") && hero.indexOf('id="heroCta"') < hero.indexOf('class="founder"');
   })()],
   ["previous work sits in the hero with local assets", (() => {
@@ -93,7 +93,7 @@ const checks = [
   ["trust points cover control and ownership", !html.includes('id="principles"') && html.includes("Säkerhet och kontroll") && html.includes("Ni äger lösningen")],
   ["faq accordion", html.includes('class="faq__item"') && html.includes("<details")],
   ["no background video left behind", !html.includes("heroVideo") && !js.includes("heroVideo") && !css.includes(".hero__video") && !existsSync("assets/hero-bg.mp4") &&
-    html.includes('<link rel="preload" as="image" href="assets/johan-portrait.jpg"')],
+    html.includes('<link rel="preload" as="image" href="assets/johan-cutout.webp"')],
   ["header CTA yields to the hero booking button", js.includes('nav.classList.toggle("is-hero-cta"') && js.includes('document.getElementById("heroCta")') && css.includes(".nav.is-hero-cta .nav__cta {") && !html.includes("is-hero-cta")],
   ["no external js deps", !html.includes("cdn.jsdelivr.net")],
   ["fonts", html.includes("family=Geist+Mono") && html.includes("family=Inter") && !html.includes("Gasoek") && !css.includes("Gasoek")],
@@ -146,7 +146,12 @@ const checks = [
   ["pipeline includes agentic QA pod", html.includes('id="node4-k3"') && html.includes('id="wire4-t2"') && js.includes('wire: "wire4-t2"') && html.includes("AGENTISK QA")],
   ["pipeline caption returns to intro between loops", js.includes("introCaption") && js.includes("caption.textContent = introCaption")],
   ["step rail collapses on stacked layout", css.includes(".demo-steps__item.is-active p { display: block; }") && css.includes(".demo-steps__item p { display: block; }")],
-  ["difference points list", html.split('class="point"').length === 5 && css.includes(".points {")],
+  ["difference points list", html.slice(html.indexOf('id="difference"')).split('class="point"').length === 5 && css.includes(".points {")],
+  ["build section shows the development life cycle before the examples", html.indexOf('id="build"') > html.indexOf('id="services"') && html.indexOf('id="build"') < html.indexOf('id="work"') && html.slice(html.indexOf('id="build"'), html.indexOf('id="work"')).split('class="point"').length === 5],
+  ["founder background and STUDT portrait visible in the hero", (() => {
+    const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf("</section>", html.indexOf('<section class="hero"')));
+    return hero.includes('class="founder__word"') && hero.includes("12+ år") && existsSync("assets/johan-cutout.webp");
+  })()],
   ["tighter page rhythm", css.includes("padding: clamp(56px, 7vw, 96px) var(--pad-x)") && css.includes("min-height: min(780px, 100svh)")],
   ["mobile nav keeps booking cta", !css.includes(".nav__links, .nav__cta { display: none; }") && css.includes(".nav__cta { margin-left: auto;")],
   ["hero drops redundant meta, scroll cue and fictional preview", !html.includes("hero__meta") && !html.includes("heroCue") && !css.includes("cueTick") && !js.includes("heroCue") && !html.includes("hero-peek") && !css.includes("hero-peek")],
@@ -166,6 +171,10 @@ const checks = [
   ["hero prompt and direct booking route", (() => {
     const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('id="services"'));
     return hero.includes('id="heroCta"') && hero.includes('id="heroAsk"') && hero.includes('name="notes"');
+  })()],
+  ["the twelve years sit as a timeline right under the hero", (() => {
+    const j = html.indexOf('<section class="journey"');
+    return j > html.indexOf('<section class="hero"') && j < html.indexOf('id="services"') && html.slice(j, html.indexOf("</section>", j)).includes("Developer of the Year");
   })()],
   ["retired conversion widgets are removed", ["ai-kollen", "kostnad", "driftPanel", "brief", "memo", "pilotPlan", "launchFilm"].every(id => !html.includes(`id="${id}"`))],
   ["technical depth and contact writing are optional", html.includes('<details class="delivery" id="difference">') && html.includes('<details class="contact__optional">')],

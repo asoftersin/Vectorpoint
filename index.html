@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/johan-portrait.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/johan-cutout.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -101,6 +101,7 @@
       </a>
       <nav class="nav__links" aria-label="Huvudmeny">
         <a href="#services">Uppdrag</a>
+        <a href="#build">Så bygger vi</a>
         <a href="#work">Exempel</a>
         <a href="#approach">Börja här</a>
         <a href="#about">Om</a>
@@ -113,6 +114,7 @@
     </div>
     <nav class="nav__mobile" id="mobileNav" aria-label="Mobilmeny">
       <a href="#services">Uppdrag</a>
+      <a href="#build">Så bygger vi</a>
       <a href="#work">Exempel</a>
       <a href="#approach">Börja här</a>
       <a href="#about">Om</a>
@@ -127,7 +129,7 @@
     <section class="hero" id="hero">
       <div class="hero__frame">
         <div class="hero__main">
-          <p class="hero__eyebrow">AI-utveckling för stora organisationer</p>
+          <p class="hero__eyebrow">AI byggd som riktig mjukvara · 12+ år i mjukvaruutveckling och QA</p>
           <h1 class="hero__title" data-reveal><span class="hero__line">AI som fungerar i drift.</span> <span class="hero__line">Inte bara i en demo.</span></h1>
           <p class="hero__lead" data-reveal>Vi hjälper stora organisationer att lösa verkliga problem med AI, från säkra AI-miljöer till avlastning för support och automatiserade flöden på er egen data.<span class="hero__lead-more"><br>Vi enas om vad som ska bli bättre innan vi bygger, och mäter det efteråt.</span></p>
           <form class="prompt" id="heroAsk" action="https://cal.com/johan-studt/15min" method="get" target="_blank" rel="noreferrer" data-reveal>
@@ -152,17 +154,10 @@
             <li>Testat innan det når er</li>
           </ul>
         </div>
-        <aside class="founder" aria-labelledby="founderName" data-reveal>
-          <img class="founder__photo" src="assets/johan-portrait.jpg" alt="Johan Studt" width="800" height="1000" fetchpriority="high">
-          <div class="founder__body">
-            <p class="founder__name" id="founderName">Johan Studt</p>
-            <p class="founder__role">Grundare, Vector Point AB<br>Göteborg</p>
-            <p class="founder__quote">Det är mig du pratar med. Jag bygger lösningarna och testar dem innan de når er.</p>
-            <p class="founder__links">
-              <a href="mailto:johan@vectorpoint.se" data-goatcounter-click="contact-email-hero">johan@vectorpoint.se</a>
-              <a href="https://www.linkedin.com/in/johan-studt/" target="_blank" rel="noreferrer" data-goatcounter-click="contact-linkedin-hero">LinkedIn</a>
-              <a href="#about">Om Johan</a>
-            </p>
+        <aside class="founder" aria-label="Johan Studt, grundare av Vector Point AB" data-reveal>
+          <div class="founder__stage">
+            <span class="founder__word" aria-hidden="true">STUDT</span>
+            <img class="founder__photo" src="assets/johan-cutout.webp" alt="Johan Studt" width="640" height="650" fetchpriority="high">
           </div>
         </aside>
         <!-- TIDIGARE ARBETEN: bara namn och logotyper som Johan uttryckligen har sagt får visas -->
@@ -174,6 +169,20 @@
             <li><img class="clients__logo clients__logo--chalmers" src="assets/clients/chalmers.png" alt="Chalmers" width="224" height="224"></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- TIDSLINJE: de tolv åren i mjukvaruutveckling och kvalitetssäkring, direkt under heron -->
+    <section class="journey" aria-labelledby="journeyTitle">
+      <div class="journey__inner">
+        <h2 class="journey__title" id="journeyTitle">12+ år i mjukvaruutveckling och kvalitetssäkring</h2>
+        <ol class="hero__timeline" data-reveal>
+          <li><b>2013</b><span>Chalmers, testautomation</span></li>
+          <li><b>2017</b><span>Testledare, Chalmers</span></li>
+          <li><b>2021</b><span>Stratsys, QA och AI-system</span></li>
+          <li><b>2024</b><span>Developer of the Year, Stratsys</span></li>
+          <li class="is-now"><b>2026</b><span>Vector Point</span></li>
+        </ol>
       </div>
     </section>
 
@@ -203,6 +212,21 @@
           <a class="service__next" href="#work-report">Se en rapport byggas automatiskt <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </article>
       </div>
+    </section>
+
+    <!-- SÅ BYGGER VI: livscykeln som skiljer riktig mjukvara från en demo -->
+    <section class="section" id="build">
+      <div class="section__head">
+        <p class="eyebrow" data-reveal>SÅ BYGGER VI</p>
+        <h2 data-reveal="blur">Som riktig mjukvara, inte som en prompt.</h2>
+        <p class="section__sub" data-reveal>Att få AI att svara rätt i en demo är lätt. Att få det att fungera varje dag, på er data och i era system, är mjukvaruutveckling. Det har vi gjort i mer än tolv år.</p>
+      </div>
+      <ul class="points points--build" data-reveal>
+        <li class="point"><h3>1. Krav och mätetal först</h3><p>Vi skriver ner vad som ska bli bättre, hur det mäts och vad som måste granskas av en människa, innan första raden kod.</p></li>
+        <li class="point"><h3>2. Tester på varje ändring</h3><p>Automatiska tester med riktiga anrop mot riktiga system körs på varje pull request. Det som går rött når aldrig er.</p></li>
+        <li class="point"><h3>3. Kodgranskning och CI/CD</h3><p>Versionshantering, granskning och en pipeline som bygger, testar och levererar. Samma rutiner som i ett produktbolag.</p></li>
+        <li class="point"><h3>4. Drift och överlämning</h3><p>Loggning, övervakning och dokumentation, i er egen miljö. Ni äger koden och kan förvalta den utan oss.</p></li>
+      </ul>
     </section>
 
     <!-- EXEMPEL: tre uppspelande exempel på lösningar som byggts på riktigt -->
@@ -378,7 +402,7 @@
       <ul class="points" data-reveal>
         <li class="point"><h3>Säkerhet och kontroll</h3><p>Behörigheter, loggning och spårbarhet från dag ett. Ni godkänner vilka data och tjänster som används, inklusive externa AI-tjänster.</p></li>
         <li class="point"><h3>Era system, er plattform</h3><p>Vi bygger i det ni redan har, till exempel Microsoft 365, Azure och era ärende- och CRM-system.</p></li>
-        <li class="point"><h3>Testat som programvara</h3><p>Varje ändring testas innan den släpps, med riktiga anrop mot riktiga system. Det kommer från mer än tio år inom testautomation.</p></li>
+        <li class="point"><h3>Testat som programvara</h3><p>Varje ändring testas innan den släpps, med riktiga anrop mot riktiga system. Det kommer från mer än tolv år inom mjukvaruutveckling och kvalitetssäkring.</p></li>
         <li class="point"><h3>Ni äger lösningen</h3><p>Ingen inlåsning. Koden, dokumentationen och kunskapen stannar hos er.</p></li>
       </ul>
       <div class="tools-block" id="tools">
@@ -553,11 +577,13 @@
         <div class="about__text">
           <h3>Johan Studt</h3>
           <p class="about__role">Grundare, Vector Point AB</p>
-          <p>Jag bygger AI-lösningar som ska fungera i drift, inte bara i en demo. Efter mer än tio år inom testautomation vet jag att det som inte testas går sönder, alltid vid fel tillfälle. Därför testas allt jag bygger innan det når er.</p>
+          <p>Jag bygger AI-lösningar som ska fungera i drift, inte bara i en demo. Jag har arbetat med mjukvaruutveckling och kvalitetssäkring i mer än tolv år, på Chalmers och Stratsys, från testautomation med Selenium och Playwright till agentbaserade AI-flöden i drift. På Stratsys utsågs jag till Developer of the Year 2024/2025.</p>
+          <p>Erfarenheten säger att det som inte testas går sönder, alltid vid fel tillfälle. Därför byggs och testas allt jag levererar som riktig mjukvara.</p>
           <p>Du pratar med mig från första samtalet, utan mellanhänder. På Instagram gör jag korta filmer om AI och teknik för företag.</p>
           <ul class="about__facts" aria-label="Bakgrund">
-            <li>10+ år testautomation</li>
-            <li>AI sedan 2023</li>
+            <li>12+ år mjukvaruutveckling &amp; QA</li>
+            <li>Developer of the Year 2024/25</li>
+            <li>Azure AI Engineer</li>
             <li>ISTQB</li>
             <li>Göteborg</li>
           </ul>
