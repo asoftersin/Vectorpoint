@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gör din stad till ett 3D-bilspel med Google AI Studio och Google Maps · Vectorpoint</title>
+  <meta name="description" content="Bygg ett 3D-bilspel på riktiga gator med Google AI Studio, Gemini och Google Maps fotorealistiska 3D-karta. Prompten och rättningarna att kopiera, utan en rad kod.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Gör din stad till ett 3D-bilspel med Google AI Studio och Google Maps">
+  <meta property="og:description" content="Bygg ett 3D-bilspel på riktiga gator med Google AI Studio, Gemini och Google Maps fotorealistiska 3D-karta. Prompten och rättningarna att kopiera, utan en rad kod.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/spel/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/spel/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="spel-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="spel-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guide · Google AI Studio + Google Maps</p>
+      <h1>Din stad som bilspel</h1>
+      <p class="lead">Så byggde jag bilspelet i Göteborg: en prompt i Google AI Studio, Gemini skriver koden och staden kommer från Google Maps i 3D. Här är prompten och de två rättningar jag behövde.</p>
+      <p class="note">Gör det på datorn i Chrome, inloggad med ett Google-konto. Fotorealistisk 3D finns inte i alla städer, och jag har bara testat Göteborg.</p>
+
+      <ol class="steps">
+        <li>
+          <h2>Öppna Google AI Studio</h2>
+          <p>Gå till <span class="path">aistudio.google.com</span>. På startsidan <span class="path">Build your ideas with Gemini</span> finns rutan där du skriver vad du vill bygga.</p>
+        </li>
+
+        <li>
+          <h2>Klistra in prompten</h2>
+          <p>Det här är prompten jag använde. Byt <strong>Gothenburg</strong>, <strong>Götaplatsen</strong>, <strong>Feskekörka</strong>, <strong>Skansen Kronan</strong> och <strong>Liseberg</strong> mot din stad och dina platser:</p>
+          <div class="copy"><pre>Build a 3D driving game set in Gothenburg using Google Maps photorealistic 3D. I drive a car with the arrow keys along the real streets, with a chase camera behind the car. Start at Götaplatsen and race against a timer to Feskekörka, Skansen Kronan and Liseberg. Show speed, time, an arrow to the next checkpoint and a small minimap.</pre><button type="button" data-goatcounter-click="spel-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Slå på Google Maps</h2>
+          <p>När rutan <span class="path">Enable Google Maps Platform</span> dyker upp, slå på den. AI Studio skapar en demonyckel åt dig, utan kontokort. Den ger 100 anrop per funktion och dag, så ladda inte om i onödan. Sen bygger Gemini spelet, hos mig tog det åtta minuter.</p>
+        </li>
+
+        <li>
+          <h2>Om bilen inte syns</h2>
+          <p>I min första version syntes ingen bil och kameran låg för lågt. Skriv det här i chatten bredvid spelet:</p>
+          <div class="copy"><pre>The car is not visible. Always show a large, bright red sports car in the centre of the lower half of the screen (if the 3D model fails to load, draw it as an overlay that tilts when steering). Move the chase camera higher and further back so the photorealistic buildings look sharp and the camera never goes inside buildings or trees. Make the route line and checkpoints big and glowing.</pre><button type="button" data-goatcounter-click="spel-kopiera-4">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Om bilen ser ut att flyga</h2>
+          <p>Efter första rättningen låg bilen platt ovanpå kartan och körde över taken. Den här rättningen satte bilen på marken och låste den till vägen:</p>
+          <div class="copy"><pre>The car looks like it is flying: it is a flat overlay and drives over roofs and water. Make it feel like real driving. 1) Render the car as a real 3D model inside the 3D map, clamped to the ground, rotating with the heading, with a soft shadow, and remove the screen overlay. 2) Keep the car on real roads: snap its position to the road geometry from the Routes API, steer left and right only within the road width, and follow the street through corners and intersections. It must never cross buildings or water. 3) Use a low chase camera close behind the car, about 40 to 60 m range and tilt around 65 to 70, smoothly following the road. If buildings would block the view, raise the camera slightly instead of going through them. 4) Add a strong sense of speed: smooth acceleration and slight camera pull-back at high speed.</pre><button type="button" data-goatcounter-click="spel-kopiera-5">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Kör</h2>
+          <p>Styr med piltangenterna. Mellanslag ger sladd. Klockan går tills du är i mål.</p>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>Bra att veta.</strong> Demonyckeln är till för att testa och bygga prototyper, inte för en app som många ska använda. Vill du publicera spelet på riktigt behöver du ett eget betalkonto i Google Cloud.</div>
+
+      <section class="cta">
+        <h3>Fler AI-byggen du kan göra själv</h3>
+        <p>Jag visar nya AI-verktyg varje vecka och hur du använder dem på riktigt.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="spel-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni ha hjälp att få AI att göra nytta på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="spel-boka">Boka 15 minuter med mig</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
