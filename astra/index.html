@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fem prompter att testa GPT-6.2 Astra med i ChatGPT · Vectorpoint</title>
+  <meta name="description" content="Fem prompter att klistra in i ChatGPT för att testa OpenAI:s GPT-6.2 Astra: 3D-spel, presentation, kalkylark och mer.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Fem prompter att testa GPT-6.2 Astra med i ChatGPT">
+  <meta property="og:description" content="Fem prompter att klistra in i ChatGPT för att testa OpenAI:s GPT-6.2 Astra: 3D-spel, presentation, kalkylark och mer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/astra/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/astra/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="astra-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="astra-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guide · ChatGPT GPT-6.2 Astra</p>
+      <h1>Testa Astra</h1>
+      <p class="lead">Fem prompter att klistra in. De är skrivna efter det OpenAI visade i lanseringen 17 november 2026.</p>
+      <p class="note">Klicka på modellnamnet högst upp i ChatGPT och välj <span class="path">GPT-6.2 Astra</span>. Det krävs Plus eller högre, gratiskontot har inte modellen.</p>
+
+      <ol class="steps">
+        <li>
+          <h2>Ett racingspel i 3D</h2>
+          <p>Prompten från reelen:</p>
+          <div class="copy"><pre>Bygg ett racingspel i 3D som går att spela direkt här i webbläsaren. Jag styr ett futuristiskt fordon med piltangenterna, banan slingrar sig genom en stad på natten med neonljus, och det finns tre motståndare och ett varvräknare med tid. Visa spelet så att jag kan spela det. När du är klar, skriv en kort lista över allt du inte kunde göra eller fick gissa på.</pre><button type="button" data-goatcounter-click="astra-kopiera-1">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Ett flipperspel</h2>
+          <p>Samma idé, annat spel:</p>
+          <div class="copy"><pre>Bygg ett flipperspel i 3D som går att spela direkt här i webbläsaren, med vänster och höger piltangent för flipprarna, poängräknare och tre bollar. Visa spelet så att jag kan spela det. När du är klar, skriv en kort lista över allt du inte kunde göra eller fick gissa på.</pre><button type="button" data-goatcounter-click="astra-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>En presentation i din mall</h2>
+          <p>Bifoga en skärmdump av en bild från din egen presentation:</p>
+          <div class="copy"><pre>Gör en presentation på sex bilder om [ämne] som följer stilen i skärmdumpen: samma typsnitt, färger och layout. En tydlig rubrik och högst tre punkter per bild. När du är klar, skriv en kort lista över allt du inte kunde göra eller fick gissa på.</pre><button type="button" data-goatcounter-click="astra-kopiera-3">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Ett kalkylark där siffrorna går ihop</h2>
+          <p>Byt ut siffrorna mot dina egna:</p>
+          <div class="copy"><pre>Gör ett kalkylark för hushållsbudgeten med inkomster, fasta kostnader, mat, transport och sparande per månad för ett år. Använd formler för summor och kvar att spendera, så att allt räknas om när jag ändrar en siffra. Kontrollera att summorna går ihop och skriv en kort lista över allt du fick gissa på.</pre><button type="button" data-goatcounter-click="astra-kopiera-4">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Ditt eget rum i 3D</h2>
+          <p>Mät rummet först:</p>
+          <div class="copy"><pre>Bygg en 3D-modell av mitt vardagsrum som jag kan snurra runt i webbläsaren. Rummet är [bredd] gånger [längd] meter med takhöjd [höjd] meter, med en soffa, ett soffbord och ett fönster på långsidan. Visa modellen. När du är klar, skriv en kort lista över allt du inte kunde göra eller fick gissa på.</pre><button type="button" data-goatcounter-click="astra-kopiera-5">Kopiera</button></div>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>Varför sista meningen?</strong> OpenAI skriver själva att GPT-6.2 oftare låter bli att säga när något stoppat den. Med den raden ber du om listan direkt, så kolla vad den faktiskt gjort.</div>
+
+      <section class="cta">
+        <h3>Fler AI-nyheter du kan testa själv</h3>
+        <p>Jag visar nya AI-verktyg varje vecka och hur du använder dem på riktigt.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="astra-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni ha hjälp att få AI att göra nytta på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="astra-boka">Boka 15 minuter med mig</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

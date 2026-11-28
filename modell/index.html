@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Din första ML-modell i Python: koden från reelen · Vectorpoint</title>
+  <meta name="description" content="Bygg din första maskininlärningsmodell i Python med scikit-learn: linjär regression som räknar ut husets elförbrukning från utetemperaturen. Koden att kopiera.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Din första ML-modell i Python: koden från reelen">
+  <meta property="og:description" content="Bygg din första maskininlärningsmodell i Python med scikit-learn: linjär regression som räknar ut husets elförbrukning från utetemperaturen. Koden att kopiera.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/modell/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/modell/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="modell-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="modell-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guide · Python + scikit-learn</p>
+      <h1>Din första ML-modell</h1>
+      <p class="lead">Koden från reelen: tio påhittade dagar, utetemperatur in och elförbrukning ut. Modellen hittar regeln själv och testas på två gömda dagar.</p>
+      <p class="note">Gör det på datorn med Python 3 installerat. Allt körs lokalt.</p>
+
+      <ol class="steps">
+        <li>
+          <h2>Installera biblioteken</h2>
+          <p>I terminalen, i en tom mapp:</p>
+          <div class="copy"><pre>python3 -m venv .venv
+.venv/bin/pip install scikit-learn matplotlib numpy</pre><button type="button" data-goatcounter-click="modell-kopiera-1">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Spara koden</h2>
+          <p>Spara som <strong>forsta_modellen.py</strong> i samma mapp:</p>
+          <div class="copy"><pre>"""Din första ML-modell.
+
+Hur mycket el drar huset när det blir kallt?
+Påhittade siffror, tio dagar.
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+# 1. Data: temperatur (°C) in, el (kWh) ut.
+temp = np.array(
+    [-12, -9, -6, -4, -1, 1, 3, 5, 7, 9]
+).reshape(-1, 1)
+kwh = np.array(
+    [63.5, 58.0, 54.5, 51.0, 46.5,
+     43.0, 41.0, 37.0, 35.5, 31.0]
+)
+
+# 2. Göm två dagar. Modellen får inte se dem.
+X_trana, X_test, y_trana, y_test = train_test_split(
+    temp, kwh, test_size=0.2, random_state=42
+)
+
+# 3. Träna: hitta den raka linje som passar bäst.
+modell = LinearRegression()
+modell.fit(X_trana, y_trana)
+lutning = -modell.coef_[0]
+print(f"Varje grad kallare: +{lutning:.1f} kWh")
+
+# 4. Testa på de gömda dagarna.
+gissning = modell.predict(X_test)
+for t, facit, gissat in zip(
+    X_test.ravel(), y_test, gissning
+):
+    print(f"{t:&gt;3} °C  facit {facit:.1f}"
+          f"  modellen {gissat:.1f}")
+fel = mean_absolute_error(y_test, gissning)
+print(f"Snittfel: {fel:.1f} kWh")
+
+# 5. Använd den: minus femton?
+svar = modell.predict([[-15]])[0]
+print(f"Minus femton: {svar:.0f} kWh")
+
+# Bonus: rita upp det.
+x = np.linspace(-16, 10, 100).reshape(-1, 1)
+plt.scatter(X_trana, y_trana,
+            label="Träningsdagar")
+plt.scatter(X_test, y_test, marker="s", s=70,
+            label="Gömda testdagar")
+plt.scatter(X_test, gissning, marker="x", s=90,
+            label="Modellens gissning")
+plt.plot(x, modell.predict(x),
+         label="Inlärd linje")
+plt.xlabel("Utetemperatur (°C)")
+plt.ylabel("El (kWh per dygn)")
+plt.title("Kallare ute, mer el")
+plt.legend()
+plt.savefig("el_mot_temperatur.png", dpi=200,
+            bbox_inches="tight")
+plt.show()</pre><button type="button" data-goatcounter-click="modell-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Kör</h2>
+          <p>Du ska få samma siffror som i videon: +1.5 kWh per grad, snittfel 1.1 kWh och 68 kWh vid minus femton. Grafen sparas som el_mot_temperatur.png.</p>
+          <div class="copy"><pre>.venv/bin/python forsta_modellen.py</pre><button type="button" data-goatcounter-click="modell-kopiera-3">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Gör den till din</h2>
+          <p>Byt siffrorna mot din egen förbrukning per dag från elbolagets app. Fler kolumner, till exempel varmvatten eller elbil, går in i samma kod.</p>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>Det viktigaste steget.</strong> Testa alltid på data modellen inte sett. När någon visar er en AI-modell, fråga först: vad testade ni den på?</div>
+
+      <section class="cta">
+        <h3>Fler AI-byggen du kan göra själv</h3>
+        <p>Jag visar nya AI-verktyg varje vecka och hur du använder dem på riktigt.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="modell-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni ha hjälp att få AI att göra nytta på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="modell-boka">Boka 15 minuter med mig</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
