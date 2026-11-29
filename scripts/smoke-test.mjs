@@ -35,7 +35,9 @@ const guideFolders = readdirSync(".", { withFileTypes: true })
   .filter((entry) => existsSync(`${entry.name}/index.html`))
   .map((entry) => entry.name);
 const siteOrigin = "https://vectorpoint.se/";
-const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map(([, url]) => url);
+// Commented-out entries are invisible to crawlers, so they must not count as listed.
+const sitemapWithoutComments = sitemap.replace(/<!--[\s\S]*?-->/g, "");
+const sitemapUrls = [...sitemapWithoutComments.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map(([, url]) => url);
 const sitemapOffSite = sitemapUrls.filter((url) => !url.startsWith(siteOrigin));
 const safeDecode = (path) => {
   try {
