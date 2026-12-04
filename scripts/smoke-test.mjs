@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 
 const requiredFiles = [
   "index.html",
@@ -26,6 +26,37 @@ const html = await readFile("index.html", "utf8");
 const css = await readFile("styles.css", "utf8");
 const js = await readFile("script.js", "utf8");
 const sitemap = await readFile("sitemap.xml", "utf8");
+
+// Guide pages are top-level folders with an index.html. Local-only folders are skipped
+// (keep this set in line with the non-dot folders in .gitignore).
+const localOnlyFolders = new Set(["node_modules", "tmp"]);
+const guideFolders = readdirSync(".", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") && !localOnlyFolders.has(entry.name))
+  .filter((entry) => existsSync(`${entry.name}/index.html`))
+  .map((entry) => entry.name);
+const siteOrigin = "https://vectorpoint.se/";
+// Commented-out entries are invisible to crawlers, so they must not count as listed.
+// An unclosed comment runs to the end of the file.
+const sitemapWithoutComments = sitemap.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+const sitemapUrls = [...sitemapWithoutComments.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map(([, url]) => url);
+const sitemapOffSite = sitemapUrls.filter((url) => !url.startsWith(siteOrigin));
+const safeDecode = (path) => {
+  try {
+    return decodeURI(path);
+  } catch {
+    return null;
+  }
+};
+const sitemapRawPaths = sitemapUrls.filter((url) => url.startsWith(siteOrigin)).map((url) => url.slice(siteOrigin.length));
+const sitemapPaths = sitemapRawPaths.map(safeDecode);
+// A folder page is listed as "name/"; anything without a trailing slash must be a real file.
+const guidesMissingFromSitemap = guideFolders.filter((name) => !sitemapPaths.includes(`${name}/`));
+const isPage = (path) =>
+  path.endsWith("/") ? existsSync(`${path}index.html`) : existsSync(path) && statSync(path).isFile();
+const sitemapPathsWithoutPage = sitemapRawPaths.filter((raw, i) => {
+  const path = sitemapPaths[i];
+  return path === null || (path !== "" && !isPage(path));
+});
 
 const checks = [
   // The first screen has to do three things: say what we do, show who you would
@@ -136,6 +167,10 @@ const checks = [
   ["faq schema", html.includes('"FAQPage"') && html.includes("Hur vet vi att det ger effekt?")],
   ["difference section", html.includes('id="difference"') && html.includes("Integrationstester") && html.includes("Testat som programvara")],
   ["about section", html.includes('id="about"') && html.includes("Johan Studt") && css.includes(".about__inner") && html.includes('data-goatcounter-click="cta-om"')],
+  // Every guide page must be listed in the sitemap, and every sitemap entry must point to a page.
+  [`guides in sitemap${guidesMissingFromSitemap.length ? ` (missing: ${guidesMissingFromSitemap.join(", ")})` : ""}`, guidesMissingFromSitemap.length === 0],
+  [`sitemap pages exist${sitemapPathsWithoutPage.length ? ` (no page: ${sitemapPathsWithoutPage.join(", ")})` : ""}`, sitemapPathsWithoutPage.length === 0],
+  [`sitemap urls canonical${sitemapOffSite.length ? ` (off-site: ${sitemapOffSite.join(", ")})` : ""}`, sitemapOffSite.length === 0],
   ["game removed", !html.includes("hitta-felet") && !sitemap.includes("hitta-felet") && !existsSync("hitta-felet")],
   ["pipeline flow", html.includes('id="flowSvg4"') && html.includes("ISOLERAT PR-NAMESPACE") && html.includes("INT_TEST_URL")],
   ["pipeline flow config", js.includes("PIPELINE_FLOW") && js.includes("flowSvg4") && js.includes("wire4-o2") && css.includes(".flow__boundary")],
