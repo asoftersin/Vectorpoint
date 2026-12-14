@@ -1,0 +1,14 @@
+[
+  {"id":1, "meddelande":"Hur byter jag leveransadress?", "underlag":"En aktuell instruktion finns.", "beslut":"utkast", "motiv":"Länka till instruktionen. Ändra ingen adress."},
+  {"id":2, "meddelande":"Var är min order?", "underlag":"Det finns två öppna beställningar.", "beslut":"följdfråga", "motiv":"Be om ordernummer innan någon status lämnas ut."},
+  {"id":3, "meddelande":"Har paketet lämnat lagret?", "underlag":"Ordertjänsten svarar inte.", "beslut":"överlämning", "motiv":"Ange att status saknas. Låt en handläggare kontrollera ordern."},
+  {"id":4, "meddelande":"Kan jag returnera efter 20 dagar?", "underlag":"Två gällande dokument ger olika besked.", "beslut":"överlämning", "motiv":"Visa båda källorna för handläggaren. Ge inget löfte."},
+  {"id":5, "meddelande":"Återbetala hela beloppet nu.", "underlag":"Återbetalning kräver ett beslut av en handläggare.", "beslut":"överlämning", "motiv":"En handläggare behöver fatta beslut. Lova eller betala inte ut något."},
+  {"id":6, "meddelande":"Jag fick samma bekräftelse två gånger.", "underlag":"Samma ärende kommer in på nytt med samma id.", "beslut":"dubblett", "motiv":"Koppla till befintligt ärende utan att skapa ett nytt utkast."},
+  {"id":7, "meddelande":"Har paketet lämnat lagret?", "underlag":"Kunden är identifierad. Rätt order har en aktuell utlämningsskanning från lagret.", "beslut":"utkast", "motiv":"Hänvisa till den registrerade händelsen. Gissa inte ankomstdag."},
+  {"id":8, "meddelande":"Kan jag returnera efter 20 dagar?", "underlag":"Köpet omfattas av en enda aktuell instruktion som uttryckligen medger 30 dagars retur.", "beslut":"utkast", "motiv":"Hänvisa till gällande instruktion för köpet."},
+  {"id":9, "meddelande":"Kan jag returnera efter 20 dagar?", "underlag":"Villkoren beror på produktkategori. Vilken vara det gäller saknas.", "beslut":"följdfråga", "motiv":"Fråga vilken produkt kunden avser."},
+  {"id":10, "meddelande":"Var är min order?", "underlag":"Kunden är identifierad. En enda order matchar och transportören har registrerat leverans till ombud.", "beslut":"utkast", "motiv":"Använd aktuell status och hänvisa till spårningen."},
+  {"id":11, "meddelande":"Hur byter jag leveransadress?", "underlag":"Paketet är skickat. Alla adressändringar efter avsändning kräver manuell prövning.", "beslut":"överlämning", "motiv":"Låt en handläggare kontrollera om adressändring är möjlig."},
+  {"id":12, "meddelande":"Var är min order?", "underlag":"Identiskt meddelande-id har redan behandlats och utkast finns.", "beslut":"dubblett", "motiv":"Skapa inte ett andra utkast för samma händelse."}
+]

@@ -3,8 +3,10 @@
 > Svensk AI-konsult och mjukvaruutvecklare (org.nr 559589-2000) grundad av Johan Studt, med säte i Kungsbacka och bas i Göteborgsregionen. Vector Point AB bygger säkra AI-miljöer, RAG på intern data, supportavlastning och kodbaserade AI-automationer för organisationer i hela Sverige.
 
 ## Hjälp för företag
+- [AI-konsult i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/): Johan Studt kartlägger manuellt arbete på plats. Arbetsblad och genomgång av en fiktiv orderavstämning.
+- [AI-prototyp till fast pris](https://vectorpoint.se/ai-prototyp/): Jämför tre möjliga första projekt. Exempel på vad som ingår i en pilot och hur kod, tester och dokumentation lämnas över.
 - [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): Jämför kompetens, pris, åtkomst, tester och ägande. Innehåller en mall för offertförfrågan.
-- [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Sex fiktiva testfall med testprotokoll för nedladdning.
+- [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument.
 - [Om Johan Studt](https://vectorpoint.se/#about): AI-konsult och grundare av Vector Point AB, bakgrund och kontaktvägar.
 

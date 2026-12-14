@@ -1,4 +1,14 @@
-# Vectorpoint
+# Vector Point AB · Johan Studt
+
+[Vector Point AB](https://vectorpoint.se/) bygger AI-lösningar för svenska företag. Johan Studt är AI-konsult med bas i Kungsbacka och arbetar [på plats i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/) och på distans i hela Sverige.
+
+## Svenska arbetsprov och verktyg
+
+- [Testa en supportagent](ai-agenter/test/README.md) med tolv fiktiva kundärenden, facit och ett lokalt testprogram i Node.js. [Prova i webbläsaren](https://vectorpoint.se/ai-agenter/#arbetsprov).
+- [Jämför tre möjliga AI-projekt](https://vectorpoint.se/ai-prototyp/#kalkyl) med granskning och efterarbete inräknat. [Källkod för kalkylen](ai-prototyp/jamfor.js).
+- [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test) med olika läsrätt, indragen åtkomst och frågor som saknar underlag.
+
+## Website
 
 Static GitHub Pages site for `vectorpoint.se`. Publish by pushing the checked
 source to `main`; the existing Pages build and deployment publishes the root.

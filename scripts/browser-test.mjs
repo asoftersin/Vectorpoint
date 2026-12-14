@@ -356,23 +356,64 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider"]) {
+  for (const path of ["valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
       path + ": readable and bookable without JS");
-    check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
+    if (!["ai-prototyp", "ai-konsult-goteborg"].includes(path))
+      check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
     }
-    if (["valja-ai-konsult", "ai-agenter"].includes(path)) {
+    const resources = {
+      "ai-agenter": ["testfall.json", "testprotokoll.csv"],
+      "ai-konsult-goteborg": ["arbetsblad.txt"],
+      "valja-ai-konsult": ["offertforfragan.txt"]
+    };
+    for (const name of resources[path] || []) {
       const file = fallback.waitForEvent("download");
-      await fallback.locator("a[download]").click();
+      await fallback.locator('a[download][href$="' + name + '"]').click();
       const download = await file;
-      check(!await download.failure() && download.suggestedFilename() === (path === "ai-agenter" ? "testprotokoll.csv" : "offertforfragan.txt"), path + ": resource downloads without JS");
+      check(!await download.failure() && download.suggestedFilename() === name, path + ": downloads " + name + " without JS");
     }
+    check(await fallback.locator(".lab:visible").count() === 0, path + ": no inactive controls without JS");
   }
   await noJs.close();
+
+  const labs = await newContext({ viewport: { width: 320, height: 800 } });
+  const practice = await labs.newPage();
+  await practice.goto(url + "ai-prototyp/");
+  const comparison = practice.locator("#jamfor");
+  await comparison.waitFor();
+  check((await comparison.locator("output").allTextContents()).join() === "16 tim/mån,9 tim/mån,12 tim/mån", "Example estimates include monthly review costs");
+  check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Calculator fits on narrow screens");
+  const count = comparison.locator("input").first();
+  const result = comparison.locator("[role=status]");
+  await count.fill("0");
+  check((await result.innerText()).startsWith("Dokumentsökning"), "Advice reflects changed volume");
+  await count.fill("-1");
+  check((await result.innerText()).startsWith("Ange"), "Negative volume rejected");
+  await count.fill("320");
+  check((await result.innerText()).startsWith("Flera"), "Tied projects are identified");
+  for (const input of await comparison.locator("input[step='1']").all()) await input.fill("0");
+  check((await result.innerText()).startsWith("Inget"), "No project recommended for a net loss");
+  await comparison.locator("button").click();
+  check((await result.innerText()).startsWith("Supportmejl"), "Calculator resets to original values");
+  await practice.goto(url + "ai-agenter/");
+  const quiz = practice.locator("#ovning");
+  await quiz.waitFor();
+  for (let i = 0; i < 12; i++) {
+    await quiz.locator('button[value="utkast"]').click();
+    check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Question and feedback fit on mobile " + (i + 1));
+    if (i === 11) {
+      const feedback = await quiz.locator("[role=status]").innerText();
+      check(feedback.includes("4 av 12") && feedback.includes("4 överlämningar"), "Exercise counts correct answers and missed handoffs");
+    }
+    await quiz.locator(".next").click();
+  }
+  check((await quiz.locator(".score").innerText()) === "0 rätt av 0 besvarade", "Starting over clears previous results");
+  await labs.close();
 
   const animated = await newContext({ reducedMotion: "no-preference" });
   const motionPage = await animated.newPage();

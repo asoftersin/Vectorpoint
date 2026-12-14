@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Säker AI-miljö, Microsoft 365, Azure och RAG · Vectorpoint</title>
-  <meta name="description" content="Så bygger Vector Point AB säkra AI-miljöer och RAG på Microsoft 365 och Azure med behörighetskontroll, loggning, källhänvisning och automatiska integrationstester före drift.">
+  <title>AI-sök i SharePoint med behörigheter och källor | Vectorpoint</title>
+  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Se hur vi testar läsbehörigheter, källor och återkallad åtkomst med fyra konkreta fall.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Säker AI-miljö och RAG på Microsoft 365 och Azure · Vectorpoint">
   <meta property="og:description" content="Praktisk arkitektur för organisationer som vill ersätta skugg-AI med kontrollerade AI-miljöer och källbelagd sökning i interna dokument.">
@@ -27,7 +27,7 @@
       },
       {
         "@type": "TechArticle",
-        "headline": "Säker AI-miljö, Microsoft 365, Azure och RAG för organisationer",
+        "headline": "Säker AI och intern sökning i SharePoint",
         "description": "Arkitektur för kontrollerade AI-miljöer, behörighetsstyrd RAG med källhänvisning och automatiska tester innan drift.",
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
@@ -88,13 +88,13 @@
 
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
-      <h1>Säker AI-miljö och RAG på er egen data.</h1>
+      <h1>Säker AI och intern sökning i SharePoint</h1>
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB</p>
-      <p class="lead">När medarbetare klistrar in internt material i privata chattkonton tappar organisationen kontrollen. Vector Point AB hjälper er att bygga en styrd AI-miljö och källbelagd dokumentsökning (RAG) i Microsoft 365, Azure eller era egna system.</p>
+      <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
 
       <div class="answer-box">
-        <strong>Kort svar</strong>
-        <p>En säker AI-miljö byggs i er befintliga plattform där behörigheter, loggning och godkända avtal för datahantering planeras före första raden kod. Med RAG (Retrieval-Augmented Generation) kopplas svaren till era egna dokument med tydliga källhänvisningar och utan att användare ser material de saknar behörighet till.</p>
+        <strong>Hur fungerar RAG i Microsoft 365?</strong>
+        <p>Vid RAG (Retrieval-Augmented Generation) letar söktjänsten först upp relevanta avsnitt som användaren har läsrätt till. Språkmodellen får dessa avsnitt som underlag för sitt svar. Kontrollera vad som faktiskt hämtats med <a href="#rag-test">fyra tester för SharePoint</a>.</p>
       </div>
 
       <section>
@@ -132,6 +132,12 @@
         </dl>
         <p>Det här är ett påhittat testfall. Byt ut beloppen och rollerna mot era egna testuppgifter. Kontrollera hur just er koppling hanterar ändringar i behörigheter i <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsofts dokumentation om dokumentåtkomst i Azure AI Search</a>.</p>
         <p>Ska svaren även bli utkast i ett ärendesystem? Se <a href="/ai-agenter/#testfall">testfallen för en supportagent</a>.</p>
+      </section>
+
+      <section>
+        <h2>Vad passar som en första pilot?</h2>
+        <p>Välj ett dokumentbibliotek där en ansvarig kan bedöma svaren. Samla vanliga frågor med rätt dokument, version och avsnitt. Lägg till ett par frågor där svaret bara finns i ett annat bibliotek. Kontrollera sedan hur ofta tjänsten hittar rätt källa, om den avstår när stöd saknas och om otillåtet innehåll hämtas.</p>
+        <p>Vector Point AB kan bygga en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a> i er befintliga miljö. Vi planerar vilka data som får användas, hur dokumentändringar ska slå igenom och hur ni kan upprepa testerna själva.</p>
       </section>
 
       <section>

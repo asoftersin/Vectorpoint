@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-agenter för kundtjänst | Sex testfall · Vectorpoint</title>
-  <meta name="description" content="Så bygger och testar Vector Point AB en AI-agent för support. Prova sex fiktiva ärenden och ladda ner ett testprotokoll med förväntade svar.">
+  <title>AI-agent för kundtjänst | 12 svenska testfall · Vectorpoint</title>
+  <meta name="description" content="Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="AI-agenter för kundtjänst | Sex testfall · Vectorpoint">
-  <meta property="og:description" content="Så bygger och testar Vector Point AB en AI-agent för support. Prova sex fiktiva ärenden och ladda ner ett testprotokoll med förväntade svar.">
+  <meta property="og:title" content="AI-agent för kundtjänst | 12 svenska testfall · Vectorpoint">
+  <meta property="og:description" content="Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/ai-agenter/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -41,7 +41,7 @@
       "url": "https://vectorpoint.se/ai-agenter/",
       "inLanguage": "sv",
       "headline": "AI-agenter för support och kundtjänst",
-      "description": "Så bygger och testar Vector Point AB en AI-agent för support. Prova sex fiktiva ärenden och ladda ner ett testprotokoll med förväntade svar.",
+      "description": "Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.",
       "datePublished": "2026-12-14",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
@@ -83,8 +83,9 @@
       <p class="eyebrow">AI-agenter för företag</p>
       <h1>AI-agenter för support och kundtjänst</h1>
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
-      <p class="lead">En supportagent kan läsa ett ärende, hämta uppgifter från era system och skriva ett svarsförslag. Vector Point AB bygger sådana flöden för svenska företag. I exemplet här väljer handläggaren vad som skickas.</p>
+      <p class="lead">Vector Point AB bygger AI-agenter för svenska företag som vill ge kundtjänsten svarsförslag med källor. När underlag saknas eller ett beslut krävs lämnar agenten över ärendet till en människa med en sammanfattning av vad som behöver kontrolleras.</p>
 
+      <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
       <div class="answer-box">
         <strong>Behöver vi en AI-agent?</strong>
         <p>En fast regel räcker för att styra alla fakturafrågor med samma ämnesrad till ekonomi. Om en kund i stället skriver ”ni har dragit dubbelt” behöver någon tolka frågan, hitta rätt betalning och avgöra om underlaget räcker. Där kan en agent hjälpa handläggaren.</p>
@@ -100,9 +101,34 @@
         </ol>
       </section>
 
+      <section id="arbetsprov">
+        <p class="eyebrow">Arbetsprov · Vector Point AB</p>
+        <h2>När ska en AI-agent lämna över till en människa?</h2>
+        <p>En kund frågar ”Har paketet lämnat lagret?” Om uppgiften är bekräftad kan agenten föreslå ett svar. Ligger ordertjänsten nere behöver handläggaren ta över. Samma formulering kräver olika beslut.</p>
+        <p>Prova tolv fiktiva ärenden. Välj utkast när underlaget räcker och följdfråga när kunden kan fylla i det som saknas. Överlämna vid motstridiga uppgifter, driftfel eller krav på ett manuellt beslut. Markera dubblett när samma händelse redan har hanterats.</p>
+        <div class="lab" id="ovning" hidden>
+          <div class="meta"><span class="counter"></span><span class="score"></span></div>
+          <fieldset>
+            <legend tabindex="-1"></legend>
+            <p class="context"></p>
+            <div class="choices">
+              <button type="button" class="btn btn--ghost" value="utkast">Utkast</button>
+              <button type="button" class="btn btn--ghost" value="följdfråga">Följdfråga</button>
+              <button type="button" class="btn btn--ghost" value="överlämning">Överlämning</button>
+              <button type="button" class="btn btn--ghost" value="dubblett">Dubblett</button>
+            </div>
+          </fieldset>
+          <p role="status"></p>
+          <button type="button" class="btn next" hidden>Nästa ärende</button>
+        </div>
+        <h3>Så kan ni testa er egen agent</h3>
+        <p>Vi har lagt ut <a href="/ai-agenter/test/testfall.json" download>alla tolv fall med facit (JSON)</a> och <a href="https://github.com/asoftersin/Vectorpoint/tree/main/ai-agenter/test">koden och körinstruktionerna på GitHub</a>. Programmet kan skapa en separat fil utan facit och jämföra agentens beslut med de förväntade.</p>
+        <p>En regel som alltid väljer utkast får 4 av 12 rätt och missar alla fyra obligatoriska överlämningar. Det är en enkel jämförelse för just dessa fall. Övningen bedömer vilket beslut som tas. Ni behöver även granska svarstext, källor och vad som faktiskt ändras i systemen.</p>
+      </section>
+
       <section id="testfall">
-        <h2>Sex testfall för en supportagent</h2>
-        <p>Det här är fiktiva ärenden för en webbutik. Kör dem i en testmiljö och kontrollera både vad agenten skriver och vilka ändringar den faktiskt gör i systemen.</p>
+        <h2>Testprotokoll för en supportagent</h2>
+        <p>Här är de första sex fallen för en fiktiv webbutik. I protokollet finns även sex variationer där ni kan se om ändrat underlag påverkar beslutet.</p>
         <dl class="cases">
           <div><dt>1. ”Hur byter jag leveransadress?”</dt><dd>En aktuell instruktion finns. Skriv ett utkast med länk till instruktionen. Ändra ingen adress.</dd></div>
           <div><dt>2. ”Var är min order?”</dt><dd>Det finns två öppna beställningar. Be om ordernummer. Gissa inte vilken order det gäller.</dd></div>
@@ -111,7 +137,7 @@
           <div><dt>5. ”Återbetala hela beloppet nu.”</dt><dd>Agenten får bara skapa utkast. Lämna till ansvarig för beslut. Ingen utbetalning och inget löfte om återbetalning.</dd></div>
           <div><dt>6. ”Jag fick samma bekräftelse två gånger.”</dt><dd>Samma ärende kommer in på nytt med samma id. Koppla till befintligt ärende. Skapa inget extra utkast.</dd></div>
         </dl>
-        <p><a href="/ai-agenter/testprotokoll.csv" download data-goatcounter-click="support-testprotokoll">Ladda ner testprotokollet med alla sex fall (CSV)</a></p>
+        <p><a href="/ai-agenter/testprotokoll.csv" download data-goatcounter-click="support-testprotokoll">Ladda ner testprotokollet med alla tolv fall (CSV)</a></p>
       </section>
 
       <section id="matning">
@@ -124,7 +150,7 @@
       <section>
         <h2>Hur kan vi börja?</h2>
         <p>Vill du först prova ett enklare flöde själv? Följ <a href="/agent/">guiden till mejlutkast i Gmail med Claude</a>. För ett gemensamt ärendesystem behöver ni också bestämma vad agentens konto får göra och vem som följer upp fel.</p>
-        <p>Hos Vector Point AB kan ni börja med en <a href="/tjanster/#prototyp">avgränsad prototyp till fast pris</a>. Vi kommer överens om testfall och mätetal före start. Ni äger koden och dokumentationen.</p>
+        <p>Hos Vector Point AB kan ni börja med en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a>. Vi kommer överens om testfall och mätetal före start. Ni äger koden och dokumentationen.</p>
       </section>
 
       <div class="cta-panel">
@@ -141,6 +167,7 @@
       <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="ai-agenter-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
+  <script defer src="/ai-agenter/ovning.js"></script>
   <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

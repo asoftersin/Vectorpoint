@@ -1,0 +1,21 @@
+Arbetsblad för en genomgång på plats
+Vector Point AB · Johan Studt · https://vectorpoint.se/ai-konsult-goteborg/
+
+Använd påhittade eller avidentifierade exempel. Ta bort personuppgifter, kundnamn, ordernummer och interna länkar om ni delar arbetsbladet.
+
+1. Vad sätter i gång arbetet? Vem behöver resultatet och när?
+2. Visa ett vanligt ärende från början till slut. Notera aktiva minuter separat från väntetid.
+3. Beskriv varje handgrepp. Kopiera raden vid behov.
+
+Moment | System | Uppgift som hämtas | Beslut eller fast regel | Aktiv tid | Vem granskar?
+_______ | ______ | ___________________ | ________________________ | _________ | ______________
+
+4. Visa ett undantag. När måste systemet stanna? Vem tar över?
+5. Vilka uppgifter får användas? Vem kan godkänna åtkomst?
+6. Vad kan tas bort eller lösas med en enkel regel redan nu?
+7. Välj ett kvarvarande moment att prova. Vad får en prototyp läsa, föreslå och ändra?
+8. Skriv ett exempel som ska lyckas och ett där rätt beslut är att be om hjälp.
+9. Ange antal tillfällen per månad, minuter i dag, förväntad granskningstid och extra efterarbete.
+10. Bestäm vem som bedömer utfallet och vad som krävs för att gå vidare.
+
+Jämför möjliga projekt på https://vectorpoint.se/ai-prototyp/#kalkyl

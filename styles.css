@@ -2854,3 +2854,5 @@ html.is-booking { overflow: hidden; }
 @media (max-width: 560px) {
   .hero__facts, .hero__prompt-note { display: none; }
 }
+
+.prototype__copy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

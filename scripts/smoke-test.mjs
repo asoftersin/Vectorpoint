@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { existsSync, readdirSync, statSync } from "node:fs";
 
@@ -19,6 +20,11 @@ const requiredFiles = [
   "saker-ai/index.html",
   "guider/index.html",
   "innehall.css",
+  "ai-prototyp/index.html",
+  "ai-prototyp/jamfor.js",
+  "ai-konsult-goteborg/index.html",
+  "ai-konsult-goteborg/arbetsblad.txt",
+  "ai-agenter/ovning.js",
   "ai-agenter/index.html",
   "ai-agenter/testprotokoll.csv",
   "valja-ai-konsult/index.html",
@@ -101,7 +107,17 @@ const reachable = new Set([""]);
 for (const source of reachable) {
   for (const {path, target} of internalLinks) if (path === source && pages.has(target)) reachable.add(target);
 }
+const supportCases = JSON.parse(await readFile("ai-agenter/test/testfall.json", "utf8"));
+const protocolRows = (await readFile("ai-agenter/testprotokoll.csv", "utf8")).trim().split(/\r?\n/).slice(1);
+const grade = (...args) => execFileSync(process.execPath, ["ai-agenter/test/prova.mjs", ...args], {encoding: "utf8"});
 const checks = [
+  ["exercise and downloadable protocol agree", supportCases.length === 12 && protocolRows.length === 12 &&
+    supportCases.every(({id, meddelande, underlag, beslut, motiv}, i) =>
+      id === i + 1 && protocolRows[i] === [id, "”" + meddelande + "”", underlag, beslut[0].toUpperCase() + beslut.slice(1) + ". " + motiv, "", "", "", ""].join(","))],
+  ["exercise input excludes the answers", JSON.stringify(JSON.parse(grade("--indata"))) ===
+    JSON.stringify(supportCases.map(({id, meddelande, underlag}) => ({id, meddelande, underlag})))],
+  ["exercise scores the comparison rule and the answer key", grade().includes("4/12 rätt. Missade överlämningar: 4.") &&
+    grade("ai-agenter/test/testfall.json").includes("12/12 rätt. Missade överlämningar: 0.")],
   [`working internal links and anchors ${broken.map(l => l.path + " -> " + l.href).join(", ")}`, broken.length === 0],
   ["static links reach every sitemap page", sitemapPaths.every(path => reachable.has(path))],
   ["every page has unique search metadata", new Set([...pages.values()].map(s => s.match(/<title>(.+?)<\/title>/)?.[1])).size === pages.size &&

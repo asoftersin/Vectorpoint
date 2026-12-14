@@ -87,3 +87,31 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .checklist, .cases div { grid-template-columns: 1fr; }
   .cta-panel { padding: 24px; }
 }
+
+/* Interaktiva arbetsprov. Förklaring och underlag kan läsas utan JavaScript. */
+.lab { padding: clamp(18px, 4vw, 36px); margin: 24px 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.lab fieldset { border: 0; min-width: 0; }
+.lab legend { font-weight: 600; font-size: 1.15rem; line-height: 1.4; max-width: 100%; }
+.lab .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font: 500 .8rem/1.5 var(--mono); color: #075bbd; margin-bottom: 20px; }
+.lab .context { margin: 8px 0 20px; color: var(--dim); }
+.lab button { font: 500 .94rem var(--sans); cursor: pointer; min-height: 46px; }
+.lab .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.lab button.btn--ghost { background: white; }
+.lab button.btn--ghost:hover:enabled { color: #075bbd; border-color: #075bbd; }
+.lab button:disabled { cursor: default; opacity: 1; }
+.lab button[data-result=correct] { background: #e6f4eb; border-color: #19653f; color: #145335; }
+.lab button[data-result=wrong] { background: #fff1ed; border-color: #a53520; color: #892813; }
+.lab [role=status]:not(:empty) { margin: 18px 0; color: var(--dim); }
+.lab :focus-visible { outline: 3px solid #357fdb; outline-offset: 3px; }
+.lab [hidden] { display: none; }
+.estimates fieldset { position: relative; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.estimates legend { margin-bottom: 14px; }
+.estimates .inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.estimates label { display: flex; flex-direction: column; justify-content: space-between; font-size: .85rem; line-height: 1.4; color: var(--dim); }
+.estimates input { display: block; width: 100%; font: 500 1rem var(--sans); padding: 10px; min-height: 46px; border-radius: 6px; border: 1px solid #878a90; margin-top: 6px; }
+.estimates input:invalid { border-color: #a53520; }
+.estimates output { display: block; font-weight: 600; color: #075bbd; margin-top: 10px; font-variant-numeric: tabular-nums; }
+@media(max-width: 640px) {
+  .estimates .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab .choices button { flex: 1 1 132px; padding: 10px; }
+}
