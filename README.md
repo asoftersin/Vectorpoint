@@ -6,6 +6,7 @@
 
 - [Testa en supportagent](ai-agenter/test/README.md) med tolv fiktiva kundärenden, facit och ett lokalt testprogram i Node.js. [Prova i webbläsaren](https://vectorpoint.se/ai-agenter/#arbetsprov).
 - [Jämför tre möjliga AI-projekt](https://vectorpoint.se/ai-prototyp/#kalkyl) med granskning och efterarbete inräknat. [Källkod för kalkylen](ai-prototyp/jamfor.js).
+- [Granska en körning av lokal dokumentautomation](https://vectorpoint.se/lokal/#kvittotest) med 20 syntetiska kvitton, modellens sparade svar och facit.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test) med olika läsrätt, indragen åtkomst och frågor som saknar underlag.
 
 ## Website
