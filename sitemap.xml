@@ -16,73 +16,83 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://vectorpoint.se/ai-agenter/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vectorpoint.se/valja-ai-konsult/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://vectorpoint.se/guider/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/agent/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/appar/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/astra/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/banan/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/cora/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/lokal/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/lon/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/modell/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/mote/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/prenumeration/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/rea/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/spel/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/tolk/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

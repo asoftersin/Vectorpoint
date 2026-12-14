@@ -15,6 +15,13 @@
 - **Instagram:** https://www.instagram.com/johanstudt/
 - **GitHub:** https://github.com/asoftersin
 
+## Bedöma och beställa AI-hjälp
+- https://vectorpoint.se/valja-ai-konsult/ hjälper beställare att välja mellan rådgivning, utbildning och utveckling. Vector Point AB fokuserar på implementation och testning i kundens system.
+- https://vectorpoint.se/valja-ai-konsult/#pris beskriver vad som påverkar priset. Något belopp anges inte. Första prototypen avgränsas och prissätts före start. Drift och vidareutveckling bedöms separat.
+- https://vectorpoint.se/ai-agenter/ visar en supportagent som hämtar orderuppgifter och föreslår svar för mänsklig granskning. De sex testfallen och räkneexemplet är fiktiva.
+- https://vectorpoint.se/saker-ai/#rag-test visar ett fiktivt test av RAG med olika användarbehörigheter i SharePoint.
+- https://vectorpoint.se/#about beskriver Johan Studts bakgrund och tidigare arbeten. Exemplen på sajten är illustrationer och utgör inga uppmätta kundresultat.
+
 ## Kärnerbjudande: Vad Vector Point AB bygger
 Vector Point hjälper större företag och organisationer att gå från AI-idé till lösningar som fungerar i daglig drift. Allt byggs som riktig programvara i kod, med versionshantering, automatiska tester och fullt kundägandeskap.
 
@@ -50,13 +57,11 @@ Vector Point hjälper större företag och organisationer att gå från AI-idé 
 - 12+ år inom mjukvaruutveckling, testautomation och kvalitetssäkring.
 - **2013–2021:** Chalmers, testautomation och testledare.
 - **2021–2026:** Stratsys, QA och AI-system; utsedd till Developer of the Year 2024/2025.
-- **2026–:** Grundare av Vector Point AB; uppdrag hos bland andra Prevas.
+- **2026–:** Grundare av Vector Point AB. Prevas anges under tidigare arbeten på webbplatsen.
 - **Certifieringar:** Azure AI Engineer, ISTQB.
 
-## Jämförelse: Kodbaserad AI-automation vs. low-code/no-code
-- **Testbarhet:** Kodbaserad automation (Python/TypeScript + Playwright/CI-CD) testas automatiskt på varje pull request; low-code saknar ofta riktiga integrationstester per ändring.
-- **Säkerhet och styrning:** Kod ger exakt kontroll över behörigheter, API-anrop, loggning och datavägar i kundens egen molnmiljö.
-- **Ägandeskap:** Kunden äger koden och dokumentationen i sitt eget Git-repo utan licens- eller plattformsinlåsning.
+## Val av lösning
+Färdiga verktyg kan räcka för exempelvis mötessammanfattningar. Regler kan räcka när ett ärende ska sorteras efter en fast produktkod. Vector Point AB bygger i kod när en uppgift kräver anpassade integrationer och tester av hela flödet. Kunden äger kod och dokumentation. Licenser för anslutna tjänster kan fortfarande behövas.
 
 ## Vanliga frågor (FAQ)
 1. **Hur vet vi att det ger effekt?** Vi bestämmer tillsammans vad som ska bli bättre och hur det mäts innan vi bygger. Efter prototypen följer vi upp mot just det, så att beslutet om fortsättning vilar på resultat.
@@ -72,4 +77,4 @@ Vector Point hjälper större företag och organisationer att gå från AI-idé 
 ## Övriga sidor och resurser
 - https://vectorpoint.se/tjanster/ — Fördjupning i tjänster och jämförelse av arbetssätt
 - https://vectorpoint.se/saker-ai/ — Guide till säker AI-miljö, GDPR-planering och RAG i M365/Azure
-- https://vectorpoint.se/guider/ — Index över alla 13 praktiska AI-guider
+- https://vectorpoint.se/guider/ — Praktiska AI-guider och resurser för företag

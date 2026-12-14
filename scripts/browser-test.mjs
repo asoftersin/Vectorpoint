@@ -59,8 +59,11 @@ try {
   await page.goto(url);
   check(await page.locator(".nav__cta").evaluate((el) => getComputedStyle(el).columnGap === "0px"),
     "Booking label keeps normal word spacing when the long label is shown");
-  check(await page.locator("#hero form, #brief, #memo, #ai-kollen, #kostnad, #drift, #pilotPlan, #film").count() === 0, "The landing page has no competing conversion widgets");
-  check(await page.locator("main > section.section, main > section.hero, main > section.contact").count() === 7, "The page has seven main sections");
+  check(await page.locator("#hero form:not(#heroAsk), #brief, #memo, #ai-kollen, #kostnad, #drift, #pilotPlan, #film").count() === 0, "The landing page has no competing conversion widgets");
+  check(await page.locator("main > section.section, main > section.hero, main > section.contact").count() === 8, "The page has eight main sections plus the timeline");
+  check(await page.locator("#heroAsk").getAttribute("action") === "https://cal.com/johan-studt/15min", "The hero form uses the same booking route");
+  check(!await page.locator("#examplesDisclosure").evaluate(el => el.open), "Examples start collapsed");
+  await page.locator("#examplesDisclosure > summary").evaluate(el => el.click());
   const tabs = page.getByRole("tab");
   const panels = page.getByRole("tabpanel");
   check(await tabs.count() === 3, "Three named example tabs");
@@ -73,7 +76,7 @@ try {
   });
   check(await page.locator("main > section").first().getAttribute("id") === "hero", "The hero is the first thing on the page");
   for (const [selector, what] of [[".hero__title", "what we do"], ["#heroCta", "the booking button"],
-    [".founder", "the founder card"], ['.founder a[href^="mailto:"]', "a direct email address"]]) {
+    [".founder", "the founder portrait"], ["#heroAskSend", "the booking form button"]]) {
     check(await onFirstScreen(page, selector), `Desktop first screen shows ${what}`);
   }
   check(await onFirstScreen(page, ".clients") && await page.locator(".clients img").evaluateAll((imgs) =>
@@ -243,13 +246,13 @@ try {
   const mobile = await newContext({ viewport: { width: 375, height: 812 } });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(url);
-  for (const [selector, what] of [[".hero__title", "what we do"], ["#heroCta", "the booking button"], [".nav__cta", "the header booking button"]]) {
+  for (const [selector, what] of [[".hero__title", "what we do"], ["#heroAskSend", "the booking button"], [".nav__cta", "the header booking button"]]) {
     check(await onFirstScreen(mobilePage, selector), `Phone first screen shows ${what}`);
   }
   check(await mobilePage.locator(".founder").evaluate((el) => {
     const rect = el.getBoundingClientRect();
-    return rect.top < innerHeight && rect.top >= document.querySelector(".hero__main").getBoundingClientRect().bottom;
-  }), "Phone first screen reaches the founder card below the text");
+    return rect.top >= document.querySelector(".hero__title").getBoundingClientRect().bottom && rect.bottom <= document.querySelector(".hero__lead").getBoundingClientRect().top && rect.bottom < innerHeight;
+  }), "Phone shows the portrait between headline and lead");
   check(await mobilePage.locator(".clients").evaluate((el) =>
     el.getBoundingClientRect().top >= document.querySelector(".founder").getBoundingClientRect().bottom) &&
     await mobilePage.locator(".clients__list li").evaluateAll((items) => {
@@ -258,8 +261,9 @@ try {
       return rects.every((rect) => rect.left >= 0 && rect.right <= innerWidth) &&
         Math.max(...centres) - Math.min(...centres) < 2;
     }), "On a phone the previous work follows the founder card, centred on one row");
-  check(await mobilePage.locator(".founder a").evaluateAll((links) =>
-    links.every((a) => a.getBoundingClientRect().height >= 36)), "Founder card links are comfortable touch targets");
+  check(await mobilePage.locator(".prompt__chip").evaluateAll((links) =>
+    links.length === 4 && links.every((a) => a.getBoundingClientRect().height >= 36)), "Prompt chips are comfortable touch targets");
+  await mobilePage.locator("#examplesDisclosure > summary").click();
   for (const id of ["leads", "feedback", "report"]) {
     await mobilePage.locator(`#tab-${id}`).click();
     check(await mobilePage.locator(`#work-${id}`).isVisible(), `Mobile ${id} panel opens`);
@@ -338,6 +342,7 @@ try {
     const style = getComputedStyle(el);
     return style.opacity === "1" && style.transform === "none" && style.filter === "none";
   })), "Without JS nothing waits for a scroll reveal that will never come");
+  await fallback.locator("#examplesDisclosure > summary").click();
   check(!await fallback.locator("#exampleTabs").isVisible(), "No dead tab controls without JS");
   check(await fallback.locator(".demo__controls:visible").count() === 0, "No dead playback controls without JS");
   for (const id of ["leads", "feedback", "report"]) {
@@ -351,6 +356,22 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
+  for (const path of ["valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider"]) {
+    await fallback.goto(url + path + "/");
+    check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
+      path + ": readable and bookable without JS");
+    check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
+    for (const width of [320, 390, 1024, 1400]) {
+      await fallback.setViewportSize({width, height: 900});
+      check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
+    }
+    if (["valja-ai-konsult", "ai-agenter"].includes(path)) {
+      const file = fallback.waitForEvent("download");
+      await fallback.locator("a[download]").click();
+      const download = await file;
+      check(!await download.failure() && download.suggestedFilename() === (path === "ai-agenter" ? "testprotokoll.csv" : "offertforfragan.txt"), path + ": resource downloads without JS");
+    }
+  }
   await noJs.close();
 
   const animated = await newContext({ reducedMotion: "no-preference" });
@@ -372,6 +393,7 @@ try {
   await motionPage.evaluate(() => scrollTo({ top: 200, behavior: "instant" }));
   check(await motionPage.locator(".hero").evaluate((el) => el.getBoundingClientRect().top) <= heroTop - 199,
     "Hero scrolls away immediately with the document");
+  await motionPage.locator("#examplesDisclosure > summary").click();
   await motionPage.locator("#demoLeads").scrollIntoViewIfNeeded();
   await motionPage.waitForFunction(() => document.querySelector("#demoLeads .demo__body").children.length > 0);
   await motionPage.locator("#tab-feedback").click();

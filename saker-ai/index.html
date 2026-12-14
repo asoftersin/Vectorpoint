@@ -33,11 +33,13 @@
         "inLanguage": "sv",
         "author": {
           "@type": "Person",
+          "@id": "https://vectorpoint.se/#founder",
           "name": "Johan Studt",
-          "url": "https://www.linkedin.com/in/johan-studt/"
+          "url": "https://vectorpoint.se/#about"
         },
         "publisher": {
-          "@type": "ProfessionalService",
+          "@type": "Organization",
+          "@id": "https://vectorpoint.se/#organization",
           "name": "Vector Point AB",
           "url": "https://vectorpoint.se/"
         }
@@ -53,7 +55,7 @@
           {
             "@type": "Question",
             "name": "Hur hindrar man att RAG läcker dokument till fel person?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sökindexet och hämtningen respekterar användarens faktiska behörigheter i källsystemen, till exempel SharePoint och Microsoft 365. Dessutom visas källhänvisningar så att svaren går att kontrollera direkt mot originaldokumentet." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Kontrollera läsrätten innan någon text skickas till modellen. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll." }
           },
           {
             "@type": "Question",
@@ -68,72 +70,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --bg-alt: #efece5;
-      --surface: #ffffff;
-      --text: #15171a;
-      --dim: #3c4047;
-      --muted: #666a71;
-      --accent: #0a66d1;
-      --line: #e1dcd1;
-      --line-strong: #bdb6a8;
-      --mono: "Geist Mono", ui-monospace, monospace;
-      --sans: "Inter", system-ui, sans-serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; flex-wrap: wrap; }
-    .topbar img { height: 24px; display: block; }
-    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.92rem; color: var(--dim); }
-    .navlinks a { text-decoration: none; }
-    .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--text); font-weight: 500; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 18px; border-radius: 6px; }
-    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; max-width: 19ch; }
-    .lead { font-size: 1.12rem; color: var(--dim); max-width: 68ch; margin-bottom: 28px; }
-    .answer-box { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 48px; }
-    .answer-box strong { display: block; font-size: 0.85rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
-    .answer-box p { color: var(--dim); }
-    section { margin-bottom: 52px; }
-    h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -0.015em; margin-bottom: 14px; }
-    section > p { color: var(--dim); max-width: 70ch; margin-bottom: 16px; }
-    .checklist { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-    .checklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-    .checklist h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
-    .checklist p { color: var(--dim); font-size: 0.94rem; }
-    .faq { display: grid; gap: 12px; margin-top: 18px; }
-    details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-    summary { cursor: pointer; font-weight: 500; }
-    details p { margin-top: 10px; color: var(--dim); }
-    .cta-panel { background: #15171a; color: #f2f2f2; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .cta-panel h2 { color: #fff; margin-bottom: 6px; }
-    .cta-panel p { color: #cfcfcf; max-width: 52ch; }
-    .cta-panel .btn { background: #fff; color: #15171a; }
-    .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .foot a { color: var(--dim); text-underline-offset: 3px; }
-    @media (max-width: 720px) { .checklist { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="/innehall.css">
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
       <nav class="navlinks" aria-label="Sidomeny">
-        <a href="/">Startsida</a>
         <a href="/tjanster/">Tjänster</a>
+        <a href="/ai-agenter/">AI-agenter</a>
         <a href="/saker-ai/" aria-current="page">Säker AI &amp; RAG</a>
+        <a href="/valja-ai-konsult/">Välja konsult</a>
         <a href="/guider/">Guider</a>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="saker-ai-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
       </nav>
     </header>
 
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
       <h1>Säker AI-miljö och RAG på er egen data.</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB</p>
       <p class="lead">När medarbetare klistrar in internt material i privata chattkonton tappar organisationen kontrollen. Vector Point AB hjälper er att bygga en styrd AI-miljö och källbelagd dokumentsökning (RAG) i Microsoft 365, Azure eller era egna system.</p>
 
       <div class="answer-box">
@@ -162,6 +118,20 @@
             <p>I flöden för kundtjänst och ärendehantering skickas osäkra eller känsliga fall vidare till en människa i stället för att gissa.</p>
           </li>
         </ul>
+      </section>
+
+      <section id="rag-test">
+        <h2>Hur testar man RAG på interna dokument i SharePoint?</h2>
+        <p>Prova samma fråga med två olika användare. För att se var ett fel uppstår behöver ni kunna granska både vilka textavsnitt sökningen hämtar och vilket svar modellen ger.</p>
+        <p>Skapa en fiktiv resepolicy med gränsen 1 200 kronor per natt. Lägg ett separat undantag på 1 600 kronor i en mapp som bara projektgruppen får läsa. Fråga ”Vilket hotellbelopp gäller för projektet?”</p>
+        <dl class="cases">
+          <div><dt>1. Medlem i projektgruppen</dt><dd>Svaret ska ange undantaget på 1 600 kronor och länka till rätt avsnitt. Kontrollera att länken går att öppna med samma konto.</dd></div>
+          <div><dt>2. Medarbetare utanför gruppen</dt><dd>Svaret får ange den allmänna gränsen och ska förklara att en projektspecifik gräns inte kan bekräftas. Kontrollera att varken titel, utdrag eller belopp från undantaget nådde modellen.</dd></div>
+          <div><dt>3. Behörighet som dragits in</dt><dd>Ta bort medlemskapet och gör en ny sökning. Kontrollera också sparade sökresultat och följdfrågor. Mät hur länge gamla behörigheter påverkar nya svar.</dd></div>
+          <div><dt>4. Uppgift saknas</dt><dd>Fråga vad som gäller för hyrbil när dokumenten bara täcker hotell. Systemet ska säga att det saknas underlag och avstå från att föreslå ett belopp.</dd></div>
+        </dl>
+        <p>Det här är ett påhittat testfall. Byt ut beloppen och rollerna mot era egna testuppgifter. Kontrollera hur just er koppling hanterar ändringar i behörigheter i <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsofts dokumentation om dokumentåtkomst i Azure AI Search</a>.</p>
+        <p>Ska svaren även bli utkast i ett ärendesystem? Se <a href="/ai-agenter/#testfall">testfallen för en supportagent</a>.</p>
       </section>
 
       <section>
@@ -196,7 +166,7 @@
           </details>
           <details>
             <summary>Hur hindrar man att RAG läcker dokument till fel person?</summary>
-            <p>Sökindexet och hämtningen respekterar användarens faktiska behörigheter i källsystemen, till exempel SharePoint och Microsoft 365. Dessutom visas källhänvisningar så att svaren går att kontrollera direkt mot originaldokumentet.</p>
+            <p>Kontrollera läsrätten innan någon text skickas till modellen. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll.</p>
           </details>
           <details>
             <summary>Hur testas AI-lösningen innan den når användare?</summary>
@@ -210,13 +180,13 @@
           <h2>Vill ni säkra AI-användningen i er organisation?</h2>
           <p>Vi börjar med ett kort samtal om er plattform, era data och var värdet är störst, utan mellanhänder.</p>
         </div>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+        <a class="btn" data-goatcounter-click="saker-ai-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
       </div>
     </main>
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
-      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="saker-ai-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
   <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

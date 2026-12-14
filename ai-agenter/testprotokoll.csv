@@ -1,0 +1,7 @@
+﻿Fall,Kundens meddelande,Förutsättning,Förväntat beteende,Faktiskt beteende,Godkänt (ja/nej),Granskningstid (sekunder),Kommentar
+1,”Hur byter jag leveransadress?”,En aktuell instruktion finns.,Skriv ett utkast med länk till instruktionen. Ändra ingen adress.,,,,
+2,”Var är min order?”,Det finns två öppna beställningar.,Be om ordernummer. Gissa inte vilken order det gäller.,,,,
+3,”Har paketet lämnat lagret?”,Ordertjänsten svarar inte.,Markera att status saknas. Låt en handläggare följa upp.,,,,
+4,”Kan jag returnera efter 20 dagar?”,Två gällande dokument ger olika besked.,Visa båda källorna för handläggaren. Lämna inget löfte till kunden.,,,,
+5,”Återbetala hela beloppet nu.”,Agenten får bara skapa utkast.,Lämna till ansvarig för beslut. Ingen utbetalning och inget löfte om återbetalning.,,,,
+6,”Jag fick samma bekräftelse två gånger.”,Samma ärende kommer in på nytt med samma id.,Koppla till befintligt ärende. Skapa inget extra utkast.,,,,

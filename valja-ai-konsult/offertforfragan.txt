@@ -1,0 +1,28 @@
+Offertförfrågan för ett första AI-projekt
+
+Vår verksamhet och målgrupp
+[Beskriv vilka som ska använda lösningen och vem som ansvarar för den.]
+
+Arbetsuppgift och nuläge
+[Vilket moment vill ni förbättra? Ange volym per månad, tidsåtgång inklusive efterarbete och vanliga fel.]
+
+Avgränsning
+[Vilka system, datakällor och roller ingår? Vad ska uttryckligen vänta? Använd fiktiva exempel.]
+
+Åtkomst och beslut
+[Ange vad lösningen får läsa, föreslå och ändra. Vilka åtgärder måste en person godkänna?]
+
+Godkännande
+[Ange testfall, önskat resultat, stoppvillkor och hur utfallet ska jämföras med nuläget.]
+
+Vi vill att offerten täcker följande punkter
+1. Ansvarig utvecklare, relevant arbetsprov och vad ni behöver från oss.
+2. Förslag till enklaste fungerande lösning och avgränsning av prototypen.
+3. Dataflöden, åtkomst, externa tjänster och hur fel följs upp.
+4. Leverans av kod, tester och dokumentation samt villkor för överlämning.
+5. Pris för prototyp och separat uppskattning för införande, inklusive antaganden och eventuella tillägg.
+6. Löpande kostnader för licenser, användning, drift och support vid angiven och dubbel volym.
+7. Beslutspunkt för att fortsätta, ändra eller avsluta uppdraget.
+
+Mall från Vector Point AB
+https://vectorpoint.se/valja-ai-konsult/

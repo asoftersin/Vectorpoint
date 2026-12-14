@@ -2,11 +2,17 @@
 
 > Svensk AI-konsult och mjukvaruutvecklare (org.nr 559589-2000) grundad av Johan Studt, med säte i Kungsbacka och bas i Göteborgsregionen. Vector Point AB bygger säkra AI-miljöer, RAG på intern data, supportavlastning och kodbaserade AI-automationer för organisationer i hela Sverige.
 
+## Hjälp för företag
+- [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): Jämför kompetens, pris, åtkomst, tester och ägande. Innehåller en mall för offertförfrågan.
+- [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Sex fiktiva testfall med testprotokoll för nedladdning.
+- [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument.
+- [Om Johan Studt](https://vectorpoint.se/#about): AI-konsult och grundare av Vector Point AB, bakgrund och kontaktvägar.
+
 ## Kärnsidor
 - [Startsida](https://vectorpoint.se/): Erbjudande, tre kärnuppdrag, arbetssätt, exempel, grundarens bakgrund, FAQ och direkt bokning.
-- [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och jämförelse mellan kodbaserad automation och no-code.
+- [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och val mellan standardverktyg, regler och automatisering i kod.
 - [Säker AI och RAG](https://vectorpoint.se/saker-ai/): Arkitektur för Microsoft 365 och Azure, behörigheter, loggning, avtal för externa AI-tjänster, källhänvisning och automatisk kvalitetssäkring.
-- [Praktiska AI-guider](https://vectorpoint.se/guider/): Samling av 13 kostnadsfria steg-för-steg-guider för AI-agenter, lokal AI, promptar och kod.
+- [Praktiska AI-guider](https://vectorpoint.se/guider/): Samling av steg-för-steg-guider för AI-agenter, lokal AI, promptar och kod.
 
 ## Företagsfakta i korthet
 - **Juridiskt namn:** Vector Point AB (även skrivet Vectorpoint)

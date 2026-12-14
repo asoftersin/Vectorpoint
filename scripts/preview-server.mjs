@@ -14,6 +14,7 @@ const types = new Map([
   [".png", "image/png"],
   [".webp", "image/webp"],
   [".svg", "image/svg+xml"],
+  [".csv", "text/csv; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
   [".xml", "application/xml; charset=utf-8"],
   [".mp4", "video/mp4"],

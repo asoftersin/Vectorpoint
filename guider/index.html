@@ -30,7 +30,7 @@
         "name": "Praktiska AI-guider och promptar på svenska",
         "url": "https://vectorpoint.se/guider/",
         "inLanguage": "sv",
-        "publisher": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+        "publisher": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [
@@ -56,58 +56,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --text: #15171a;
-      --dim: #3c4047;
-      --muted: #666a71;
-      --accent: #0a66d1;
-      --line: #e1dcd1;
-      --mono: "Geist Mono", ui-monospace, monospace;
-      --sans: "Inter", system-ui, sans-serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; flex-wrap: wrap; }
-    .topbar img { height: 24px; display: block; }
-    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.92rem; color: var(--dim); }
-    .navlinks a { text-decoration: none; }
-    .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--text); font-weight: 500; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 18px; border-radius: 6px; }
-    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; max-width: 19ch; }
-    .lead { font-size: 1.1rem; color: var(--dim); max-width: 66ch; margin-bottom: 40px; }
-    section { margin-bottom: 44px; }
-    h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .guide { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
-    .guide:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .guide .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-    .guide h3 { font-size: 1.05rem; font-weight: 600; }
-    .guide p { color: var(--dim); font-size: 0.93rem; }
-    .cta-panel { margin-top: 48px; background: #15171a; color: #f2f2f2; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .cta-panel h2 { color: #fff; margin-bottom: 6px; }
-    .cta-panel p { color: #cfcfcf; max-width: 52ch; }
-    .cta-panel .btn { background: #fff; color: #15171a; }
-    .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .foot a { color: var(--dim); text-underline-offset: 3px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="/innehall.css">
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
       <nav class="navlinks" aria-label="Sidomeny">
-        <a href="/">Startsida</a>
         <a href="/tjanster/">Tjänster</a>
+        <a href="/ai-agenter/">AI-agenter</a>
         <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/valja-ai-konsult/">Välja konsult</a>
         <a href="/guider/" aria-current="page">Guider</a>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="guider-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
       </nav>
     </header>
 
@@ -199,18 +160,27 @@
         </div>
       </section>
 
+      <section>
+        <h2>AI på arbetsplatsen</h2>
+        <div class="grid">
+          <a class="guide" href="/valja-ai-konsult/"><span class="tag">Inköp</span><h3>Så väljer ni AI-konsult</h3><p>Jämför offerter och skriv en första kravspecifikation.</p></a>
+          <a class="guide" href="/ai-agenter/"><span class="tag">Kundtjänst</span><h3>Testa en AI-agent för support</h3><p>Granska sex fiktiva ärenden med ett färdigt testprotokoll.</p></a>
+          <a class="guide" href="/saker-ai/#rag-test"><span class="tag">SharePoint</span><h3>Testa sökning med RAG</h3><p>Kontrollera källor och läsrätt med två användarkonton.</p></a>
+        </div>
+      </section>
+
       <div class="cta-panel">
         <div>
           <h2>Vill ni ha skräddarsydda AI-lösningar i er organisation?</h2>
           <p>Vector Point AB hjälper företag i Göteborg, Kungsbacka och hela Sverige med säkra AI-miljöer, RAG och kodbaserad automation. Första prototypen byggs till fast pris.</p>
         </div>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+        <a class="btn" data-goatcounter-click="guider-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
       </div>
     </main>
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
-      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a data-goatcounter-click="guider-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
   <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

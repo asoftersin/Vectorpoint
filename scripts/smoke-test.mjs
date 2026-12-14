@@ -18,6 +18,11 @@ const requiredFiles = [
   "tjanster/index.html",
   "saker-ai/index.html",
   "guider/index.html",
+  "innehall.css",
+  "ai-agenter/index.html",
+  "ai-agenter/testprotokoll.csv",
+  "valja-ai-konsult/index.html",
+  "valja-ai-konsult/offertforfragan.txt",
   "404.html",
 ];
 
@@ -77,7 +82,40 @@ const subpageChecks = await Promise.all(
   })
 );
 
+const graph = indexSchemas.find(s => s["@graph"])["@graph"];
+const company = graph.find(node => node["@id"] === siteOrigin + "#organization");
+const founder = graph.find(node => node["@id"] === siteOrigin + "#founder");
+const pages = new Map([["", html], ...subpageChecks.map(p => [p.name + "/", p.content])]);
+const internalLinks = [];
+for (const [path, content] of pages) {
+  for (const [, href] of content.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+    const link = new URL(href, siteOrigin + path);
+    if (link.origin !== new URL(siteOrigin).origin) continue;
+    const target = link.pathname.slice(1);
+    internalLinks.push({ path, target, href, hash: link.hash.slice(1) });
+  }
+}
+const broken = internalLinks.filter(({target, hash}) =>
+  !pages.has(target) ? target.endsWith("/") || !isPage(target) : hash && !pages.get(target).includes(`id="${hash}"`));
+const reachable = new Set([""]);
+for (const source of reachable) {
+  for (const {path, target} of internalLinks) if (path === source && pages.has(target)) reachable.add(target);
+}
 const checks = [
+  [`working internal links and anchors ${broken.map(l => l.path + " -> " + l.href).join(", ")}`, broken.length === 0],
+  ["static links reach every sitemap page", sitemapPaths.every(path => reachable.has(path))],
+  ["every page has unique search metadata", new Set([...pages.values()].map(s => s.match(/<title>(.+?)<\/title>/)?.[1])).size === pages.size &&
+    [...pages].every(([path, s]) => s.includes('property="og:url" content="' + siteOrigin + path + '"') &&
+      /<title>.+<\/title>/.test(s) && /<meta name="description" content="[^"]+"/.test(s) &&
+      (s.match(/<h1[ >]/g) || []).length === 1 && !/noindex/i.test(s))],
+  ["AI overview points to all pages", sitemapUrls.every(url => llms.includes("(" + url + ")"))],
+  ["articles identify the same visible author and publisher", subpageChecks.every(({schemas, content}) =>
+    schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"])).every(article =>
+      article.author["@id"] === founder["@id"] && article.publisher["@id"] === company["@id"] &&
+      content.includes('<a href="/#about">Johan Studt</a>')))],
+  ["catalog connects offers to service sections", company.hasOfferCatalog.itemListElement.every(({itemOffered: service}) =>
+    service.provider["@id"] === company["@id"] && service.url.startsWith(siteOrigin + 'tjanster/#') &&
+    pages.get("tjanster/").includes(`id="${new URL(service.url).hash.slice(1)}"`))],
   // The first screen has to do three things: say what we do, show who you would
   // be dealing with, and offer a way to get in touch.
   ["hero is the first thing on the page", (() => {
@@ -85,10 +123,8 @@ const checks = [
     const firstSection = html.indexOf("<section", main);
     return firstSection === html.indexOf('<section class="hero" id="hero">');
   })()],
-  // The headline sells the difference (it works in daily operation); the brand
-  // tagline from the film stays in the title, the social cards and the footer.
-  ["hero headline sells the difference, tagline stays in the title", html.includes('class="hero__title" data-reveal><span class="hero__line">AI som fungerar i drift.</span> <span class="hero__line">Inte bara i en demo.</span></h1>') &&
-    html.includes("<title>Vectorpoint — Från AI-idé till mätbar effekt</title>") && html.includes("från idé till mätbar effekt.</p>")],
+  ["hero headline and tagline remain, title names the consultant and market", html.includes('class="hero__title" data-reveal><span class="hero__line">AI som fungerar i drift.</span> <span class="hero__line">Inte bara i en demo.</span></h1>') &&
+    html.includes("<title>AI-konsult för företag i Sverige | Johan Studt · Vectorpoint</title>") && html.includes("från idé till mätbar effekt.</p>")],
   ["examples are progressively enhanced tabs", html.includes('id="exampleTabs" role="tablist"') && html.includes('aria-controls="work-report"') && js.includes('panel.setAttribute("role", "tabpanel")') && css.includes("[hidden] { display: none !important; }")],
   ["prototype offer outside every panel", html.indexOf('id="prototype"') > html.indexOf('id="demoReport"') && html.includes("Fast pris och omfattning bestäms före start.")],
   ["founder portrait in hero", (() => {
@@ -173,7 +209,8 @@ const checks = [
     const contact = html.slice(html.indexOf('id="kontakt"'), html.indexOf("</main>"));
     const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('id="services"'));
     return about.includes('href="https://www.instagram.com/johanstudt/"') && !contact.includes("instagram") && !hero.includes("instagram") &&
-      html.split('"https://www.instagram.com/johanstudt/"]').length === 3;
+      founder.sameAs.includes("https://www.instagram.com/johanstudt/") &&
+      founder.sameAs.every(url => !company.sameAs?.includes(url));
   })()],
   ["structured data carries the contact address", html.includes('"email": "johan@vectorpoint.se"')],
   ["analytics snippet", html.includes("data-goatcounter=") && html.includes("gc.zgo.at/count.js")],
@@ -182,8 +219,8 @@ const checks = [
   ["og image", html.includes('property="og:image"') && html.includes("assets/og-image.png")],
   ["twitter card", html.includes('name="twitter:card"')],
   ["canonical", html.includes('rel="canonical"') && html.includes("https://vectorpoint.se/")],
-  ["json-ld", html.includes("application/ld+json") && html.includes("ProfessionalService") &&
-    indexSchemas.some((s) => Array.isArray(s["@graph"]) && s["@graph"].some((n) => n["@type"] === "OfferCatalog" || (n["@type"] === "ProfessionalService" && n.hasOfferCatalog)))],
+  ["json-ld", company["@type"] === "Organization" && company.hasOfferCatalog["@type"] === "OfferCatalog" &&
+    company.founder["@id"] === founder["@id"] && founder.worksFor["@id"] === company["@id"]],
   ["faq schema", Boolean(faqSchema) && html.includes("Hur vet vi att det ger effekt?") &&
     faqDomAnswers.length === faqSchema.mainEntity.length &&
     faqDomAnswers.every((ans, i) => ans === faqSchema.mainEntity[i].acceptedAnswer.text)],

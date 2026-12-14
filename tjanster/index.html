@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-konsult i Göteborg, Kungsbacka och Sverige · Vectorpoint</title>
-  <meta name="description" content="Vector Point AB hjälper företag och organisationer som AI-konsult i Göteborg, Kungsbacka och hela Sverige: säkra AI-miljöer, RAG på egen data, supportavlastning och kodbaserad automation till fast pris på första prototypen.">
+  <meta name="description" content="Anlita Johan Studt för säker AI, supportagenter och RAG i Microsoft 365 och Azure. På plats i Göteborg och Kungsbacka, på distans i hela Sverige.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="AI-konsult för företag: säkra AI-miljöer, RAG och automation · Vectorpoint">
   <meta property="og:description" content="Kodbaserade AI-lösningar i Microsoft 365 och Azure som fungerar i daglig drift. Fast pris på första prototypen och fullt kundägandeskap av kod och dokumentation.">
@@ -31,10 +31,12 @@
         "url": "https://vectorpoint.se/tjanster/",
         "name": "AI-konsult i Göteborg, Kungsbacka och Sverige · Vectorpoint",
         "inLanguage": "sv",
-        "about": { "@id": "https://vectorpoint.se/#organization" }
+        "about": { "@id": "https://vectorpoint.se/#organization" },
+        "mainEntity": { "@id": "https://vectorpoint.se/tjanster/#utbud" }
       },
       {
         "@type": "OfferCatalog",
+        "@id": "https://vectorpoint.se/tjanster/#utbud",
         "name": "Tjänster från Vector Point AB",
         "url": "https://vectorpoint.se/tjanster/",
         "itemListElement": [
@@ -42,8 +44,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Säker AI-miljö för organisationer",
-              "provider": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+              "@id": "https://vectorpoint.se/tjanster/#saker-ai",
+              "url": "https://vectorpoint.se/tjanster/#saker-ai",
+              "name": "Säker AI-miljö för hela organisationen",
+              "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
               "description": "Uppsättning av kontrollerade AI-miljöer med behörigheter, loggning och godkända avtal i kundens befintliga plattform som Microsoft 365 och Azure."
             }
@@ -52,8 +56,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Support- och ärendeavlastning med AI",
-              "provider": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+              "@id": "https://vectorpoint.se/tjanster/#support",
+              "url": "https://vectorpoint.se/tjanster/#support",
+              "name": "AI-agenter för support och kundtjänst",
+              "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
               "description": "Automatisk sortering, sammanfattning och svarsförslag i kundtjänst och intern support, med eskalering av oklara fall till människa."
             }
@@ -62,8 +68,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "RAG och automatiserade dataflöden",
-              "provider": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+              "@id": "https://vectorpoint.se/tjanster/#rag",
+              "url": "https://vectorpoint.se/tjanster/#rag",
+              "name": "RAG, kunskapssök och flöden på egen data",
+              "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
               "description": "Retrieval-Augmented Generation (RAG) i interna dokument med källhänvisning samt API-integrationer för automatiska rapporter."
             }
@@ -72,8 +80,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://vectorpoint.se/tjanster/#prototyp",
+              "url": "https://vectorpoint.se/tjanster/#prototyp",
               "name": "Avgränsad AI-prototyp till fast pris",
-              "provider": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+              "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
               "description": "Första fungerande prototyp på kundens egen data med fast pris, fast omfattning och uppsatta mätetal före start."
             }
@@ -91,7 +101,7 @@
           {
             "@type": "Question",
             "name": "Varför välja kodbaserad AI-automation framför no-code och färdiga verktyg?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Kodbaserad automation ger versionshantering, automatiska integrationstester på varje pull request och full kontroll över behörigheter och datavägar. Ni äger koden själva och slipper plattformsinlåsning." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Vi använder Python och TypeScript när ni behöver anpassade integrationer, versionshantering och automatiska tester av hela flödet. Ni äger koden och dokumentationen. Licenser för anslutna tjänster kan fortfarande behövas." }
           },
           {
             "@type": "Question",
@@ -106,99 +116,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --bg-alt: #efece5;
-      --surface: #ffffff;
-      --text: #15171a;
-      --dim: #3c4047;
-      --muted: #666a71;
-      --accent: #0a66d1;
-      --accent-soft: rgba(10, 102, 209, 0.1);
-      --line: #e1dcd1;
-      --line-strong: #bdb6a8;
-      --mono: "Geist Mono", ui-monospace, monospace;
-      --sans: "Inter", system-ui, sans-serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; flex-wrap: wrap; }
-    .topbar img { height: 24px; display: block; }
-    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.92rem; color: var(--dim); }
-    .navlinks a { text-decoration: none; }
-    .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--text); font-weight: 500; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 18px; border-radius: 6px; }
-    .btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
-    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; max-width: 18ch; }
-    .lead { font-size: 1.12rem; color: var(--dim); max-width: 68ch; margin-bottom: 28px; }
-    .answer-box { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 48px; }
-    .answer-box strong { display: block; font-size: 0.85rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
-    .answer-box p { color: var(--dim); }
-    section { margin-bottom: 56px; }
-    h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -0.015em; margin-bottom: 14px; }
-    section > p { color: var(--dim); max-width: 70ch; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-    .card .num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.14em; display: block; margin-bottom: 8px; }
-    .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
-    .card p { color: var(--dim); font-size: 0.95rem; }
-    .card ul { margin-top: 12px; padding-left: 18px; color: var(--dim); font-size: 0.92rem; }
-    .card li + li { margin-top: 4px; }
-    .table-wrap { overflow-x: auto; margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; }
-    th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); background: var(--bg-alt); }
-    tr:last-child td { border-bottom: 0; }
-    .steps { list-style: none; counter-reset: step; display: grid; gap: 12px; margin-top: 20px; }
-    .steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 18px 60px; position: relative; }
-    .steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: #fff; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
-    .steps h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
-    .steps p { color: var(--dim); font-size: 0.94rem; }
-    .faq { display: grid; gap: 12px; margin-top: 18px; }
-    details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-    summary { cursor: pointer; font-weight: 500; }
-    details p { margin-top: 10px; color: var(--dim); }
-    .cta-panel { background: #15171a; color: #f2f2f2; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .cta-panel h2 { color: #fff; margin-bottom: 6px; }
-    .cta-panel p { color: #cfcfcf; max-width: 52ch; }
-    .cta-panel .btn { background: #fff; color: #15171a; }
-    .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .foot a { color: var(--dim); text-underline-offset: 3px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="/innehall.css">
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
       <nav class="navlinks" aria-label="Sidomeny">
-        <a href="/">Startsida</a>
         <a href="/tjanster/" aria-current="page">Tjänster</a>
+        <a href="/ai-agenter/">AI-agenter</a>
         <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/valja-ai-konsult/">Välja konsult</a>
         <a href="/guider/">Guider</a>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="tjanster-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
       </nav>
     </header>
 
     <main>
       <p class="eyebrow">Tjänster · Vector Point AB</p>
-      <h1>AI-konsult för organisationer som vill ha driftklara lösningar.</h1>
+      <h1>AI-tjänster för företag och organisationer</h1>
       <p class="lead">Vector Point AB hjälper företag och offentliga organisationer i Göteborg, Kungsbacka och hela Sverige att bygga AI-lösningar i kod. Vi utgår från ett konkret problem i vardagen, bygger i er befintliga molnmiljö och testar varje ändring automatiskt.</p>
 
       <div class="answer-box">
-        <strong>Kort svar</strong>
-        <p>Behöver ni en senior AI-konsult utan mellanhänder bygger Johan Studt och Vector Point AB säkra AI-miljöer, supportavlastning, RAG på interna dokument och automatiserade dataflöden. Första steget är alltid en avgränsad prototyp på er egen data till fast pris, där ni äger koden och dokumentationen.</p>
+        <strong>Var börjar vi?</strong>
+        <p>Välj ett återkommande moment där ni kan granska utfallet. <a href="/#about">Johan Studt</a> hjälper er att bedöma om en enkel regel, ett befintligt verktyg eller en egen AI-lösning passar bäst. Läs <a href="/valja-ai-konsult/">checklistan inför ett första samtal</a>.</p>
       </div>
 
-      <section>
-        <h2>Fyra tydliga sätt vi hjälper er</h2>
+      <section id="utbud">
+        <h2>Vad behöver ni hjälp med?</h2>
         <p>Varje uppdrag börjar i ett verkligt arbetsflöde som tar onödig tid eller saknar styrning, inte i en specifik modell.</p>
         <div class="grid">
-          <article class="card">
+          <article class="card" id="saker-ai">
             <span class="num">01 · SÄKER AI-MILJÖ</span>
             <h3>Kontrollerad AI för hela organisationen</h3>
             <p>Ersätt spretig användning av privata AI-verktyg med en styrd miljö kopplad till er egen data.</p>
@@ -207,18 +155,20 @@
               <li>Byggs helst i Microsoft 365 och Azure</li>
               <li>Avtal och datahantering planeras före start</li>
             </ul>
+            <p><a href="/saker-ai/">Säker AI i Microsoft 365 och Azure</a></p>
           </article>
-          <article class="card">
+          <article class="card" id="support">
             <span class="num">02 · SUPPORT &amp; ÄRENDEN</span>
-            <h3>Avlastning för support och kundtjänst</h3>
+            <h3>AI-agenter för support och kundtjänst</h3>
             <p>Inkommande ärenden och feedback från Teams, mejl och chatt sorteras, sammanfattas och får svarsförslag.</p>
             <ul>
               <li>Automatisk klassificering till rätt ägare</li>
               <li>Oklara fall eskaleras alltid till en människa</li>
               <li>Spårbarhet i varje ärende</li>
             </ul>
+            <p><a href="/ai-agenter/">Så testar ni en AI-agent för support</a></p>
           </article>
-          <article class="card">
+          <article class="card" id="rag">
             <span class="num">03 · RAG &amp; DATAFLÖDEN</span>
             <h3>Sök i dokument och automatiska rapporter</h3>
             <p>Retrieval-Augmented Generation (RAG) mot interna handböcker och system med källa på varje svar, plus schemalagda rapporter.</p>
@@ -227,8 +177,9 @@
               <li>Respekt för befintliga läsbehörigheter</li>
               <li>API-kopplingar till CRM, BI och ärendesystem</li>
             </ul>
+            <p><a href="/saker-ai/#rag-test">Fyra testfall för RAG i SharePoint</a></p>
           </article>
-          <article class="card">
+          <article class="card" id="prototyp">
             <span class="num">04 · PROTOTYP</span>
             <h3>Avgränsad prototyp till fast pris</h3>
             <p>Bevisa affärsnyttan på riktig data innan ni tar beslut om vidare utveckling.</p>
@@ -237,51 +188,18 @@
               <li>Fast pris och fast omfattning före start</li>
               <li>Ni äger kod, tester och dokumentation</li>
             </ul>
+            <p><a href="/valja-ai-konsult/#pris">Vad påverkar priset på en prototyp?</a></p>
           </article>
         </div>
       </section>
 
       <section>
-        <h2>Kodbaserad AI-automation jämfört med no-code och färdiga bottar</h2>
-        <p>Många projekt fastnar när en demo byggd i visuella klickverktyg ska möta riktiga behörigheter, API:er och daglig drift. Därför skriver vi lösningarna i riktig kod (Python och TypeScript) och testar dem på samma sätt som affärskritisk programvara.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Område</th>
-                <th>Kodbaserad AI (Vector Point AB)</th>
-                <th>No-code / Low-code</th>
-                <th>Färdig standardchattbot</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Testning &amp; kvalitet</strong></td>
-                <td>Integrationstester och webbläsartester i CI/CD på varje pull request</td>
-                <td>Ofta manuell stickprovstestning</td>
-                <td>Begränsad kontroll över logik</td>
-              </tr>
-              <tr>
-                <td><strong>Säkerhet &amp; behörighet</strong></td>
-                <td>Full kontroll över behörigheter, loggning och datavägar i er molnmiljö</td>
-                <td>Beroende av plattformens kopplingar</td>
-                <td>Svår att anpassa till interna regler</td>
-              </tr>
-              <tr>
-                <td><strong>Ägandeskap</strong></td>
-                <td>Ni äger koden och dokumentationen utan inlåsning</td>
-                <td>Löpande beroende av verktygslicens</td>
-                <td>Låst till leverantörens gränssnitt</td>
-              </tr>
-              <tr>
-                <td><strong>Systemintegration</strong></td>
-                <td>Direkta API-anrop mot Microsoft 365, Azure, CRM, BI och egna system</td>
-                <td>Fungerar för enkla standardkopplingar</td>
-                <td>Ofta isolerad från affärssystem</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>När behöver ni en egen AI-lösning?</h2>
+        <dl class="cases">
+          <div><dt>Färdigt verktyg</dt><dd>Vill ni sammanfatta ett möte eller få hjälp att formulera ett mejl? Pröva först om ett verktyg ni redan har och får använda klarar uppgiften.</dd></div>
+          <div><dt>Regler eller low-code</dt><dd>Ska alla ärenden med en viss produktkod till samma kö? En regel i ärendesystemet räcker ofta. Kontrollera hur ni följer upp fel och ändrar regeln.</dd></div>
+          <div><dt>AI-automation i kod</dt><dd>Beskriver kunder samma fel på olika sätt och behöver ni slå upp aktuell orderstatus innan ni kan svara? Vi kopplar ihop systemen via API:er och testar hela flödet, inklusive vad som händer när ett system ligger nere.</dd></div>
+        </dl>
       </section>
 
       <section>
@@ -315,7 +233,7 @@
           </details>
           <details>
             <summary>Varför välja kodbaserad AI-automation framför no-code och färdiga verktyg?</summary>
-            <p>Kodbaserad automation ger versionshantering, automatiska integrationstester på varje pull request och full kontroll över behörigheter och datavägar. Ni äger koden själva och slipper plattformsinlåsning.</p>
+            <p>Vi använder Python och TypeScript när ni behöver anpassade integrationer, versionshantering och automatiska tester av hela flödet. Ni äger koden och dokumentationen. Licenser för anslutna tjänster kan fortfarande behövas.</p>
           </details>
           <details>
             <summary>Hur börjar man med en AI-prototyp till fast pris?</summary>
@@ -329,13 +247,13 @@
           <h2>Vill ni prata om ett konkret problem?</h2>
           <p>Boka 15 minuter direkt med grundaren Johan Studt, eller mejla till johan@vectorpoint.se. Vi arbetar på plats i Göteborg och Kungsbacka samt på distans i hela Sverige.</p>
         </div>
-        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+        <a class="btn" data-goatcounter-click="tjanster-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
       </div>
     </main>
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
-      <span><a href="/">Startsida</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="/guider/">AI-guider</a> · <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/">Startsida</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="tjanster-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
   <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
