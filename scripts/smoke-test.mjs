@@ -279,8 +279,8 @@ const checks = [
     faqDomAnswers.every((ans, i) => ans === faqSchema.mainEntity[i].acceptedAnswer.text)],
   ["llms.txt and robots AI crawlers", llms.includes("Vector Point AB") && llms.includes("559589-2000") &&
     llmsFull.includes("Retrieval-Augmented Generation") &&
-    ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].every((bot) => robots.includes(bot)) &&
-    robots.includes("Disallow: /koncept/")],
+    ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].every((bot) => robots.includes(bot))],
+  ["customer concepts removed", !existsSync("koncept") && !robots.includes("/koncept/")],
   ["entity parity across text and schema", html.includes("AI-konsult") && html.includes("RAG") && html.includes("Kungsbacka") && html.includes("559589-2000")],
   [`pages in sitemap${pagesMissingFromSitemap.length ? ` (missing: ${pagesMissingFromSitemap.join(", ")})` : ""}`, pagesMissingFromSitemap.length === 0],
   [`sitemap pages exist${sitemapPathsWithoutPage.length ? ` (no page: ${sitemapPathsWithoutPage.join(", ")})` : ""}`, sitemapPathsWithoutPage.length === 0],
