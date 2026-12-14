@@ -30,3 +30,18 @@ node prova.mjs svar.json
 Programmet jämför enbart beslut. Det skriver ut avvikelser och missade överlämningar. Returkod 0 betyder att alla beslut matchade vid bedömning, 1 att något beslut avvek och 2 att listan var ofullständig eller felaktig. Använd även [granskningsprotokollet](https://vectorpoint.se/ai-agenter/testprotokoll.csv) för att bedöma svarstext, hänvisningar, faktisk systempåverkan och tidsåtgång manuellt.
 
 Testet är litet och avsiktligt konstruerat. Ett bra resultat säger inget säkert om hur agenten klarar företagets riktiga ärenden. Anpassa reglerna och lägg till egna anonymiserade fall före skarp användning.
+
+<a id="lokal-korning"></a>
+## Lokal körning
+
+Vector Point AB körde de tolv fallen den 14 december 2026 med Ollama 0.40.21 och gemma4:e4b (modellens SHA-256 `eb2177adf7646d15faead94fdad6d3e170dc8015653418a3b7d5d52a6380be5b`). Varje anrop började utan tidigare dialog. Systeminstruktionen ovan och ett JSON-schema med fyra beslut var gemensamma. Temperatur 0, seed 42, högst 128 genererade token och think av. [Läs resultatet och de fem avvikelserna](https://vectorpoint.se/ai-agenter/#modelltest).
+
+Hämta katalogen och kör i den. Första kommandot granskar de sparade besluten utan att kräva en modell. De följande två kräver Ollama på den egna datorn med modellen installerad. De sparar en ny körning separat och granskar den.
+
+```sh
+node prova.mjs gemma-svar.json
+node kor-lokalt.mjs > egna-svar.json
+node prova.mjs egna-svar.json
+```
+
+Den sparade körningen ger returkod 1 eftersom fem beslut avviker från facit. Sju beslut blev rätt. Modellen valde dubblett i sex fall, varav två var rätt, och missade en av fyra obligatoriska överlämningar. Filen innehåller enbart id och beslut. Resultatet gäller den här kombinationen av modell, instruktion, schema och påhittade ärenden. Körningar kan skilja sig åt.

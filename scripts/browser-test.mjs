@@ -367,10 +367,14 @@ try {
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
     }
     const resources = {
-      "ai-agenter": ["testfall.json", "testprotokoll.csv"],
+      "ai-agenter": ["testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
+    if (path === "ai-agenter") {
+      await fallback.locator('#modelltest summary').click();
+      check(await fallback.locator('#modelltest a[download]').isVisible(), "Model decisions accessible without JS");
+    }
     if (path === "tjanster") {
       const report = fallback.locator("#rapportering");
       await report.locator("summary").click();

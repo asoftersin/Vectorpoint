@@ -5,6 +5,7 @@
 ## Svenska arbetsprov och verktyg
 
 - [Testa en supportagent](ai-agenter/test/README.md) med tolv fiktiva kundärenden, facit och ett lokalt testprogram i Node.js. [Prova i webbläsaren](https://vectorpoint.se/ai-agenter/#arbetsprov).
+- [Granska en lokal körning av Gemma 4](https://vectorpoint.se/ai-agenter/#modelltest) på svenska supportärenden. [Sparade beslut](ai-agenter/test/gemma-svar.json) och [körbar kod](ai-agenter/test/kor-lokalt.mjs).
 - [Jämför tre möjliga AI-projekt](https://vectorpoint.se/ai-prototyp/#kalkyl) med granskning och efterarbete inräknat. [Källkod för kalkylen](ai-prototyp/jamfor.js).
 - [Granska en körning av lokal dokumentautomation](https://vectorpoint.se/lokal/#kvittotest) med 20 syntetiska kvitton, modellens sparade svar och facit.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test) med olika läsrätt, indragen åtkomst och frågor som saknar underlag.

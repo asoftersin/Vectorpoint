@@ -85,7 +85,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
       <p class="lead">Vector Point AB bygger AI-agenter för svenska företag som vill ge kundtjänsten svarsförslag med källor. När underlag saknas eller ett beslut krävs lämnar agenten över ärendet till en människa med en sammanfattning av vad som behöver kontrolleras.</p>
 
-      <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
+      <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#modelltest">Se modellens fem fel</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
       <div class="answer-box">
         <strong>Behöver vi en AI-agent?</strong>
         <p>En fast regel räcker för att styra alla fakturafrågor med samma ämnesrad till ekonomi. Om en kund i stället skriver ”ni har dragit dubbelt” behöver någon tolka frågan, hitta rätt betalning och avgöra om underlaget räcker. Där kan en agent hjälpa handläggaren.</p>
@@ -124,6 +124,23 @@
         <h3>Så kan ni testa er egen agent</h3>
         <p>Vi har lagt ut <a href="/ai-agenter/test/testfall.json" download>alla tolv fall med facit (JSON)</a> och <a href="https://github.com/asoftersin/Vectorpoint/tree/main/ai-agenter/test">koden och körinstruktionerna på GitHub</a>. Programmet kan skapa en separat fil utan facit och jämföra agentens beslut med de förväntade.</p>
         <p>En regel som alltid väljer utkast får 4 av 12 rätt och missar alla fyra obligatoriska överlämningar. Det är en enkel jämförelse för just dessa fall. Övningen bedömer vilket beslut som tas. Ni behöver även granska svarstext, källor och vad som faktiskt ändras i systemen.</p>
+      </section>
+
+      <section id="modelltest">
+        <p class="eyebrow">Vector Point AB · Modelltest 14 december 2026</p>
+        <h2>Kan en AI-agent avgöra om ett ärende är en dubblett?</h2>
+        <p>I vårt test av Gemma 4 i Ollama fick modellen 7 av 12 beslut rätt. Den hittade båda dubbletterna men markerade också fyra nya ärenden som redan hanterade. Om kundtjänsten automatiskt hade stängt alla ärenden med den etiketten hade fyra kunder riskerat att bli utan svar.</p>
+        <dl class="cases">
+          <div><dt>Fyra felaktiga dubbletter</dt><dd>I fall 1, 7, 8 och 10 fanns det underlag för ett svarsförslag. I fall 7 fanns till exempel en skanning som visade att paketet lämnat lagret. Inget tydde på att kunden redan fått ett svar.</dd></div>
+          <div><dt>En missad överlämning</dt><dd>I fall 11 ville kunden ändra adress efter att paketet skickats. Modellen valde en följdfråga trots att en handläggare behövde fatta beslut. Tre av fyra obligatoriska överlämningar blev rätt.</dd></div>
+        </dl>
+        <h3>Så kan ni undvika att nya ärenden försvinner</h3>
+        <p>Kontrollera i ärendesystemet att samma meddelande-id från samma kanal redan har behandlats. Två personer kan skriva exakt samma fråga. Saknas en säker träff bör ärendet ligga kvar för granskning. Följ upp hur många nya ärenden som felaktigt sorterats bort.</p>
+        <details>
+          <summary>Granska modellens beslut och kör om testet</summary>
+          <p>Vi körde gemma4:e4b lokalt en gång per fiktivt ärende. Modellen fick kundens meddelande, underlag och ett fallnummer utan facit. Den valde mellan fyra beslut. Ingen order ändrades och inga svar skickades. Vi mätte varken svarskvalitet eller resultat i drift.</p>
+          <p><a href="/ai-agenter/test/gemma-svar.json" download data-goatcounter-click="support-modellbeslut">Hämta modellens tolv beslut (JSON)</a> och jämför med <a href="#testfall">testprotokollet</a>. På GitHub finns <a href="https://github.com/asoftersin/Vectorpoint/tree/main/ai-agenter/test#lokal-korning">instruktion, modellversion och körbar kod</a>. Andra inställningar och ärenden kan ge andra resultat.</p>
+        </details>
       </section>
 
       <section id="testfall">

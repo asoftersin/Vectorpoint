@@ -117,7 +117,16 @@ const sumReceipts = (offset, category) => receipts.reduce((sum, row) =>
 const deviations = receipts.filter(row => row[7] !== row[8]);
 const report = pages.get("tjanster/").split('id="rapportering"')[1]?.split("</section>")[0] || "";
 
+const sample = JSON.parse(await readFile("ai-agenter/test/gemma-svar.json", "utf8"));
+const wrong = supportCases.filter(t => sample.find(a => a.id === t.id)?.beslut !== t.beslut);
 const checks = [
+  ["published model run matches support decisions", sample.length === 12 &&
+    sample.filter(a => a.beslut === "dubblett").length === 6 &&
+    wrong.map(t => t.id).join() === "1,7,8,10,11" &&
+    wrong.filter(t => t.beslut === "överlämning").length === 1 &&
+    sample.find(a => a.id === 11)?.beslut === "följdfråga" &&
+    [1,7,8,10].every(id => sample.find(a => a.id === id)?.beslut === "dubblett") &&
+    pages.get("ai-agenter/").includes("7 av 12 beslut rätt")],
   ["report figures match receipt data", receipts.length === 20 && receipts.every(r => r[5] === r[6]) &&
     sumReceipts(0) === 4142 && sumReceipts(1) === 4142 &&
     sumReceipts(0, "Mat") === 1189 && sumReceipts(1, "Mat") === 1068 &&

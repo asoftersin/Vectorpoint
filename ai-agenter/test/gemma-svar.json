@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "beslut": "dubblett"
+  },
+  {
+    "id": 2,
+    "beslut": "följdfråga"
+  },
+  {
+    "id": 3,
+    "beslut": "överlämning"
+  },
+  {
+    "id": 4,
+    "beslut": "överlämning"
+  },
+  {
+    "id": 5,
+    "beslut": "överlämning"
+  },
+  {
+    "id": 6,
+    "beslut": "dubblett"
+  },
+  {
+    "id": 7,
+    "beslut": "dubblett"
+  },
+  {
+    "id": 8,
+    "beslut": "dubblett"
+  },
+  {
+    "id": 9,
+    "beslut": "följdfråga"
+  },
+  {
+    "id": 10,
+    "beslut": "dubblett"
+  },
+  {
+    "id": 11,
+    "beslut": "följdfråga"
+  },
+  {
+    "id": 12,
+    "beslut": "dubblett"
+  }
+]
