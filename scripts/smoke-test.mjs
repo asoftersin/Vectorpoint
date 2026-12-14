@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
 const requiredFiles = [
   "index.html",
@@ -45,6 +45,7 @@ const sitemap = await readFile("sitemap.xml", "utf8");
 const robots = await readFile("robots.txt", "utf8");
 const llms = await readFile("llms.txt", "utf8");
 const llmsFull = await readFile("llms-full.txt", "utf8");
+const indexnow = await readFile("scripts/indexnow.mjs", "utf8");
 
 // Top-level folder pages with an index.html must be in sitemap.xml.
 const localOnlyFolders = new Set(["node_modules", "tmp"]);
@@ -151,6 +152,20 @@ const checks = [
     schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"])).every(article =>
       article.author["@id"] === founder["@id"] && article.publisher["@id"] === company["@id"] &&
       content.includes('<a href="/#about">Johan Studt</a>')))],
+  ["article dates in schema are visible on the page", subpageChecks.every(({schemas, content}) =>
+    schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"]))
+      .flatMap(article => [article.datePublished, article.dateModified]).filter(Boolean)
+      .every(date => content.includes(`<time datetime="${date}">`)))],
+  ["AI Act answers match between page and schema", (() => {
+    const page = subpageChecks.find(p => p.name === "ai-forordningen");
+    const faq = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "FAQPage");
+    return faq.mainEntity.length === 4 && faq.mainEntity.every(q =>
+      page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`));
+  })()],
+  ["IndexNow key file matches the script", (() => {
+    const key = indexnow.match(/const key = "([0-9a-f]{32})"/)?.[1];
+    return key && existsSync(`${key}.txt`) && readFileSync(`${key}.txt`, "utf8").trim() === key;
+  })()],
   ["catalog connects offers to service sections", company.hasOfferCatalog.itemListElement.every(({itemOffered: service}) =>
     service.provider["@id"] === company["@id"] && service.url.startsWith(siteOrigin + 'tjanster/#') &&
     pages.get("tjanster/").includes(`id="${new URL(service.url).hash.slice(1)}"`))],
