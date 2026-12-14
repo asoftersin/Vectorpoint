@@ -371,6 +371,20 @@ try {
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
+    if (path === "tjanster") {
+      const report = fallback.locator("#rapportering");
+      await report.locator("summary").click();
+      check(await report.getByText(/IMG_4184/).isVisible(), "Report evidence opens without JS");
+      check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        "Open report fits desktop");
+      await fallback.setViewportSize({width: 320, height: 900});
+      check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        "Open report fits narrow screens");
+      const file = fallback.waitForEvent("download");
+      await report.locator("a[download]").click();
+      const csv = await file;
+      check(!await csv.failure() && csv.suggestedFilename() === "resultat.csv", "Report data downloads without JS");
+    }
     for (const name of resources[path] || []) {
       const file = fallback.waitForEvent("download");
       await fallback.locator('a[download][href$="' + name + '"]').click();

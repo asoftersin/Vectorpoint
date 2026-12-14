@@ -13,6 +13,7 @@
 ## Kärnsidor
 - [Startsida](https://vectorpoint.se/): Erbjudande, tre kärnuppdrag, arbetssätt, exempel, grundarens bakgrund, FAQ och direkt bokning.
 - [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och val mellan standardverktyg, regler och automatisering i kod.
+- [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - [Säker AI och RAG](https://vectorpoint.se/saker-ai/): Intern AI-sökning i SharePoint med källhänvisningar och olika läsrätt. Jämför delegerad Microsoft Search med ett separat index och se hur indragen åtkomst testas.
 - [Praktiska AI-guider](https://vectorpoint.se/guider/): Samling av steg-för-steg-guider för AI-agenter, lokal AI, promptar och kod.
 

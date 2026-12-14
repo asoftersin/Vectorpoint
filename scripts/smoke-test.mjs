@@ -110,7 +110,20 @@ for (const source of reachable) {
 const supportCases = JSON.parse(await readFile("ai-agenter/test/testfall.json", "utf8"));
 const protocolRows = (await readFile("ai-agenter/testprotokoll.csv", "utf8")).trim().split(/\r?\n/).slice(1);
 const grade = (...args) => execFileSync(process.execPath, ["ai-agenter/test/prova.mjs", ...args], {encoding: "utf8"});
+// This fixture has integer amounts and no quoted delimiters.
+const receipts = (await readFile("lokal/test/resultat.csv", "utf8")).trim().split(/\r?\n/).slice(1).map(row => row.split(";"));
+const sumReceipts = (offset, category) => receipts.reduce((sum, row) =>
+  category && row[7 + offset] !== category ? sum : sum + Number(row[5 + offset]), 0);
+const deviations = receipts.filter(row => row[7] !== row[8]);
+const report = pages.get("tjanster/").split('id="rapportering"')[1]?.split("</section>")[0] || "";
+
 const checks = [
+  ["report figures match receipt data", receipts.length === 20 && receipts.every(r => r[5] === r[6]) &&
+    sumReceipts(0) === 4142 && sumReceipts(1) === 4142 &&
+    sumReceipts(0, "Mat") === 1189 && sumReceipts(1, "Mat") === 1068 &&
+    sumReceipts(0, "Fika") === 0 && sumReceipts(1, "Fika") === 121 &&
+    deviations.length === 1 && deviations[0][0] === "IMG_4184.jpg" &&
+    ["4 142 kr", "1 189 kr", "1 068 kr", "121 kr", "10,2 procent", "IMG_4184.jpg"].every(text => report.includes(text))],
   ["exercise and downloadable protocol agree", supportCases.length === 12 && protocolRows.length === 12 &&
     supportCases.every(({id, meddelande, underlag, beslut, motiv}, i) =>
       id === i + 1 && protocolRows[i] === [id, "”" + meddelande + "”", underlag, beslut[0].toUpperCase() + beslut.slice(1) + ". " + motiv, "", "", "", ""].join(","))],

@@ -79,5 +79,6 @@ Färdiga verktyg kan räcka för exempelvis mötessammanfattningar. Regler kan r
 
 ## Övriga sidor och resurser
 - https://vectorpoint.se/tjanster/ — Fördjupning i tjänster och jämförelse av arbetssätt
+- [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - https://vectorpoint.se/saker-ai/ — Guide till säker AI-miljö, GDPR-planering och RAG i M365/Azure
 - https://vectorpoint.se/guider/ — Praktiska AI-guider och resurser för företag

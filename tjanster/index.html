@@ -176,6 +176,7 @@
               <li>Källhänvisning i varje svar</li>
               <li>Respekt för befintliga läsbehörigheter</li>
               <li>API-kopplingar till CRM, BI och ärendesystem</li>
+              <li><a href="#rapportering">Automatiserad rapportering med avstämning</a></li>
             </ul>
             <p><a href="/saker-ai/">Så bygger och testar vi AI-sökning i SharePoint</a></p>
           </article>
@@ -191,6 +192,28 @@
             <p><a href="/ai-prototyp/">Jämför tre projekt och se vad som ingår</a></p>
           </article>
         </div>
+      </section>
+
+      <section id="rapportering">
+        <h2>Automatisera rapportering med AI</h2>
+        <p>Vector Point AB bygger rapportflöden som hämtar uppgifter från era system via API:er. AI kan tolka fritext och läsa dokument. Kod räknar ihop beloppen, kontrollerar att alla underlag kommit med och visar vilka rader en medarbetare behöver granska.</p>
+        <div class="card">
+          <p class="eyebrow">Arbetsprov · 20 syntetiska kvitton</p>
+          <h3>Totalsumman stämmer. Kan du godkänna rapporten?</h3>
+          <p>I vårt test läste Gemma 4 alla 20 belopp rätt. Både facit och modellens rapport landade på 4 142 kr. Ändå blev en kategori drygt tio procent för låg.</p>
+          <dl class="cases">
+            <div><dt>Mat</dt><dd>1 068 kr i rapporten mot 1 189 kr i facit. Det saknas 121 kr, alltså 10,2 procent av kategorins värde.</dd></div>
+            <div><dt>Fika</dt><dd>121 kr i rapporten mot 0 kr i facit. Skillnaden tar ut felet i Mat när man summerar alla kategorier.</dd></div>
+          </dl>
+          <details>
+            <summary>Spåra felet till ett enskilt kvitto</summary>
+            <p>Öppna <a href="/lokal/test/resultat.csv" download>resultatfilen (CSV)</a> och jämför kolumnerna för kategori. På raden IMG_4184.jpg från ICA Nära Torget den 8 november valde modellen Fika. Facit anger Mat. Summera beloppen per kategori i respektive kolumnpar för att återskapa rapporten.</p>
+          </details>
+          <p>Kvittona har samma layout och hela kronor. Resultatet gäller en körning på testbilder. <a href="/lokal/#kvittotest">Se modell, testbilder och kod för lokal kvittoläsning</a>.</p>
+        </div>
+        <h3>Hur fångar man felet innan rapporten skickas?</h3>
+        <p>I en pilot jämför vi rapporten med redan granskade underlag. I drift kan ni exempelvis ange vilka kategorier som är tillåtna. Om Fika saknas i den listan går kvittot till granskning. Om både Mat och Fika är tillåtna passerar felet. Då behövs även stickprov bland godkända rader.</p>
+        <p>Mät hur många fel som passerar och hur mycket tid kontrollerna tar. <a href="/ai-prototyp/#kalkyl">Räkna på tidsvinsten för er veckorapport</a>.</p>
       </section>
 
       <section>

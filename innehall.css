@@ -64,6 +64,8 @@ main a:not(.btn) { color: #075bbd; }
 a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-offset: 4px; }
 .navlinks .btn:hover { background: #075bbd; }
 .byline { color: var(--dim); font-size: .9rem; margin-bottom: 20px; }
+#rapportering .card { margin: 22px 0; overflow-wrap: anywhere; }
+#rapportering details { margin-bottom: 16px; }
 .card ul + p { margin-top: 12px; }
 .card p:last-child a { font-weight: 500; }
 .byline time { white-space: nowrap; }

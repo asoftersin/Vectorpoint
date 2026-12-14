@@ -259,6 +259,7 @@ print(f"\nKlart. Totalt {total} kr. Sparat i kvitton.csv")</pre><button type="bu
         <h2>Arbetsprov för lokal AI och kvittoläsning</h2>
         <p>Johan Studt körde Gemma 4 i Ollama på en MacBook Air M1 med 16 GB minne. Testet använde modellen <code>gemma4:e4b</code> och 20 genererade kvittobilder. Modellen läste en bild i taget och skrev datum, butik, belopp och kategori till en CSV-fil.</p>
         <p><strong>Resultat.</strong> Datum, butik och belopp stämde på 20 av 20 kvitton. Butiksnamnen jämfördes utan hänsyn till versaler. Kategorin stämde på 19 av 20. På ett kvitto valde modellen Fika där facit angav Mat. Alla fyra fält stämde därmed på 19 av 20 kvitton.</p>
+        <p><a href="/tjanster/#rapportering">Så påverkade ett enda fel den automatiska rapporten</a>. Totalsumman stämde men kategorin Mat blev 121 kr för låg.</p>
         <p>Resultatfilen visar både facit och modellens svar för varje bild. Ladda ner testpaketet och kör <code>python3 sortera.py</code> i den uppackade mappen med Ollama och modellen installerade. Skriptet anropar Ollama på samma dator.</p>
         <p><a href="/lokal/test/resultat.csv" download>Hämta resultat rad för rad (CSV)</a> · <a href="/lokal/test/kvittotest.zip" download>Hämta testbilder, facit och skript (ZIP)</a></p>
         <p>Bilderna har en gemensam mall och beloppen är i hela kronor. Resultatet gäller den här körningen. För ett pilotprojekt behöver ni prova era egna underlag, mäta hur lång tid granskningen tar och räkna hur ofta något måste rättas.</p>
