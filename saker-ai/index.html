@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-sök i SharePoint med behörigheter och källor | Vectorpoint</title>
-  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Se hur vi testar läsbehörigheter, källor och återkallad åtkomst med fyra konkreta fall.">
+  <title>Intern AI-sökning i SharePoint med behörigheter | Vector Point AB</title>
+  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Jämför två sätt att bevara läsrätt och se hur vi testar källor och återkallad åtkomst.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="Säker AI-miljö och RAG på Microsoft 365 och Azure · Vectorpoint">
-  <meta property="og:description" content="Praktisk arkitektur för organisationer som vill ersätta skugg-AI med kontrollerade AI-miljöer och källbelagd sökning i interna dokument.">
+  <meta property="og:title" content="Intern AI-sökning i SharePoint med behörigheter | Vector Point AB">
+  <meta property="og:description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Jämför två sätt att bevara läsrätt och se hur vi testar källor och återkallad åtkomst.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/saker-ai/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -27,7 +27,7 @@
       },
       {
         "@type": "TechArticle",
-        "headline": "Säker AI och intern sökning i SharePoint",
+        "headline": "Intern AI-sökning i SharePoint med behörigheter",
         "description": "Arkitektur för kontrollerade AI-miljöer, behörighetsstyrd RAG med källhänvisning och automatiska tester innan drift.",
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
@@ -88,7 +88,7 @@
 
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
-      <h1>Säker AI och intern sökning i SharePoint</h1>
+      <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB</p>
       <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
 
@@ -118,6 +118,22 @@
             <p>I flöden för kundtjänst och ärendehantering skickas osäkra eller känsliga fall vidare till en människa i stället för att gissa.</p>
           </li>
         </ul>
+      </section>
+
+      <section id="val-av-sokning">
+        <h2>Två sätt att söka i SharePoint med rätt behörighet</h2>
+        <dl class="cases">
+          <div>
+            <dt>Sök som den inloggade användaren</dt>
+            <dd>För en pilot med SharePoint som enda källa kan vi börja med Microsoft Search via Microsoft Graph. Vid delegerad sökning körs anropet i användarens kontext. Microsoft tillämpar användarens rättigheter på träffarna. Sökningen avgränsas till pilotens bibliotek. Vi kontrollerar att både svar och källänk fungerar för samma inloggade användare.</dd>
+          </div>
+          <div>
+            <dt>Sök i ett separat index</dt>
+            <dd>Ett eget index kan passa när samma fråga ska söka i flera system eller när ni behöver styra hur dokument delas upp för sökningen. Då måste lösningen föra över och uppdatera uppgifter om läsrätt, och filtrera innan några utdrag skickas vidare till språkmodellen. Vid okänd behörighet utesluts dokumentet från svaret.</dd>
+          </div>
+        </dl>
+        <p>Fråga leverantören vad som händer med ett sparat utdrag när en användare förlorar åtkomst. Gör sedan en ny sökning och en följdfråga i den gamla konversationen med samma användare. För nya svar måste systemet kontrollera åtkomsten även till underlag som användes tidigare. Avtala om hur sparad historik ska hanteras.</p>
+        <p>Microsoft beskriver <a href="https://learn.microsoft.com/graph/api/resources/search-api-overview?view=graph-rest-1.0">sökning i den inloggade användarens kontext</a> och <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">behörighetskontroll i ett separat Azure AI Search-index</a>.</p>
       </section>
 
       <section id="rag-test">
