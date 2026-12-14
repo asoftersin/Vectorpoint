@@ -32,6 +32,14 @@ Chromium. To use a browser already installed in the environment:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run test:browser
 ```
 
+After a change is live, tell Bing and the other IndexNow engines which pages
+changed. The script refuses URLs that are missing from the sitemap or not yet
+published:
+
+```sh
+npm run indexnow -- /lokal/ /guider/
+```
+
 ## The experience
 
 The page has one primary next step: a first conversation with Johan. Seven

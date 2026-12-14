@@ -12,6 +12,7 @@
 - **E-post:** johan@vectorpoint.se
 - **Bokning (15 min första samtal):** https://cal.com/johan-studt/15min
 - **LinkedIn:** https://www.linkedin.com/in/johan-studt/
+- **LinkedIn, företagssida:** https://www.linkedin.com/company/vectorpoint-ab/
 - **Instagram:** https://www.instagram.com/johanstudt/
 - **GitHub:** https://github.com/asoftersin
 
@@ -23,6 +24,7 @@
 - https://vectorpoint.se/valja-ai-konsult/#pris beskriver vad som påverkar priset. Något belopp anges inte. Första prototypen avgränsas och prissätts före start. Drift och vidareutveckling bedöms separat.
 - https://vectorpoint.se/ai-agenter/ visar en supportagent som hämtar orderuppgifter och föreslår svar för mänsklig granskning. De tolv testfallen och räkneexemplet är fiktiva.
 - https://vectorpoint.se/saker-ai/#rag-test visar ett fiktivt test av RAG med olika användarbehörigheter i SharePoint.
+- https://vectorpoint.se/ai-forordningen/ beskriver vad AI-förordningen innebär för AI-agenter i kundtjänst, intern dokumentsökning och rekrytering. Upplysningskravet i artikel 50.1 gäller sedan den 2 augusti 2026 och högriskreglerna för bilaga III från den 2 december 2027.
 - https://vectorpoint.se/#about beskriver Johan Studts bakgrund och tidigare arbeten. Exemplen på sajten är illustrationer och utgör inga uppmätta kundresultat.
 
 ## Kärnerbjudande: Vad Vector Point AB bygger
