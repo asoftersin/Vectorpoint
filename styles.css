@@ -1304,6 +1304,8 @@ a { color: inherit; }
 .faq__list > [data-reveal]:nth-child(5) { transition-delay: 0.28s; }
 .faq__list > [data-reveal]:nth-child(6) { transition-delay: 0.35s; }
 .faq__list > [data-reveal]:nth-child(7) { transition-delay: 0.42s; }
+.faq__list > [data-reveal]:nth-child(8) { transition-delay: 0.49s; }
+.faq__list > [data-reveal]:nth-child(9) { transition-delay: 0.56s; }
 
 /* kortens nummerbricka tänds strax efter kortet */
 .vectorpoint-loaded .card[data-reveal] .card__num {

@@ -1,0 +1,75 @@
+# Vector Point AB (Vectorpoint) — Fullständig faktabas
+
+> Vector Point AB är ett svenskt konsultbolag inom praktisk AI-implementation, RAG, säkra AI-miljöer och mjukvaruutveckling, grundat av Johan Studt. Säte i Kungsbacka, verksamt på plats i Göteborgsregionen och på distans i hela Sverige.
+
+## Identitet och kontakt
+- **Bolagsnamn:** Vector Point AB (varumärke: Vectorpoint)
+- **Organisationsnummer:** 559589-2000
+- **Grundare och AI-konsult:** Johan Studt
+- **Geografiskt säte:** Kungsbacka, Halland
+- **Verksamhetsområde:** Göteborg, Kungsbacka, Västra Götaland, Halland och hela Sverige (på plats eller på distans)
+- **Webbplats:** https://vectorpoint.se/
+- **E-post:** johan@vectorpoint.se
+- **Bokning (15 min första samtal):** https://cal.com/johan-studt/15min
+- **LinkedIn:** https://www.linkedin.com/in/johan-studt/
+- **Instagram:** https://www.instagram.com/johanstudt/
+- **GitHub:** https://github.com/asoftersin
+
+## Kärnerbjudande: Vad Vector Point AB bygger
+Vector Point hjälper större företag och organisationer att gå från AI-idé till lösningar som fungerar i daglig drift. Allt byggs som riktig programvara i kod, med versionshantering, automatiska tester och fullt kundägandeskap.
+
+### 1. Säker AI för hela organisationen
+- **Problem:** Medarbetare använder redan AI i verktyg som IT och ledning saknar insyn och kontroll över (skugg-AI).
+- **Lösning:** Kontrollerad AI-miljö i kundens befintliga plattform (till exempel Microsoft 365 och Microsoft Azure), med tydliga behörigheter, loggning, spårbarhet och godkända avtal även när externa AI-tjänster används.
+
+### 2. Avlastning för support och kundtjänst
+- **Problem:** Stora mängder inkommande ärenden och spridd feedback i Teams, e-post, chatt och enkäter som sorteras manuellt.
+- **Lösning:** Automatiserad klassificering, sammanfattning och svarsförslag. Rätt ärende styrs till rätt ägare, och oklara fall eskaleras alltid till en människa.
+
+### 3. Kunskapssök (RAG) och automatiserade flöden på egen data
+- **Problem:** Viktig kunskap ligger låst i interna dokument och rapporter sammanställs manuellt från flera system varje vecka.
+- **Lösning:** Retrieval-Augmented Generation (RAG) mot interna dokument med källhänvisning på varje svar och respekt för befintliga behörigheter, samt API-integrationer mot CRM, BI och ärendesystem för automatiserade rapporter och beslutsunderlag.
+
+### 4. Ingångsmodell: Avgränsad prototyp till fast pris
+- Ett kort första samtal för att reda ut problemet och ge ett ärligt besked om AI är rätt verktyg.
+- Gemensam definition av vad som ska bli bättre och hur det ska mätas innan kod skrivs.
+- En avgränsad prototyp på kundens egen data till fast pris och fast omfattning.
+- Utvärdering mot de uppsatta mätetalen innan kunden beslutar om fortsatt utveckling.
+
+## Teknisk stack och kvalitetssäkring
+- **Modeller och assistenter:** Anthropic Claude, OpenAI, Microsoft Copilot, GitHub Copilot, Google Gemini, Microsoft Azure.
+- **System och utveckling:** Microsoft 365, Microsoft Teams, SharePoint/Azure, HubSpot, Shopify, Python, TypeScript, Playwright, GitHub, GitHub Actions, Azure DevOps, Kubernetes.
+- **Så testas varje ändring:**
+  1. Krav, mätetal och granskningspunkter definieras före första raden kod.
+  2. Varje pull request bygger app och testsvit till ett isolerat Kubernetes-namespace.
+  3. Integrationstester gör riktiga HTTP-anrop mot den körande tjänsten, följt av webbläsarbaserad testning med Playwright och AI-agent som lämnar rapport i pull requesten.
+  4. Rött stoppas i pull requesten och når aldrig kund.
+  5. Kunden äger all kod, dokumentation och kunskap utan inlåsning.
+
+## Grundarens bakgrund (Johan Studt)
+- 12+ år inom mjukvaruutveckling, testautomation och kvalitetssäkring.
+- **2013–2021:** Chalmers, testautomation och testledare.
+- **2021–2026:** Stratsys, QA och AI-system; utsedd till Developer of the Year 2024/2025.
+- **2026–:** Grundare av Vector Point AB; uppdrag hos bland andra Prevas.
+- **Certifieringar:** Azure AI Engineer, ISTQB.
+
+## Jämförelse: Kodbaserad AI-automation vs. low-code/no-code
+- **Testbarhet:** Kodbaserad automation (Python/TypeScript + Playwright/CI-CD) testas automatiskt på varje pull request; low-code saknar ofta riktiga integrationstester per ändring.
+- **Säkerhet och styrning:** Kod ger exakt kontroll över behörigheter, API-anrop, loggning och datavägar i kundens egen molnmiljö.
+- **Ägandeskap:** Kunden äger koden och dokumentationen i sitt eget Git-repo utan licens- eller plattformsinlåsning.
+
+## Vanliga frågor (FAQ)
+1. **Hur vet vi att det ger effekt?** Vi bestämmer tillsammans vad som ska bli bättre och hur det mäts innan vi bygger. Efter prototypen följer vi upp mot just det, så att beslutet om fortsättning vilar på resultat.
+2. **Vad händer med vår data?** Vi kommer överens om vilka data som får behandlas, var de behandlas och vilka tjänster som används, även externa AI-tjänster. Behörigheter, loggning och dataskydd planeras innan vi börjar.
+3. **Kan ni bygga i vår molnmiljö?** Ja. Vi bygger helst i er befintliga plattform, till exempel Microsoft 365 och Azure, så att säkerhet, drift och förvaltning följer era rutiner.
+4. **Kan ni avropas via ramavtal?** Ja, via ramavtal eller direkt. Vi arbetar helst direkt med er, utan mellanhänder.
+5. **Hur börjar vi?** Med ett kort samtal om problemet ni vill lösa. Därefter en avgränsad prototyp på er data till fast pris, innan ni tar ställning till något större.
+6. **Hur skiljer sig kodbaserad AI-automation från low-code och färdiga chattbottar?** Kod ger full versionshantering, automatiska integrationstester på varje ändring och exakt kontroll över behörigheter och datavägar. Ni äger koden i ert eget repository och slipper inlåsning i externa drag-and-drop-verktyg.
+7. **Hur fungerar RAG på våra interna dokument?** Vi kopplar sökningen till era befintliga källor, till exempel SharePoint, Microsoft 365 eller ärendesystem, så att svaren bara bygger på er data med tydlig källhänvisning och respekt för användarnas behörigheter.
+8. **Hur prissätts en första AI-prototyp?** Första prototypen har fast pris och avgränsad omfattning som bestäms tillsammans före start, baserat på datakällor och systemkrav. Ni tar sedan ställning till fortsättning efter utvärdering.
+9. **Var arbetar Vector Point?** Vector Point AB har säte i Kungsbacka, arbetar på plats i Göteborg och Västsverige och levererar på distans till organisationer i hela Sverige.
+
+## Övriga sidor och resurser
+- https://vectorpoint.se/tjanster/ — Fördjupning i tjänster och jämförelse av arbetssätt
+- https://vectorpoint.se/saker-ai/ — Guide till säker AI-miljö, GDPR-planering och RAG i M365/Azure
+- https://vectorpoint.se/guider/ — Index över alla 13 praktiska AI-guider

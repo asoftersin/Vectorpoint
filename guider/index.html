@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praktiska AI-guider och promptar på svenska · Vectorpoint</title>
+  <meta name="description" content="Alla 13 steg-för-steg-guider från Johan Studt och Vector Point AB: bygg AI-agenter i Claude och ChatGPT, kör lokal AI med Ollama och Gemma, och testa nya AI-verktyg i praktiken.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Praktiska AI-guider och promptar på svenska · Vectorpoint">
+  <meta property="og:description" content="Steg-för-steg-guider för AI-agenter i Gmail och kalender, lokal AI på egen dator, Python-kod och nya AI-verktyg.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vectorpoint.se/guider/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/guider/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "AI-guider", "item": "https://vectorpoint.se/guider/" }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "Praktiska AI-guider och promptar på svenska",
+        "url": "https://vectorpoint.se/guider/",
+        "inLanguage": "sv",
+        "publisher": { "@type": "ProfessionalService", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Lönesamtalsagenten i Claude", "url": "https://vectorpoint.se/lon/" },
+            { "@type": "ListItem", "position": 2, "name": "Uppföljningsagenten i Gmail med Claude", "url": "https://vectorpoint.se/agent/" },
+            { "@type": "ListItem", "position": 3, "name": "Mötesagenten i Claude", "url": "https://vectorpoint.se/mote/" },
+            { "@type": "ListItem", "position": 4, "name": "Prenumerationsagenten i Claude", "url": "https://vectorpoint.se/prenumeration/" },
+            { "@type": "ListItem", "position": 5, "name": "Köpgranskaren i ChatGPT", "url": "https://vectorpoint.se/rea/" },
+            { "@type": "ListItem", "position": 6, "name": "Kör AI på din egen dator (Ollama + Gemma)", "url": "https://vectorpoint.se/lokal/" },
+            { "@type": "ListItem", "position": 7, "name": "Installera Claude Apps på datorn", "url": "https://vectorpoint.se/appar/" },
+            { "@type": "ListItem", "position": 8, "name": "Din första ML-modell i Python", "url": "https://vectorpoint.se/modell/" },
+            { "@type": "ListItem", "position": 9, "name": "Canva Cora: tre bilder blir en hemsida", "url": "https://vectorpoint.se/cora/" },
+            { "@type": "ListItem", "position": 10, "name": "Nano Banana 3: var du testar vad", "url": "https://vectorpoint.se/banan/" },
+            { "@type": "ListItem", "position": 11, "name": "Dina hörlurar som livetolk i Google Översätt", "url": "https://vectorpoint.se/tolk/" },
+            { "@type": "ListItem", "position": 12, "name": "Testa GPT-6.2 Astra i ChatGPT", "url": "https://vectorpoint.se/astra/" },
+            { "@type": "ListItem", "position": 13, "name": "Gör din stad till ett 3D-bilspel", "url": "https://vectorpoint.se/spel/" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --line: #e1dcd1;
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; flex-wrap: wrap; }
+    .topbar img { height: 24px; display: block; }
+    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.92rem; color: var(--dim); }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--text); font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 18px; border-radius: 6px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; max-width: 19ch; }
+    .lead { font-size: 1.1rem; color: var(--dim); max-width: 66ch; margin-bottom: 40px; }
+    section { margin-bottom: 44px; }
+    h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .guide { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .guide:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .guide .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .guide h3 { font-size: 1.05rem; font-weight: 600; }
+    .guide p { color: var(--dim); font-size: 0.93rem; }
+    .cta-panel { margin-top: 48px; background: #15171a; color: #f2f2f2; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .cta-panel h2 { color: #fff; margin-bottom: 6px; }
+    .cta-panel p { color: #cfcfcf; max-width: 52ch; }
+    .cta-panel .btn { background: #fff; color: #15171a; }
+    .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .foot a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
+      <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/">Startsida</a>
+        <a href="/tjanster/">Tjänster</a>
+        <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/guider/" aria-current="page">Guider</a>
+        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guider · @johanstudt</p>
+      <h1>Praktiska AI-guider och färdiga promptar.</h1>
+      <p class="lead">Här samlar Johan Studt och Vector Point AB alla steg-för-steg-guider från filmerna om AI i vardag och arbete: konkreta agenter, lokal AI på egen dator, kodexempel och nya modeller att testa själv.</p>
+
+      <section>
+        <h2>AI-agenter för arbete och vardag</h2>
+        <div class="grid">
+          <a class="guide" href="/mote/">
+            <span class="tag">Claude · Kalender &amp; Mejl</span>
+            <h3>Mötesagenten</h3>
+            <p>Går varje morgon igenom kalender och mejl och förbereder dig inför dagens möten. Läser bara.</p>
+          </a>
+          <a class="guide" href="/agent/">
+            <span class="tag">Claude · Gmail</span>
+            <h3>Uppföljningsagenten</h3>
+            <p>Hittar mejl som aldrig fått svar och skriver utkast till uppföljning i Gmail utan att skicka automatiskt.</p>
+          </a>
+          <a class="guide" href="/prenumeration/">
+            <span class="tag">Claude · Gmail &amp; Drive</span>
+            <h3>Prenumerationsagenten</h3>
+            <p>Letar upp abonnemang, prisökningar och provperioder ur mejlen och sammanställer dem i ett Google Sheet.</p>
+          </a>
+          <a class="guide" href="/lon/">
+            <span class="tag">Claude · Karriär</span>
+            <h3>Lönesamtalsagenten</h3>
+            <p>Samlar allt du levererat under året och tar fram tre starka argument med källor inför lönesamtalet.</p>
+          </a>
+          <a class="guide" href="/rea/">
+            <span class="tag">ChatGPT · Prisgranskning</span>
+            <h3>Köpgranskaren</h3>
+            <p>Granskar en produktlänk eller ett produktnamn och jämför pris, frakt, lagerstatus och prishistorik.</p>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Lokal AI, appar och kod</h2>
+        <div class="grid">
+          <a class="guide" href="/lokal/">
+            <span class="tag">Ollama + Gemma · Offline</span>
+            <h3>Kör AI på din egen dator</h3>
+            <p>Installera Ollama, välj rätt Gemma-modell för ditt arbetsminne och omvandla kvitton till tabeller utan internet.</p>
+          </a>
+          <a class="guide" href="/appar/">
+            <span class="tag">Claude Apps · Desktop</span>
+            <h3>Installera det Claude bygger som en app</h3>
+            <p>Paketera små program byggda i Claude som riktiga appar på Mac eller Windows med eget fönster och ikon.</p>
+          </a>
+          <a class="guide" href="/modell/">
+            <span class="tag">Python · scikit-learn</span>
+            <h3>Din första ML-modell i Python</h3>
+            <p>Komplett kodexempel för linjär regression som lär sig sambandet mellan utetemperatur och elförbrukning.</p>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Nya AI-verktyg och modeller</h2>
+        <div class="grid">
+          <a class="guide" href="/cora/">
+            <span class="tag">Canva Cora</span>
+            <h3>Tre bilder blir en färdig hemsida</h3>
+            <p>Ge Canvas AI tre bilder och bygg en komplett hemsida med beställningsflöde och inlägg.</p>
+          </a>
+          <a class="guide" href="/banan/">
+            <span class="tag">Google Gemini · Nano Banana 3</span>
+            <h3>Nano Banana 3: var du testar vad</h3>
+            <p>Översikt över vad du testar i Gemini-appen, Google Flow och för utvecklare, plus färdig prompt.</p>
+          </a>
+          <a class="guide" href="/tolk/">
+            <span class="tag">Google Översätt</span>
+            <h3>Dina hörlurar som tolk</h3>
+            <p>Använd Gemini 4 Live Translate i Google Översätt för live-översättning av över 70 språk direkt i hörlurarna.</p>
+          </a>
+          <a class="guide" href="/astra/">
+            <span class="tag">ChatGPT · GPT-6.2 Astra</span>
+            <h3>Fem prompter för att testa Astra</h3>
+            <p>Färdiga prompter för 3D-spel, presentationer, kalkylark och andra tester i ChatGPT.</p>
+          </a>
+          <a class="guide" href="/spel/">
+            <span class="tag">Google AI Studio + Maps</span>
+            <h3>Din stad som 3D-bilspel</h3>
+            <p>Prompten och rättningarna för att bygga ett 3D-bilspel över Göteborg med fotorealistiska kartor.</p>
+          </a>
+        </div>
+      </section>
+
+      <div class="cta-panel">
+        <div>
+          <h2>Vill ni ha skräddarsydda AI-lösningar i er organisation?</h2>
+          <p>Vector Point AB hjälper företag i Göteborg, Kungsbacka och hela Sverige med säkra AI-miljöer, RAG och kodbaserad automation. Första prototypen byggs till fast pris.</p>
+        </div>
+        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+    </footer>
+  </div>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

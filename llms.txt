@@ -1,0 +1,35 @@
+# Vector Point AB (Vectorpoint)
+
+> Svensk AI-konsult och mjukvaruutvecklare (org.nr 559589-2000) grundad av Johan Studt, med säte i Kungsbacka och bas i Göteborgsregionen. Vector Point AB bygger säkra AI-miljöer, RAG på intern data, supportavlastning och kodbaserade AI-automationer för organisationer i hela Sverige.
+
+## Kärnsidor
+- [Startsida](https://vectorpoint.se/): Erbjudande, tre kärnuppdrag, arbetssätt, exempel, grundarens bakgrund, FAQ och direkt bokning.
+- [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och jämförelse mellan kodbaserad automation och no-code.
+- [Säker AI och RAG](https://vectorpoint.se/saker-ai/): Arkitektur för Microsoft 365 och Azure, behörigheter, loggning, avtal för externa AI-tjänster, källhänvisning och automatisk kvalitetssäkring.
+- [Praktiska AI-guider](https://vectorpoint.se/guider/): Samling av 13 kostnadsfria steg-för-steg-guider för AI-agenter, lokal AI, promptar och kod.
+
+## Företagsfakta i korthet
+- **Juridiskt namn:** Vector Point AB (även skrivet Vectorpoint)
+- **Organisationsnummer:** 559589-2000
+- **Grundare:** Johan Studt (12+ år inom mjukvaruutveckling och kvalitetssäkring, Developer of the Year 2024/2025 på Stratsys, Azure AI Engineer, ISTQB)
+- **Plats och upptagningsområde:** Säte i Kungsbacka, aktiv på plats i Göteborg och Västsverige samt på distans i hela Sverige
+- **Kontakt och bokning:** johan@vectorpoint.se | https://cal.com/johan-studt/15min
+- **Upphandling:** Direktuppdrag eller avrop via ramavtal, helst direkt utan mellanhänder
+
+## Praktiska AI-guider på vectorpoint.se
+- [Lönesamtalsagenten i Claude](https://vectorpoint.se/lon/): Bygg en AI-agent som samlar leveranser och tar fram argument med källor.
+- [Uppföljningsagenten i Gmail och Claude](https://vectorpoint.se/agent/): Hitta obesvarade mejl och skriv utkast i Gmail utan att skicka automatiskt.
+- [Mötesagenten i Claude](https://vectorpoint.se/mote/): Daglig mötesförberedelse från kalender och mejl (endast läsning).
+- [Prenumerationsagenten i Claude](https://vectorpoint.se/prenumeration/): Hitta abonnemang, prisökningar och provperioder i Gmail och spara i Google Sheet.
+- [Köpgranskaren i ChatGPT](https://vectorpoint.se/rea/): Jämför priser, frakt, lager och prishistorik.
+- [Kör AI på din egen dator (Ollama + Gemma)](https://vectorpoint.se/lokal/): Lokal AI för kvitton och tabeller utan att data lämnar datorn.
+- [Claude Apps på datorn](https://vectorpoint.se/appar/): Installera det Claude bygger som en fristående app på Mac eller Windows.
+- [Canva Cora](https://vectorpoint.se/cora/): Från tre bilder till färdig hemsida i Canva.
+- [Nano Banana 3](https://vectorpoint.se/banan/): Var du testar Googles bildmodell i Gemini-appen, Google Flow och för utvecklare.
+- [Hörlurar som livetolk](https://vectorpoint.se/tolk/): Live-översättning i Google Översätt med Gemini 4 Live Translate.
+- [Testa GPT-6.2 Astra i ChatGPT](https://vectorpoint.se/astra/): Fem konkreta prompter för spel, presentationer och kalkylark.
+- [Din stad som 3D-bilspel](https://vectorpoint.se/spel/): Bygg ett 3D-bilspel över Göteborg med Google AI Studio och Google Maps.
+- [Din första ML-modell i Python](https://vectorpoint.se/modell/): Linjär regression i Python med scikit-learn.
+
+## Fullständig kontext
+- [llms-full.txt](https://vectorpoint.se/llms-full.txt): Komplett översikt med tjänstebeskrivningar, jämförelser, arbetssätt och FAQ.

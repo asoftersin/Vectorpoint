@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vectorpoint — Från AI-idé till mätbar effekt</title>
-  <meta name="description" content="Vectorpoint hjälper stora organisationer att lösa verkliga problem med AI: säkra AI-miljöer, avlastning för support och automatiserade flöden på er egen data. Vi enas om vad som ska bli bättre innan vi bygger.">
+  <meta name="description" content="Vectorpoint hjälper stora organisationer som AI-konsult i Göteborg, Kungsbacka och hela Sverige: säkra AI-miljöer, RAG i Microsoft 365 och Azure, supportavlastning och kodbaserade flöden på er egen data.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Vectorpoint — Från AI-idé till mätbar effekt">
-  <meta property="og:description" content="Säkra AI-miljöer, avlastning för support och automatiserade flöden på er egen data, för stora organisationer. Vi enas om vad som ska bli bättre innan vi bygger, och mäter det efteråt.">
+  <meta property="og:description" content="AI-konsult i Göteborg, Kungsbacka och hela Sverige. Säkra AI-miljöer, RAG på er egen data, supportavlastning och kodbaserad automation i Microsoft 365 och Azure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vectorpoint.se/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -15,34 +15,121 @@
   <meta property="og:image:height" content="1260">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vectorpoint — Från AI-idé till mätbar effekt">
-  <meta name="twitter:description" content="Säkra AI-miljöer, avlastning för support och automatiserade flöden på er egen data, för stora organisationer. Vi enas om vad som ska bli bättre innan vi bygger, och mäter det efteråt.">
+  <meta name="twitter:description" content="AI-konsult i Göteborg, Kungsbacka och hela Sverige. Säkra AI-miljöer, RAG på er egen data, supportavlastning och kodbaserad automation i Microsoft 365 och Azure.">
   <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
   <link rel="canonical" href="https://vectorpoint.se/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Vectorpoint",
-    "legalName": "Vector Point AB",
-    "description": "Vectorpoint hjälper stora organisationer att lösa verkliga problem med AI: säkra AI-miljöer, avlastning för support och automatiserade flöden på er egen data. Vi enas om vad som ska bli bättre innan vi bygger.",
-    "url": "https://vectorpoint.se/",
-    "areaServed": "SE",
-    "email": "johan@vectorpoint.se",
-    "image": "https://vectorpoint.se/assets/johan-portrait.jpg",
-    "knowsAbout": ["AI-automation", "Säker AI-miljö", "RAG", "Integrationer", "Testautomation"],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Göteborg",
-      "addressCountry": "SE"
-    },
-    "sameAs": ["https://www.linkedin.com/in/johan-studt/", "https://www.instagram.com/johanstudt/"],
-    "founder": {
-      "@type": "Person",
-      "name": "Johan Studt",
-      "jobTitle": "Grundare",
-      "sameAs": ["https://www.linkedin.com/in/johan-studt/", "https://www.instagram.com/johanstudt/"]
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vectorpoint.se/#website",
+        "url": "https://vectorpoint.se/",
+        "name": "Vectorpoint",
+        "alternateName": ["Vector Point AB", "Vector Point"],
+        "inLanguage": "sv",
+        "publisher": { "@id": "https://vectorpoint.se/#organization" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://vectorpoint.se/#organization",
+        "name": "Vectorpoint",
+        "alternateName": ["Vector Point AB", "Vector Point"],
+        "legalName": "Vector Point AB",
+        "taxID": "559589-2000",
+        "description": "Vectorpoint (Vector Point AB) hjälper stora organisationer som AI-konsult i Göteborg, Kungsbacka och hela Sverige: säkra AI-miljöer, RAG på egen data, avlastning för support och kodbaserad automation i Microsoft 365 och Azure.",
+        "url": "https://vectorpoint.se/",
+        "logo": "https://vectorpoint.se/assets/brand/vectorpoint-logo.svg",
+        "image": "https://vectorpoint.se/assets/johan-portrait.jpg",
+        "email": "johan@vectorpoint.se",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kungsbacka",
+          "addressRegion": "Halland",
+          "addressCountry": "SE"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Göteborg" },
+          { "@type": "City", "name": "Kungsbacka" },
+          { "@type": "AdministrativeArea", "name": "Västra Götaland" },
+          { "@type": "AdministrativeArea", "name": "Halland" },
+          { "@type": "Country", "name": "Sverige" }
+        ],
+        "knowsAbout": [
+          "AI-konsultation",
+          "AI-automation",
+          "Säker AI-miljö",
+          "RAG",
+          "Retrieval-Augmented Generation",
+          "Microsoft 365",
+          "Microsoft Azure",
+          "AI-agenter",
+          "Integrationer",
+          "Testautomation",
+          "Playwright",
+          "Python",
+          "TypeScript",
+          "Kubernetes",
+          "CI/CD"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "AI-tjänster för organisationer",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Säker AI-miljö för hela organisationen",
+                "description": "Kontrollerad AI-miljö med behörigheter, loggning och avtal i er befintliga plattform som Microsoft 365 och Azure."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Avlastning för support och kundtjänst",
+                "description": "Automatisk sortering, sammanfattning och svarsförslag för ärenden och feedback, med eskalering till människa."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "RAG, kunskapssök och flöden på egen data",
+                "description": "Sök och svar i interna dokument med källhänvisning, automatiserade rapporter och API-integrationer."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Avgränsad AI-prototyp till fast pris",
+                "description": "Fast pris och avgränsad omfattning på er egen data före beslut om fortsatt utveckling."
+              }
+            }
+          ]
+        },
+        "sameAs": ["https://github.com/asoftersin", "https://www.linkedin.com/in/johan-studt/", "https://www.instagram.com/johanstudt/"],
+        "founder": { "@id": "https://vectorpoint.se/#founder" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://vectorpoint.se/#founder",
+        "name": "Johan Studt",
+        "jobTitle": "Grundare och AI-konsult",
+        "worksFor": { "@id": "https://vectorpoint.se/#organization" },
+        "award": "Developer of the Year 2024/2025 (Stratsys)",
+        "hasCredential": [
+          { "@type": "EducationalOccupationalCredential", "name": "Azure AI Engineer" },
+          { "@type": "EducationalOccupationalCredential", "name": "ISTQB" }
+        ],
+        "sameAs": ["https://github.com/asoftersin", "https://www.linkedin.com/in/johan-studt/", "https://www.instagram.com/johanstudt/"]
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -74,6 +161,26 @@
         "@type": "Question",
         "name": "Hur börjar vi?",
         "acceptedAnswer": { "@type": "Answer", "text": "Med ett kort samtal om problemet ni vill lösa. Därefter en avgränsad prototyp på er data till fast pris, innan ni tar ställning till något större." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur skiljer sig kodbaserad AI-automation från low-code och färdiga chattbottar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Kod ger versionshantering, automatiska tester på varje ändring och exakt kontroll över behörigheter och datavägar. Ni äger koden i ert eget repository och slipper inlåsning i externa drag-and-drop-verktyg." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur fungerar RAG på våra interna dokument?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Vi kopplar sökningen till era befintliga källor, till exempel SharePoint, Microsoft 365 eller ärendesystem, så att svaren bygger på er egen data med tydlig källhänvisning och respekt för användarnas behörigheter." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur prissätts en första AI-prototyp?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Den första prototypen har fast pris och avgränsad omfattning som vi bestämmer tillsammans före start utifrån datakällor och systemkrav. Efter utvärderingen beslutar ni om ni vill gå vidare." }
+      },
+      {
+        "@type": "Question",
+        "name": "Var i Sverige arbetar Vector Point?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Vector Point AB har säte i Kungsbacka, arbetar på plats i Göteborg och Västsverige och levererar på distans till företag och organisationer i hela Sverige." }
       }
     ]
   }
@@ -104,6 +211,7 @@
         <a href="#build">Så bygger vi</a>
         <a href="#work">Exempel</a>
         <a href="#approach">Börja här</a>
+        <a href="/guider/">Guider</a>
         <a href="#about">Om</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -117,6 +225,7 @@
       <a href="#build">Så bygger vi</a>
       <a href="#work">Exempel</a>
       <a href="#approach">Börja här</a>
+      <a href="/guider/">Guider</a>
       <a href="#about">Om</a>
       <a href="#kontakt">Kontakt</a>
       <a class="btn btn--primary" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="cta-mobilnav">Boka ett samtal</a>
@@ -191,6 +300,7 @@
       <div class="section__head">
         <p class="eyebrow" data-reveal>UPPDRAG</p>
         <h2 data-reveal="blur">Tre problem vi ofta löser.</h2>
+        <p class="section__sub" data-reveal>Som AI-konsult i Göteborg, Kungsbacka och hela Sverige bygger vi lösningar i kod på er egen plattform. <a href="/tjanster/">Läs mer om våra tjänster</a> eller <a href="/saker-ai/">säker AI och RAG</a>.</p>
       </div>
       <div class="grid grid--3">
         <article class="card" data-reveal="scale">
@@ -207,8 +317,8 @@
         </article>
         <article class="card" data-reveal="scale">
           <span class="card__num">03</span>
-          <h3>Kunskap och flöden på er egen data</h3>
-          <p>Sök och svar i interna dokument med källhänvisning, rapporter som sammanställs automatiskt och integrationer mellan era system.</p>
+          <h3>RAG, kunskap och flöden på er egen data</h3>
+          <p>Sök och svar i interna dokument (RAG) med källhänvisning och rätt behörighet, rapporter som sammanställs automatiskt och integrationer mellan era system.</p>
           <a class="service__next" href="#work-report">Se en rapport byggas automatiskt <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </article>
       </div>
@@ -576,19 +686,20 @@
         <div class="about__photo about__photo--cut"><span class="about__word" aria-hidden="true">STUDT</span><img src="assets/johan-cutout.webp" alt="Johan Studt, grundare av Vectorpoint" width="640" height="650" loading="lazy"></div>
         <div class="about__text">
           <h3>Johan Studt</h3>
-          <p class="about__role">Grundare, Vector Point AB</p>
+          <p class="about__role">Grundare och AI-konsult, Vector Point AB</p>
           <p>Jag bygger AI-lösningar som ska fungera i drift, inte bara i en demo. Jag har arbetat med mjukvaruutveckling och kvalitetssäkring i mer än tolv år, på Chalmers och Stratsys, från testautomation med Selenium och Playwright till agentbaserade AI-flöden i drift. På Stratsys utsågs jag till Developer of the Year 2024/2025.</p>
           <p>Erfarenheten säger att det som inte testas går sönder, alltid vid fel tillfälle. Därför byggs och testas allt jag levererar som riktig mjukvara.</p>
-          <p>Du pratar med mig från första samtalet, utan mellanhänder. På Instagram gör jag korta filmer om AI och teknik för företag.</p>
+          <p>Du pratar med mig från första samtalet, utan mellanhänder. På Instagram gör jag korta filmer om AI och teknik för företag, och alla steg-för-steg-guider finns samlade här på sajten.</p>
           <ul class="about__facts" aria-label="Bakgrund">
             <li>12+ år mjukvaruutveckling &amp; QA</li>
             <li>Developer of the Year 2024/25</li>
             <li>Azure AI Engineer</li>
             <li>ISTQB</li>
-            <li>Göteborg</li>
+            <li>Kungsbacka &amp; Göteborg</li>
           </ul>
           <div class="about__actions">
             <a class="btn btn--primary" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="cta-om">Boka ett samtal</a>
+            <a class="btn btn--ghost" href="/guider/">AI-guider</a>
             <a class="btn btn--ghost" href="https://www.linkedin.com/in/johan-studt/" target="_blank" rel="noreferrer" data-goatcounter-click="contact-linkedin-om">LinkedIn</a>
             <a class="btn btn--ghost" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="instagram-om">Instagram</a>
           </div>
@@ -622,6 +733,22 @@
         <details class="faq__item" data-reveal>
           <summary>Hur börjar vi?<span class="faq__icon" aria-hidden="true">+</span></summary>
           <p>Med ett kort samtal om problemet ni vill lösa. Därefter en avgränsad prototyp på er data till fast pris, innan ni tar ställning till något större.</p>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary>Hur skiljer sig kodbaserad AI-automation från low-code och färdiga chattbottar?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <p>Kod ger versionshantering, automatiska tester på varje ändring och exakt kontroll över behörigheter och datavägar. Ni äger koden i ert eget repository och slipper inlåsning i externa drag-and-drop-verktyg.</p>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary>Hur fungerar RAG på våra interna dokument?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <p>Vi kopplar sökningen till era befintliga källor, till exempel SharePoint, Microsoft 365 eller ärendesystem, så att svaren bygger på er egen data med tydlig källhänvisning och respekt för användarnas behörigheter.</p>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary>Hur prissätts en första AI-prototyp?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <p>Den första prototypen har fast pris och avgränsad omfattning som vi bestämmer tillsammans före start utifrån datakällor och systemkrav. Efter utvärderingen beslutar ni om ni vill gå vidare.</p>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary>Var i Sverige arbetar Vector Point?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <p>Vector Point AB har säte i Kungsbacka, arbetar på plats i Göteborg och Västsverige och levererar på distans till företag och organisationer i hela Sverige.</p>
         </details>
       </div>
     </section>
@@ -684,7 +811,7 @@
               <a href="https://www.linkedin.com/in/johan-studt/" target="_blank" rel="noreferrer" data-goatcounter-click="contact-linkedin">Johan Studt</a>
             </li>
           </ul>
-          <p class="contact__org">Vector Point AB · Göteborg</p>
+          <p class="contact__org">Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</p>
         </aside>
       </div>
     </section>
@@ -707,6 +834,9 @@
         <a href="#about">Om</a>
         <a href="#faq">FAQ</a>
         <a href="#kontakt">Kontakt</a>
+        <a href="/tjanster/">Tjänster i detalj</a>
+        <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/guider/">AI-guider</a>
       </div>
       <div class="footer__col">
         <h3>Kontakt</h3>
@@ -717,8 +847,8 @@
       </div>
     </div>
     <div class="footer__base">
-      <span>© 2026 Vector Point AB · vectorpoint.se</span>
-      <span>Göteborg, Sverige</span>
+      <span>© 2026 Vector Point AB · Org.nr 559589-2000 · vectorpoint.se</span>
+      <span>Kungsbacka &amp; Göteborg, Sverige</span>
     </div>
   </footer>
 

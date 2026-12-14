@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Säker AI-miljö, Microsoft 365, Azure och RAG · Vectorpoint</title>
+  <meta name="description" content="Så bygger Vector Point AB säkra AI-miljöer och RAG på Microsoft 365 och Azure med behörighetskontroll, loggning, källhänvisning och automatiska integrationstester före drift.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Säker AI-miljö och RAG på Microsoft 365 och Azure · Vectorpoint">
+  <meta property="og:description" content="Praktisk arkitektur för organisationer som vill ersätta skugg-AI med kontrollerade AI-miljöer och källbelagd sökning i interna dokument.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/saker-ai/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/saker-ai/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "Säker AI & RAG", "item": "https://vectorpoint.se/saker-ai/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Säker AI-miljö, Microsoft 365, Azure och RAG för organisationer",
+        "description": "Arkitektur för kontrollerade AI-miljöer, behörighetsstyrd RAG med källhänvisning och automatiska tester innan drift.",
+        "url": "https://vectorpoint.se/saker-ai/",
+        "inLanguage": "sv",
+        "author": {
+          "@type": "Person",
+          "name": "Johan Studt",
+          "url": "https://www.linkedin.com/in/johan-studt/"
+        },
+        "publisher": {
+          "@type": "ProfessionalService",
+          "name": "Vector Point AB",
+          "url": "https://vectorpoint.se/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Hur stoppar man skugg-AI på företaget?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Genom att ge medarbetarna en kontrollerad AI-miljö i er befintliga plattform som är lika enkel att använda som publika chattverktyg, men med centrala behörigheter, loggning och tydliga avtal för vilka tjänster som används." }
+          },
+          {
+            "@type": "Question",
+            "name": "Hur hindrar man att RAG läcker dokument till fel person?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sökindexet och hämtningen respekterar användarens faktiska behörigheter i källsystemen, till exempel SharePoint och Microsoft 365. Dessutom visas källhänvisningar så att svaren går att kontrollera direkt mot originaldokumentet." }
+          },
+          {
+            "@type": "Question",
+            "name": "Hur testas AI-lösningen innan den når användare?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Varje ändring i en pull request byggs och testas i ett isolerat Kubernetes-namespace med riktiga HTTP-integrationstester och en webbläsarbaserad testsvit. Ändringar som fallerar stoppas i pull requesten." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --bg-alt: #efece5;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --line: #e1dcd1;
+      --line-strong: #bdb6a8;
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 48px; flex-wrap: wrap; }
+    .topbar img { height: 24px; display: block; }
+    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.92rem; color: var(--dim); }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--text); font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 18px; border-radius: 6px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; max-width: 19ch; }
+    .lead { font-size: 1.12rem; color: var(--dim); max-width: 68ch; margin-bottom: 28px; }
+    .answer-box { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 48px; }
+    .answer-box strong { display: block; font-size: 0.85rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+    .answer-box p { color: var(--dim); }
+    section { margin-bottom: 52px; }
+    h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -0.015em; margin-bottom: 14px; }
+    section > p { color: var(--dim); max-width: 70ch; margin-bottom: 16px; }
+    .checklist { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .checklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .checklist h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .checklist p { color: var(--dim); font-size: 0.94rem; }
+    .faq { display: grid; gap: 12px; margin-top: 18px; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+    summary { cursor: pointer; font-weight: 500; }
+    details p { margin-top: 10px; color: var(--dim); }
+    .cta-panel { background: #15171a; color: #f2f2f2; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .cta-panel h2 { color: #fff; margin-bottom: 6px; }
+    .cta-panel p { color: #cfcfcf; max-width: 52ch; }
+    .cta-panel .btn { background: #fff; color: #15171a; }
+    .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .foot a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 720px) { .checklist { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
+      <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/">Startsida</a>
+        <a href="/tjanster/">Tjänster</a>
+        <a href="/saker-ai/" aria-current="page">Säker AI &amp; RAG</a>
+        <a href="/guider/">Guider</a>
+        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
+      <h1>Säker AI-miljö och RAG på er egen data.</h1>
+      <p class="lead">När medarbetare klistrar in internt material i privata chattkonton tappar organisationen kontrollen. Vector Point AB hjälper er att bygga en styrd AI-miljö och källbelagd dokumentsökning (RAG) i Microsoft 365, Azure eller era egna system.</p>
+
+      <div class="answer-box">
+        <strong>Kort svar</strong>
+        <p>En säker AI-miljö byggs i er befintliga plattform där behörigheter, loggning och godkända avtal för datahantering planeras före första raden kod. Med RAG (Retrieval-Augmented Generation) kopplas svaren till era egna dokument med tydliga källhänvisningar och utan att användare ser material de saknar behörighet till.</p>
+      </div>
+
+      <section>
+        <h2>Vad som måste vara på plats innan AI möter intern data</h2>
+        <p>Säkerhet är inget man lägger på sist i ett projekt. Vi planerar datavägar, åtkomst och uppföljning innan bygget startar.</p>
+        <ul class="checklist">
+          <li>
+            <h3>Tydliga avtal för data och AI-tjänster</h3>
+            <p>Vi kommer överens om exakt vilka data som får behandlas, var de behandlas och vilka tjänster som används, inklusive eventuella externa AI-tjänster.</p>
+          </li>
+          <li>
+            <h3>Behörighetsstyrning och spårbarhet</h3>
+            <p>Åtkomst följer era befintliga roller i Microsoft 365 och Azure. Anrop och händelser loggas så att ni alltid kan följa vad som skett.</p>
+          </li>
+          <li>
+            <h3>RAG med källhänvisning i varje svar</h3>
+            <p>Svaren i intern sökning och rapportering byggs på hämtade källor med direktlänk eller dokumentreferens, så att mottagaren alltid kan verifiera fakta.</p>
+          </li>
+          <li>
+            <h3>Människa i loopen för oklara fall</h3>
+            <p>I flöden för kundtjänst och ärendehantering skickas osäkra eller känsliga fall vidare till en människa i stället för att gissa.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Kvalitetssäkring i varje pull request</h2>
+        <p>Det som skiljer en stabil AI-lösning från en skör demo är hur ändringar testas innan de släpps. Med över tolv års bakgrund inom mjukvaruutveckling och kvalitetssäkring bygger vi samma skyddsnät som i ett produktbolag.</p>
+        <ul class="checklist">
+          <li>
+            <h3>Isolerad testmiljö per ändring</h3>
+            <p>Varje pull request bygger applikation och testimage i ett isolerat Kubernetes-namespace.</p>
+          </li>
+          <li>
+            <h3>Riktiga integrationstester</h3>
+            <p>Skriptade integrationstester gör riktiga HTTP-anrop mot den körande tjänsten innan koden får gå vidare.</p>
+          </li>
+          <li>
+            <h3>Webbläsartest med Playwright &amp; AI</h3>
+            <p>Efter gröna integrationstester verifierar webbläsartester och en utforskande testagent flödet och lämnar rapport i pull requesten.</p>
+          </li>
+          <li>
+            <h3>Fullt ägandeskap utan inlåsning</h3>
+            <p>Ni äger koden, testerna och dokumentationen i er egen miljö och kan förvalta lösningen vidare själva.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Vanliga frågor om säker AI och RAG</h2>
+        <div class="faq">
+          <details>
+            <summary>Hur stoppar man skugg-AI på företaget?</summary>
+            <p>Genom att ge medarbetarna en kontrollerad AI-miljö i er befintliga plattform som är lika enkel att använda som publika chattverktyg, men med centrala behörigheter, loggning och tydliga avtal för vilka tjänster som används.</p>
+          </details>
+          <details>
+            <summary>Hur hindrar man att RAG läcker dokument till fel person?</summary>
+            <p>Sökindexet och hämtningen respekterar användarens faktiska behörigheter i källsystemen, till exempel SharePoint och Microsoft 365. Dessutom visas källhänvisningar så att svaren går att kontrollera direkt mot originaldokumentet.</p>
+          </details>
+          <details>
+            <summary>Hur testas AI-lösningen innan den når användare?</summary>
+            <p>Varje ändring i en pull request byggs och testas i ett isolerat Kubernetes-namespace med riktiga HTTP-integrationstester och en webbläsarbaserad testsvit. Ändringar som fallerar stoppas i pull requesten.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="cta-panel">
+        <div>
+          <h2>Vill ni säkra AI-användningen i er organisation?</h2>
+          <p>Vi börjar med ett kort samtal om er plattform, era data och var värdet är störst, utan mellanhänder.</p>
+        </div>
+        <a class="btn" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+    </footer>
+  </div>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 
 const requiredFiles = [
   "index.html",
@@ -13,6 +13,11 @@ const requiredFiles = [
   "favicon.svg",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
+  "llms-full.txt",
+  "tjanster/index.html",
+  "saker-ai/index.html",
+  "guider/index.html",
   "404.html",
 ];
 
@@ -26,6 +31,51 @@ const html = await readFile("index.html", "utf8");
 const css = await readFile("styles.css", "utf8");
 const js = await readFile("script.js", "utf8");
 const sitemap = await readFile("sitemap.xml", "utf8");
+const robots = await readFile("robots.txt", "utf8");
+const llms = await readFile("llms.txt", "utf8");
+const llmsFull = await readFile("llms-full.txt", "utf8");
+
+// Top-level folder pages with an index.html must be in sitemap.xml.
+const localOnlyFolders = new Set(["node_modules", "tmp"]);
+const folderPages = readdirSync(".", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") && !localOnlyFolders.has(entry.name))
+  .filter((entry) => existsSync(`${entry.name}/index.html`))
+  .map((entry) => entry.name);
+const siteOrigin = "https://vectorpoint.se/";
+const sitemapWithoutComments = sitemap.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+const sitemapUrls = [...sitemapWithoutComments.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map(([, url]) => url);
+const sitemapOffSite = sitemapUrls.filter((url) => !url.startsWith(siteOrigin));
+const safeDecode = (path) => {
+  try {
+    return decodeURI(path);
+  } catch {
+    return null;
+  }
+};
+const sitemapRawPaths = sitemapUrls.filter((url) => url.startsWith(siteOrigin)).map((url) => url.slice(siteOrigin.length));
+const sitemapPaths = sitemapRawPaths.map(safeDecode);
+const pagesMissingFromSitemap = folderPages.filter((name) => !sitemapPaths.includes(`${name}/`));
+const isPage = (path) =>
+  path.endsWith("/") ? existsSync(`${path}index.html`) : existsSync(path) && statSync(path).isFile();
+const sitemapPathsWithoutPage = sitemapRawPaths.filter((raw, i) => {
+  const path = sitemapPaths[i];
+  return path === null || (path !== "" && !isPage(path));
+});
+
+const parseJsonLd = (doc) =>
+  [...doc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
+const indexSchemas = parseJsonLd(html);
+const faqSchema = indexSchemas.find((s) => s["@type"] === "FAQPage");
+const faqDomAnswers = [...html.matchAll(/<details class="faq__item"[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map(([, t]) => t.trim());
+const subpageChecks = await Promise.all(
+  folderPages.map(async (name) => {
+    const content = await readFile(`${name}/index.html`, "utf8");
+    const schemas = parseJsonLd(content);
+    const hasCanonical = content.includes(`<link rel="canonical" href="https://vectorpoint.se/${name}/">`);
+    const hasLlmsLink = content.includes('href="https://vectorpoint.se/llms.txt"');
+    return { name, schemas, hasCanonical, hasLlmsLink, content };
+  })
+);
 
 const checks = [
   // The first screen has to do three things: say what we do, show who you would
@@ -132,8 +182,20 @@ const checks = [
   ["og image", html.includes('property="og:image"') && html.includes("assets/og-image.png")],
   ["twitter card", html.includes('name="twitter:card"')],
   ["canonical", html.includes('rel="canonical"') && html.includes("https://vectorpoint.se/")],
-  ["json-ld", html.includes("application/ld+json") && html.includes("ProfessionalService")],
-  ["faq schema", html.includes('"FAQPage"') && html.includes("Hur vet vi att det ger effekt?")],
+  ["json-ld", html.includes("application/ld+json") && html.includes("ProfessionalService") &&
+    indexSchemas.some((s) => Array.isArray(s["@graph"]) && s["@graph"].some((n) => n["@type"] === "OfferCatalog" || (n["@type"] === "ProfessionalService" && n.hasOfferCatalog)))],
+  ["faq schema", Boolean(faqSchema) && html.includes("Hur vet vi att det ger effekt?") &&
+    faqDomAnswers.length === faqSchema.mainEntity.length &&
+    faqDomAnswers.every((ans, i) => ans === faqSchema.mainEntity[i].acceptedAnswer.text)],
+  ["llms.txt and robots AI crawlers", llms.includes("Vector Point AB") && llms.includes("559589-2000") &&
+    llmsFull.includes("Retrieval-Augmented Generation") &&
+    ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"].every((bot) => robots.includes(bot)) &&
+    robots.includes("Disallow: /koncept/")],
+  ["entity parity across text and schema", html.includes("AI-konsult") && html.includes("RAG") && html.includes("Kungsbacka") && html.includes("559589-2000")],
+  [`pages in sitemap${pagesMissingFromSitemap.length ? ` (missing: ${pagesMissingFromSitemap.join(", ")})` : ""}`, pagesMissingFromSitemap.length === 0],
+  [`sitemap pages exist${sitemapPathsWithoutPage.length ? ` (no page: ${sitemapPathsWithoutPage.join(", ")})` : ""}`, sitemapPathsWithoutPage.length === 0],
+  [`sitemap urls canonical${sitemapOffSite.length ? ` (off-site: ${sitemapOffSite.join(", ")})` : ""}`, sitemapOffSite.length === 0],
+  ["all folder pages have valid JSON-LD, canonical and llms link", subpageChecks.every((p) => p.schemas.length > 0 && p.hasCanonical && p.hasLlmsLink)],
   ["difference section", html.includes('id="difference"') && html.includes("Integrationstester") && html.includes("Testat som programvara")],
   ["about section", html.includes('id="about"') && html.includes("Johan Studt") && css.includes(".about__inner") && html.includes('data-goatcounter-click="cta-om"')],
   ["game removed", !html.includes("hitta-felet") && !sitemap.includes("hitta-felet") && !existsSync("hitta-felet")],
