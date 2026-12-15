@@ -9,6 +9,7 @@
 - [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument.
 - [AI-förordningen när ni inför en AI-agent](https://vectorpoint.se/ai-forordningen/): Vad som gäller för kundtjänst, intern sökning och rekrytering, med datum efter förordning (EU) 2026/1744 och länkar till lagtexten.
+- [AI-testning av pull requests](https://vectorpoint.se/ai-testning/): Skriptade Playwright-tester och en utforskande AI-agent mot samma ändring i Kubernetes, med körbart exempel, sparade körningar och YAML.
 - [Om Johan Studt](https://vectorpoint.se/#about): AI-konsult och grundare av Vector Point AB, bakgrund och kontaktvägar.
 
 ## Kärnsidor
