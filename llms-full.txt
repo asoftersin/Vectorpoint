@@ -84,4 +84,7 @@ Färdiga verktyg kan räcka för exempelvis mötessammanfattningar. Regler kan r
 - https://vectorpoint.se/tjanster/ — Fördjupning i tjänster och jämförelse av arbetssätt
 - [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - https://vectorpoint.se/saker-ai/ — Guide till säker AI-miljö, GDPR-planering och RAG i M365/Azure
-- https://vectorpoint.se/guider/ — Praktiska AI-guider och resurser för företag
+- https://vectorpoint.se/guider/ — AI-guider och promptar på svenska från Johan Studt och Vector Point AB.
+- https://vectorpoint.se/guider/#kom-igang — Var ska ett företag börja med AI? Välj en återkommande uppgift med känt resultat och jämför med dagens arbetssätt. Räkna in granskning och rättningar.
+- https://vectorpoint.se/guider/#foretag — Arbetsprov, kalkyl, offertmall och guider för företag.
+- https://vectorpoint.se/guider/#filmguider — Guider från filmerna om AI-agenter, lokal AI, kod och verktyg.

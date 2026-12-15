@@ -152,6 +152,14 @@ const checks = [
     schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"])).every(article =>
       article.author["@id"] === founder["@id"] && article.publisher["@id"] === company["@id"] &&
       content.includes('<a href="/#about">Johan Studt</a>')))],
+  ["guide index matches visible titles, URLs and order", (() => {
+    const { content, schemas } = subpageChecks.find(p => p.name === "guider");
+    const list = schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "CollectionPage").mainEntity;
+    const cards = [...content.matchAll(/<a class="guide" href="([^"]+)">[^]*?<h3>([^<]+)<\/h3>/g)];
+    return cards.length > 0 && cards.length === list.numberOfItems && cards.length === list.itemListElement.length &&
+      list.itemListElement.every(({ position, url, name }, i) => position === i + 1 &&
+        url === new URL(cards[i][1], siteOrigin).href && name === cards[i][2]);
+  })()],
   ["article dates in schema are visible on the page", subpageChecks.every(({schemas, content}) =>
     schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"]))
       .flatMap(article => [article.datePublished, article.dateModified]).filter(Boolean)
