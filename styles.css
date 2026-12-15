@@ -2856,3 +2856,17 @@ html.is-booking { overflow: hidden; }
 }
 
 .prototype__copy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Säljöversyn 2026-12-15: tydlig CTA direkt efter problemen */
+.services__cta {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.services__cta p { margin: 0; color: var(--text-dim); max-width: 620px; }
