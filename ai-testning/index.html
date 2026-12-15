@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-testning av pull requests | Agent och Playwright · Vectorpoint</title>
+  <meta name="description" content="Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Låt en AI-agent testa varje pull request">
+  <meta property="og:description" content="Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/ai-testning/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/ai-testning/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hem",
+          "item": "https://vectorpoint.se/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI-testning",
+          "item": "https://vectorpoint.se/ai-testning/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vectorpoint.se/ai-testning/#artikel",
+      "url": "https://vectorpoint.se/ai-testning/",
+      "inLanguage": "sv",
+      "headline": "Låt en AI-agent testa varje pull request",
+      "description": "Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.",
+      "datePublished": "2026-12-15",
+      "image": "https://vectorpoint.se/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://vectorpoint.se/#founder",
+        "name": "Johan Studt",
+        "url": "https://vectorpoint.se/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://vectorpoint.se/#organization",
+        "name": "Vector Point AB",
+        "url": "https://vectorpoint.se/"
+      },
+      "citation": [
+        "https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/",
+        "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan en AI-agent ersätta våra Playwright-tester?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Skriptade tester ger samma besked varje gång och visar att sådant som fungerade i går fortfarande fungerar. Agenten letar efter det ingen har skrivit ett test för. När den hittar ett riktigt fel skriver ni ett vanligt test för det."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ska agenten få stoppa en merge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Börja med att låta den rapportera utan att stoppa. Samma agent kan ge olika svar på samma kod. Låt ett fynd stoppa först när en människa eller ett skriptat test har återskapat det."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ska agenten köras samtidigt som de skriptade testerna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Båda sätten fungerar. Kör dem samtidigt om ni vill ha hela svaret så fort som möjligt. Låt agenten vänta på gröna tester om varje körning kostar pengar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Räcker ett eget namespace i Kubernetes för att isolera agenten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Ett namespace håller isär namn och resurser men stoppar ingen nätverkstrafik. För det behövs en NetworkPolicy och ett nätverksplugin som stöder den."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/innehall.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
+      <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/tjanster/">Tjänster</a>
+        <a href="/ai-agenter/">AI-agenter</a>
+        <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/valja-ai-konsult/">Välja konsult</a>
+        <a href="/guider/">Guider</a>
+        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">AI-testning i praktiken</p>
+      <h1>Låt en AI-agent testa varje pull request</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-15">15 december 2026</time></p>
+      <p class="lead">Allt mer kod skrivs av AI. Att den bygger säger inte mycket om hur den fungerar för en användare. Här är ett upplägg där två olika testare får prova samma ändring innan den slås ihop.</p>
+
+      <div class="answer-box">
+        <strong>Hur fungerar det?</strong>
+        <p>Varje pull request får en egen körande kopia av tjänsten i Kubernetes. En podd kör skriptade Playwright-tester. I en annan utforskar en AI-agent samma tjänst i en riktig webbläsare och skriver en rapport i pull requesten. De skriptade testerna avgör om ändringen får gå vidare.</p>
+      </div>
+
+      <section id="tva-testare">
+        <h2>Vad ska testas av vem?</h2>
+        <dl class="cases">
+          <div><dt>Skriptade tester</dt><dd>Sådant ni redan vet måste fungera, till exempel inloggning, beställning och fel som har rättats tidigare. Samma kod ska ge samma svar varje gång.</dd></div>
+          <div><dt>AI-agenten</dt><dd>Kombinationer och gränsfall som ingen har skrivit ett test för. Agenten får adressen, produktreglerna och ett begränsat antal steg. Sedan väljer den själv vad den provar.</dd></div>
+          <div><dt>Människan</dt><dd>Bedömer agentens fynd, återskapar dem och avgör vad som är ett fel. Ett bekräftat fynd blir ett nytt skriptat test.</dd></div>
+        </dl>
+      </section>
+
+      <section id="exempel">
+        <p class="eyebrow">Arbetsprov · Vector Point AB</p>
+        <h2>Fem gröna tester och tre fel</h2>
+        <p>Vi byggde en liten webbutik där kunden kan köpa mugg, bricka och tekanna. Butiken är påhittad och tre fel lade vi in med flit. Frakten blir inte gratis vid exakt 500 kr, antalet kan sättas över 10 och samma rabattkod går att använda flera gånger. Fem skriptade Playwright-tester gick igenom ändå, alla fem på sex sekunder.</p>
+        <p>Sedan fick en AI-agent utforska samma butik i en riktig webbläsare. Den fick produktreglerna, men inte veta vilka fel som fanns. Agenten körde språkmodellen Gemma 4 (gemma4:e4b) lokalt på en MacBook Air M1, så ingenting lämnade datorn. Varje körning fick 25 steg. Efteråt granskade samma modell varje steg för sig, utan att se vad agenten själv hade rapporterat.</p>
+        <div class="tabell"><table>
+          <caption>Fem körningar med gemma4:e4b, högst 25 steg</caption>
+          <thead><tr><th scope="col">Körning</th><th scope="col">Fel som uppstod</th><th scope="col">Agenten rapporterade</th><th scope="col">Granskningen hittade</th><th scope="col">Falsklarm</th><th scope="col">Tid</th></tr></thead>
+          <tbody><tr><td>1</td><td>antalet</td><td>inget</td><td>antalet</td><td>1</td><td>8 min</td></tr><tr><td>2</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet</td><td>0</td><td>11 min</td></tr><tr><td>3</td><td>antalet</td><td>inget</td><td>antalet</td><td>4</td><td>12 min</td></tr><tr><td>4</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet, rabattkoden</td><td>0</td><td>11 min</td></tr><tr><td>5</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet</td><td>2</td><td>12 min</td></tr></tbody>
+        </table></div>
+        <p>Agenten fick fram felet med antalet i alla fem körningarna och rabattkoden i tre. Själv rapporterade den inte ett enda av dem. Den enda rapporten den skrev var fel, eftersom den påstod att 10 stycken bröt mot regeln. Granskningen hittade antalet varje gång men rabattkoden bara en av tre gånger. Den slog larm 42 gånger och 6 av dem var falsklarm.</p>
+        <dl class="cases">
+          <div><dt>Låt någon annan bedöma</dt><dd>Agenten var bra på att framkalla fel men dålig på att se dem. Ett separat steg som bara bedömer sidan mot reglerna gjorde störst skillnad.</dd></div>
+          <div><dt>Agenten hittar inte allt</dt><dd>Ingen körning provade en varukorg på exakt 500 kr, så fraktfelet hittades aldrig. Ett gränsvärde ni känner till ska ha ett skriptat test.</dd></div>
+          <div><dt>Samla larmen</dt><dd>42 larm för två fel är för mycket att läsa i en pull request. Slå ihop larm om samma regel och visa det första steget där felet syntes.</dd></div>
+        </dl>
+        <p>Det här är ett litet exempel med en liten modell, och resultatet gäller bara den här butiken. En större modell gör troligen andra misstag, men det har vi inte mätt här. Inställningarna provades på andra körningar innan de här fem gjordes och ändrades inte efteråt. All kod, varje steg och varje bedömning finns i <a href="https://github.com/asoftersin/Vectorpoint/tree/main/ai-testning/test">exemplets mapp på GitHub</a>, så du kan köra det själv.</p>
+
+      </section>
+
+      <section id="kubernetes">
+        <h2>Så kan det köras i Kubernetes</h2>
+        <ol class="steps">
+          <li><h3>Ett namespace per pull request</h3><p>Bygg ändringen och starta tjänsten i ett eget namespace. Fyll den med testdata och ta bort allt när pull requesten stängs.</p></li>
+          <li><h3>Två jobb mot samma adress</h3><p>Det ena kör Playwright och det andra kör agenten. De kan köras samtidigt. Tänk på att agenten ändrar data, så ge testerna egna användare eller varsin kopia av tjänsten.</p></li>
+          <li><h3>Stäng in agenten</h3><p>Ett namespace <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/">håller isär namn och resurser</a> men stoppar ingen trafik. Begränsa vart agenten kommer med en <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">NetworkPolicy</a>. Den kräver ett nätverksplugin som stöder den.</p></li>
+          <li><h3>Sätt ett tak för tid och steg</h3><p>En agent kan fastna utan att krascha. Stoppa jobbet efter en bestämd tid och visa i pull requesten att körningen avbröts. En tom rapport får inte se ut som ett godkänt test.</p></li>
+        </ol>
+        <p style="margin-top:20px">Vi har lagt ut <a href="/ai-testning/kubernetes/agent-i-pull-request.yaml" download>ett YAML-exempel</a> med namespace, nätverksregler och tidsgräns. Det är kontrollerat mot Kubernetes scheman men har inte körts i ett kluster. Anpassa det innan ni använder det.</p>
+      </section>
+
+      <section id="rapport">
+        <h2>Vad ska stå i agentens rapport?</h2>
+        <p>Den som granskar behöver kunna återskapa felet utan att fråga agenten. Be därför om samma uppgifter varje gång.</p>
+        <ul class="checklist">
+          <li><h3>Stegen</h3><p>Vad agenten klickade på och skrev in, i ordning.</p></li>
+          <li><h3>Det den såg</h3><p>Texten eller summan på sidan, gärna med en skärmbild.</p></li>
+          <li><h3>Det den väntade sig</h3><p>Vilken produktregel som bröts. Utan en regel är det en synpunkt och inget fel.</p></li>
+          <li><h3>Det den inte hann</h3><p>Hur många steg som användes och vilka delar som aldrig provades.</p></li>
+        </ul>
+      </section>
+
+      <section id="kostnad">
+        <h2>Vad kostar det i tid och pengar?</h2>
+        <p>Det beror på modell och antal steg. Slack redovisade i juni 2026 över 200 körningar med AI-agenter i sina egna testmiljöer. Med Playwright MCP tog en körning ungefär 5 till 8 minuter, och agentkörningarna kostade normalt 15 till 30 dollar styck. Slutsatsen var att agenter i dag passar bättre för felsökning och utforskande test än för att köras ofta i CI. <a href="https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/">Läs Slacks genomgång</a>.</p>
+        <p>Mät er egen kostnad på några få pull requests först. Det går också att bara köra agenten när ändringen rör något användaren ser, eller när någon ber om det.</p>
+      </section>
+
+      <section id="faq">
+        <h2>Vanliga frågor om AI-testning</h2>
+        <div class="faq">
+          <details><summary>Kan en AI-agent ersätta våra Playwright-tester?</summary><p>Nej. Skriptade tester ger samma besked varje gång och visar att sådant som fungerade i går fortfarande fungerar. Agenten letar efter det ingen har skrivit ett test för. När den hittar ett riktigt fel skriver ni ett vanligt test för det.</p></details>
+          <details><summary>Ska agenten få stoppa en merge?</summary><p>Börja med att låta den rapportera utan att stoppa. Samma agent kan ge olika svar på samma kod. Låt ett fynd stoppa först när en människa eller ett skriptat test har återskapat det.</p></details>
+          <details><summary>Ska agenten köras samtidigt som de skriptade testerna?</summary><p>Båda sätten fungerar. Kör dem samtidigt om ni vill ha hela svaret så fort som möjligt. Låt agenten vänta på gröna tester om varje körning kostar pengar.</p></details>
+          <details><summary>Räcker ett eget namespace i Kubernetes för att isolera agenten?</summary><p>Nej. Ett namespace håller isär namn och resurser men stoppar ingen nätverkstrafik. För det behövs en NetworkPolicy och ett nätverksplugin som stöder den.</p></details>
+        </div>
+      </section>
+
+      <div class="cta-panel">
+        <div>
+          <h2>Vad släpper era tester igenom?</h2>
+          <p>Visa ett fel som nådde kund i ett första samtal med Johan Studt. Vi går igenom var i kedjan det hade kunnat fångas.</p>
+        </div>
+        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
+      <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="ai-testning-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+    </footer>
+  </div>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

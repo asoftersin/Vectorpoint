@@ -162,6 +162,14 @@ const checks = [
     return faq.mainEntity.length === 4 && faq.mainEntity.every(q =>
       page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`));
   })()],
+  ["AI testing answers match between page and schema, and the example files exist", (() => {
+    const page = subpageChecks.find(p => p.name === "ai-testning");
+    const faq = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "FAQPage");
+    return faq.mainEntity.length === 4 && faq.mainEntity.every(q =>
+      page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+      ["butik.mjs", "skriptade.mjs", "agent.mjs", "korningar.json", "README.md"].every(f => existsSync(`ai-testning/test/${f}`)) &&
+      existsSync("ai-testning/kubernetes/agent-i-pull-request.yaml");
+  })()],
   ["IndexNow key file matches the script", (() => {
     const key = indexnow.match(/const key = "([0-9a-f]{32})"/)?.[1];
     return key && existsSync(`${key}.txt`) && readFileSync(`${key}.txt`, "utf8").trim() === key;

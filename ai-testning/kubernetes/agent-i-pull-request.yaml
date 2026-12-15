@@ -1,0 +1,65 @@
+# Exempel på hur en utforskande AI-agent kan köras mot en pull request i Kubernetes.
+# Byt ut pr-123, bildadresserna och modelltjänsten mot era egna.
+# NetworkPolicy fungerar bara om klustrets nätverksplugin stöder det.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pr-123
+---
+# Agenten når tjänsten som testas, modellen och DNS. Ingenting annat.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-testare
+  namespace: pr-123
+spec:
+  podSelector:
+    matchLabels:
+      app: ai-testare
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: tjanst
+      ports:
+        - { protocol: TCP, port: 8080 }
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: modell
+      ports:
+        - { protocol: TCP, port: 11434 }
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ai-testare
+  namespace: pr-123
+spec:
+  backoffLimit: 0              # ett nytt försök ger en annan körning, så kör inte om i tysthet
+  activeDeadlineSeconds: 900   # en agent som hänger sig stoppas efter 15 minuter
+  template:
+    metadata:
+      labels:
+        app: ai-testare
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: agent
+          image: registry.example.com/ai-testare:1.0.0
+          env:
+            - { name: TJANST_URL, value: "http://tjanst:8080" }
+            - { name: MODELL_URL, value: "http://ollama.modell:11434" }
+            - { name: MAX_STEG, value: "25" }
+          resources:
+            requests: { cpu: 500m, memory: 1Gi }
+            limits: { memory: 2Gi }

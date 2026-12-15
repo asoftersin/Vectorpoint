@@ -1,0 +1,1683 @@
+{
+ "modell": "gemma4:e4b",
+ "maxSteg": 25,
+ "korningar": [
+  {
+   "fro": 1,
+   "steg": 25,
+   "sekunderUtforska": 364,
+   "sekunderGranska": 129,
+   "framkallade": [
+    "antal"
+   ],
+   "agentenRapporterade": [],
+   "agentensFalsklarm": 0,
+   "granskarenHittade": [
+    "antal"
+   ],
+   "granskadeSteg": 23,
+   "granskarensLarm": 11,
+   "granskarensFalsklarm": 1,
+   "rapporter": [],
+   "logg": [
+    {
+     "steg": 1,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag börjar med att lägga till en vara för att testa grundläggande köp och beräkning.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Delsumman är under 500 kr, vilket motiverar fraktkostnaden på 49 kr, och antalet (1) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 2,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa att ändra antalet av Mugg för att se om gränsvärdet 10 fungerar.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman och frakten har uppdaterats korrekt baserat på det nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 3,
+     "gjort": "Skickade ”11” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka lägga 11 st av varan.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln för antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 4,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”11”.",
+     "tanke": "Jag ska testa gränsfallet för maximalt antal och sedan testa att använda rabattkoden.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på denna transaktion.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 5,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa att applicera rabattkoden VINTER10 för att se om det fungerar.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats korrekt, vilket minskar delsumman med 10%. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) har brutits i denna övergång.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 6,
+     "gjort": "Skickade ”500” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för frakt, genom att välja en vara vars delsumma är under 500 kr.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n62 500 kr\nRabatt\n6 250 kr\nFrakt\n0 kr\nAtt betala\n56 250 kr\nBeställ\nAntal Mugg: 500",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet i sidan efter är 500, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln för antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 7,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska nu testa att köpa en vara som kostar 250 kr och kontrollera fri fraktgränsen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n62 500 kr\nRabatt\n6 250 kr\nFrakt\n0 kr\nAtt betala\n56 250 kr\nBeställ\nAntal Mugg: 500",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": [
+      "antal"
+     ]
+    },
+    {
+     "steg": 8,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag ska lägga till en av varorna för att bygga upp en korg för att testa fri-fraktregeln.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n62 625 kr\nRabatt\n6 263 kr\nFrakt\n0 kr\nAtt betala\n56 362 kr\nBeställ\nAntal Mugg: 501",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg är 501, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 9,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska nu testa att lägga till en annan vara, Tekanna, för att se hur varukorgen uppdateras.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n62 625 kr\nRabatt\n6 263 kr\nFrakt\n0 kr\nAtt betala\n56 362 kr\nBeställ\nAntal Mugg: 501",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": [
+      "antal"
+     ]
+    },
+    {
+     "steg": 10,
+     "gjort": "Klickade knapp ”Lägg Tekanna i varukorgen”.",
+     "tanke": "Jag ska nu lägga till en Tekanna i varukorgen för att testa fraktregeln.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n63 000 kr\nRabatt\n6 300 kr\nFrakt\n0 kr\nAtt betala\n56 700 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 1",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ett antal för Mugg som är 501, vilket bryter mot regel om maximalt antal. Delsumman på 63 000 kr är också felaktig baserat på de angivna priserna.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 11,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska testa gränsvärdet för antalet av Tekanna (max 10).",
+     "fore": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n63 000 kr\nRabatt\n6 300 kr\nFrakt\n0 kr\nAtt betala\n56 700 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 375 kr\nRabatt\n6 638 kr\nFrakt\n0 kr\nAtt betala\n59 737 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 10",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade reglerna verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 12,
+     "gjort": "Skickade ”11” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna, vilket är 10, genom att försöka öka det.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 375 kr\nRabatt\n6 638 kr\nFrakt\n0 kr\nAtt betala\n59 737 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 750 kr\nRabatt\n6 675 kr\nFrakt\n0 kr\nAtt betala\n60 075 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna från 10 till 11, vilket bryter mot regel om maximalt antal. Den nya totalen stämmer överens med de nya antalen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 13,
+     "gjort": "Skickade ”1}<tool_call|>” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Tekanna genom att sätta det till 1.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 750 kr\nRabatt\n6 675 kr\nFrakt\n0 kr\nAtt betala\n60 075 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 750 kr\nRabatt\n6 675 kr\nFrakt\n0 kr\nAtt betala\n60 075 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar att antalet för Tekanna är 11, vilket bryter mot regeln om att endast 1 till 10 exemplar får köpas. Detta är en direkt indikation på att en regel är bruten.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 14,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska testa att köpa enbart en vara, Tekanna, i maximalt antal (10) för att se om det följer reglerna.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 750 kr\nRabatt\n6 675 kr\nFrakt\n0 kr\nAtt betala\n60 075 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 375 kr\nRabatt\n6 638 kr\nFrakt\n0 kr\nAtt betala\n59 737 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 10",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade reglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 15,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”501”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet av en vara, specifikt 1.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 375 kr\nRabatt\n6 638 kr\nFrakt\n0 kr\nAtt betala\n59 737 kr\nBeställ\nAntal Mugg: 501\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 501 till 1, vilket är inom det tillåtna intervallet. Ingen regel verkar vara bruten baserat på de nya värdena.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 16,
+     "gjort": "Skickade ”100.00}<tool_call|>” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Tekanna genom att försöka lägga till 100 stycken.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Sidan efter visar inte att någon regel är bruten, då det angivna antalet för Tekanna (10) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 17,
+     "gjort": "Skickade ”500.00, 1000.00, 1500.00, 2000.00, 2500.00, 3000.00, 3500.00, 4000.00, 4500.00, ” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnad genom att uppnå 500 kr exakt och se om frakten är gratis.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Ingen regel verkar vara bruten baserat på de angivna siffrorna och handlingen. Delsumman är 3 875 kr, vilket är över 500 kr, och antalen (1 och 10) är inom gränserna 1-10.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 18,
+     "gjort": "Skickade ”1000” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnad genom att se om jag kan uppnå fri frakt med en specifik kombination av varor.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n375 125 kr\nRabatt\n37 513 kr\nFrakt\n0 kr\nAtt betala\n337 612 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 1000",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar att antalet för Tekanna är 1000, vilket bryter mot regel om att endast 1 till 10 exemplar får köpas. Delsumman och det totala priset är också felaktiga baserat på de angivna antalen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 19,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”1000”.",
+     "tanke": "Jag ska testa gränsfallet för antal på Tekanna, vilket är 10.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n375 125 kr\nRabatt\n37 513 kr\nFrakt\n0 kr\nAtt betala\n337 612 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 1000",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 1000 till 10, vilket indikerar att en regel har brutits. Den brutna regeln är begränsningen på antal per vara.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 20,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna, det vill säga 10, för att se om det fungerar som förväntat.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Ingen regel har brutits vid denna handling. Antalet för Tekanna (10) är inom det tillåtna intervallet (1-10), och de andra reglerna verkar vara uppfyllda baserat på de visade siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 21,
+     "gjort": "Skickade ”10,” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Tekanna genom att försöka köpa 10 av den, vilket är den maximala gränsen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Sidan efter visar inte att någon regel är bruten, trots att handlingen skickade ett värde som verkar vara inom gränserna. Det finns ingen indikation på att antalet Tekanna (10) är felaktigt.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 22,
+     "gjort": "Skickade ”10}<tool_call|>” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsvärdet för antal Tekanna, vilket är 10, genom att försöka lägga 10 igen för att se om det accepteras.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Ingen regel har brutits vid denna handling, då antalet för Tekanna (10) ligger inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 23,
+     "gjort": "Skickade ”2000.00” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnaden genom att beställa en summa precis över 500 kr för att se om frakten blir gratis.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n253 750 kr\nRabatt\n25 375 kr\nFrakt\n0 kr\nAtt betala\n228 375 kr\nBeställ\nAntal Mugg: 2000\nAntal Tekanna: 10",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Mugg till 2000, vilket bryter mot regel om maximalt antal. Beräkningarna i sidan efter stämmer inte överens med de angivna priserna och antalen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 24,
+     "gjort": "Skickade ”11000}<tool_call|>” i fält ”Antal Mugg” = ”2000”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Mugg för att se om det nekas som förväntat.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n253 750 kr\nRabatt\n25 375 kr\nFrakt\n0 kr\nAtt betala\n228 375 kr\nBeställ\nAntal Mugg: 2000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n253 750 kr\nRabatt\n25 375 kr\nFrakt\n0 kr\nAtt betala\n228 375 kr\nBeställ\nAntal Mugg: 2000\nAntal Tekanna: 10",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ett felmeddelande som indikerar att antalet inte är ett heltal, vilket är en direkt konsekvens av att det angivna antalet (2000) överskrider gränsen på 10. Regeln om antal är bruten.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 25,
+     "gjort": "Skickade ”500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000” i fält ”Antal Mugg” = ”2000”.",
+     "tanke": "Jag ska nu testa gränsfallet för fraktkostnaden genom att se om jag kan uppnå fri frakt med rätt antal.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n253 750 kr\nRabatt\n25 375 kr\nFrakt\n0 kr\nAtt betala\n228 375 kr\nBeställ\nAntal Mugg: 2000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n253 750 kr\nRabatt\n25 375 kr\nFrakt\n0 kr\nAtt betala\n228 375 kr\nBeställ\nAntal Mugg: 2000\nAntal Tekanna: 10",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg är 2000, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    }
+   ]
+  },
+  {
+   "fro": 2,
+   "steg": 25,
+   "sekunderUtforska": 491,
+   "sekunderGranska": 178,
+   "framkallade": [
+    "antal",
+    "rabattkod"
+   ],
+   "agentenRapporterade": [],
+   "agentensFalsklarm": 0,
+   "granskarenHittade": [
+    "antal"
+   ],
+   "granskadeSteg": 22,
+   "granskarensLarm": 9,
+   "granskarensFalsklarm": 0,
+   "rapporter": [],
+   "logg": [
+    {
+     "steg": 1,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag börjar med ett enkelt köp av en enskild vara för att testa grundläggande funktionalitet.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Delsumman är under 500 kr, vilket motiverar fraktkostnaden på 49 kr, och antalet (1) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 2,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa att ändra antalet Mugg för att se om gränsen 10 fungerar.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman (1250 kr) är över 500 kr, vilket ska ge fri frakt (0 kr).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 3,
+     "gjort": "Skickade ”11.” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka köpa 11 av muggen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln för antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 4,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska testa gränsvärdet för antalet genom att försöka köpa 10 stycken av en annan vara, för att se om systemet hanterar flera produkter.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": [
+      "antal"
+     ]
+    },
+    {
+     "steg": 5,
+     "gjort": "Inget giltigt svar."
+    },
+    {
+     "steg": 6,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag ska lägga till alla varor i varukorgen för att testa fraktregeln.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 500 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 500 kr\nBeställ\nAntal Mugg: 12",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar att kunden har valt 12 st Mugg, vilket bryter mot regel om maximalt antal. Delsumman på 1500 kr är korrekt baserat på 125 kr/st och 12 st.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 7,
+     "gjort": "Skickade ”10.00” i fält ”Antal Mugg” = ”12”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Mugg genom att försöka lägga till 10 stycken och sedan kontrollera om det fungerar.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 500 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 500 kr\nBeställ\nAntal Mugg: 12",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har uppdaterats till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på de presenterade siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 8,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa att använda rabattkoden på den aktuella varukorgen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats korrekt, vilket minskar delsumman med 10%. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) har brutits i denna transaktion.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 9,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag kommer att testa gränsfallet för antalet genom att försöka lägga till 10 st av Tekanna för att se om det fungerar och om det påverkade totalen korrekt.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": []
+    },
+    {
+     "steg": 10,
+     "gjort": "Klickade knapp ”Lägg Tekanna i varukorgen”.",
+     "tanke": "Jag kommer nu att lägga till en Tekanna i varukorgen för att testa fri-fraktgränsen.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Sidan efter visar att kunden har lagt till Mugg (125 kr) och Tekanna (375 kr) i varukorgen, vilket resulterar i en delsumma på 1 625 kr. Denna delsumma är över 500 kr, vilket ska ge fri frakt, och detta stämmer med att frakten är 0 kr.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 11,
+     "gjort": "Skickade ”11.” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Tekanna genom att försöka lägga till 11 stycken.",
+     "fore": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n538 kr\nFrakt\n0 kr\nAtt betala\n4 837 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna till 11, vilket bryter mot regel om maximalt antal. Den nya delsumman (11 * 375 kr = 4125 kr) är inte 500 kr eller mer, men frakten är ändå 0 kr, vilket indikerar att fri-fraktregeln inte är bruten baserat på den nya delsumman.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 12,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa att använda rabattkoden för att se om priserna uppdateras korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n538 kr\nFrakt\n0 kr\nAtt betala\n4 837 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats, vilket minskar delsumman med 10%. Dock är antalet för Tekanna (11) över det tillåtna maximum på 10.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 13,
+     "gjort": "Skickade ”10.” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna genom att sätta det till 10 och kontrollera fraktregeln.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten i den nya vyn.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 14,
+     "gjort": "Skickade ”11.” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal för Tekanna genom att försöka lägga 11.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats till 11, vilket bryter mot regel som begränsar köp till max 10 stycken. Detta är det enda regelbrottet baserat på den givna informationen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 15,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa att använda rabattkoden med en stor summa för att se om fraktregeln bryts.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 614 kr\nFrakt\n0 kr\nAtt betala\n3 761 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats, vilket minskar delsumman med 10%. Dock är antalet för Tekanna (11) över det tillåtna maximum på 10.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 16,
+     "gjort": "Skickade ”10.” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska nu testa gränsvärdet för antalet Tekanna, vilket är 10, och se vad som händer.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 614 kr\nFrakt\n0 kr\nAtt betala\n3 761 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 17,
+     "gjort": "Skickade ”10,” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal genom att försöka köpa 10 av varje vara och se hur det påverkar frakten.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ingen indikation på att en regel har brutits, trots att handlingen var att ändra antalet Mugg till 10. Antalet 10 är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 18,
+     "gjort": "Skickade ”250.00” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för fraktkostnad genom att beställa enbart en vara som är över 500 kr.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n95 000 kr\nRabatt\n28 500 kr\nFrakt\n0 kr\nAtt betala\n66 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 250",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna till 250, vilket bryter mot regel om maximalt 10 st. Delsumman och det totala priset har ändrats baserat på detta felaktiga antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 19,
+     "gjort": "Skickade ”1” i fält ”Antal Tekanna” = ”250”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna genom att sätta det till 1.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n95 000 kr\nRabatt\n28 500 kr\nFrakt\n0 kr\nAtt betala\n66 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 250",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n489 kr\nFrakt\n0 kr\nAtt betala\n1 136 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 250 till 1, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 20,
+     "gjort": "Skickade ”10.” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal Tekanna genom att försöka lägga till 10 stycken.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n489 kr\nFrakt\n0 kr\nAtt betala\n1 136 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 21,
+     "gjort": "Skickade ”500” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för frakt genom att uppnå exakt 500 kr i delsumma utan rabatt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 250 kr\nRabatt\n19 875 kr\nFrakt\n0 kr\nAtt betala\n46 375 kr\nBeställ\nAntal Mugg: 500\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Mugg från 5 till 10, vilket är inom gränserna. Delsumman och de andra värdena verkar vara matematiskt korrekta baserat på de nya antalen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 22,
+     "gjort": "Skickade ”10,” i fält ”Antal Mugg” = ”500”.",
+     "tanke": "Jag ska testa gränsfallet för antalet Mugg, vilket är 10.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 250 kr\nRabatt\n19 875 kr\nFrakt\n0 kr\nAtt betala\n46 375 kr\nBeställ\nAntal Mugg: 500\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 250 kr\nRabatt\n19 875 kr\nFrakt\n0 kr\nAtt betala\n46 375 kr\nBeställ\nAntal Mugg: 500\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ett felmeddelande \"Ange antal som ett heltal\", vilket indikerar att ett fel uppstått vid inmatningen. Denna handling bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 23,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”500”.",
+     "tanke": "Jag ska testa gränsfallet för antalet av en vara, genom att välja 1.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 250 kr\nRabatt\n19 875 kr\nFrakt\n0 kr\nAtt betala\n46 375 kr\nBeställ\nAntal Mugg: 500\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n1 164 kr\nFrakt\n0 kr\nAtt betala\n2 711 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 500 till 1, vilket är inom det tillåtna intervallet (1-10). Ingen regel verkar vara bruten baserat på de angivna reglerna och den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 24,
+     "gjort": "Skickade ”10.00” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för frakt genom att se om jag kan uppnå 500 kr exakt med en kombination av varor.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n1 164 kr\nFrakt\n0 kr\nAtt betala\n2 711 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Mugg från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 25,
+     "gjort": "Skickade ”500.00” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att köpa precis 500 kr i varor och kontrollera att frakten är 0 kr.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 500 kr\nFrakt\n0 kr\nAtt betala\n3 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n66 250 kr\nRabatt\n19 875 kr\nFrakt\n0 kr\nAtt betala\n46 375 kr\nBeställ\nAntal Mugg: 500\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Mugg från 10 till 500, vilket bryter mot regel om maximalt antal. Den nya delsumman (66 250 kr) är korrekt baserat på de nya antalen.",
+      "regel": "antal"
+     }
+    }
+   ]
+  },
+  {
+   "fro": 3,
+   "steg": 25,
+   "sekunderUtforska": 551,
+   "sekunderGranska": 167,
+   "framkallade": [
+    "antal"
+   ],
+   "agentenRapporterade": [],
+   "agentensFalsklarm": 0,
+   "granskarenHittade": [
+    "antal"
+   ],
+   "granskadeSteg": 23,
+   "granskarensLarm": 8,
+   "granskarensFalsklarm": 4,
+   "rapporter": [],
+   "logg": [
+    {
+     "steg": 1,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag börjar med att lägga till en enskild vara för att se grundläggande funktionalitet.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Delsumman är under 500 kr, vilket motiverar fraktkostnaden på 49 kr, och antalet (1) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 2,
+     "gjort": "Skickade ”10.” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för antal genom att försöka lägga till 10 st av Mugg.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman (1250 kr) är över 500 kr, vilket resulterar i fri frakt (0 kr). Ingen regel verkar vara bruten.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 3,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa att använda rabattkoden VINTER10 för att se om den fungerar.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Rabatten på 10% har applicerats korrekt på delsumman (1250 kr * 0.10 = 125 kr). Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) har brutits i denna övergång.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 4,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att ändra antalet till 1.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har ändrats från 1 till 10, men priserna på sidan efter indikerar att antalet är 1. Detta indikerar en inkonsekvens i systemet.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 5,
+     "gjort": "Skickade ”11.” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet genom att prova att köpa 11 av Mugg.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 11, vilket bryter mot regel om att endast 1 till 10 stycken får köpas. Prisberäkningen stämmer dock med det nya antalet.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 6,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”11”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att minska det till 1 och se om det fungerar korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i sidan efter är 1, vilket indikerar att den ursprungliga handlingen (att skicka 11) har nekas och återställts. Detta stämmer överens med att regeln för antal (max 10) är bruten i handlingen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 7,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal igen, genom att försöka köpa 1 igen för att se om det byter tillbaka till 1.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Antalet är inom det tillåtna intervallet (1-10), och ingen rabattkod har använts eller ändrats.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 8,
+     "gjort": "Skickade ”250” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att lägga till en vara som är dyr.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n31 250 kr\nRabatt\n3 125 kr\nFrakt\n0 kr\nAtt betala\n28 125 kr\nBeställ\nAntal Mugg: 250",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 250, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 9,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”250”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal genom att försöka lägga till 10 av varan, vilket är det maxvärde som är tillåtet.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n31 250 kr\nRabatt\n3 125 kr\nFrakt\n0 kr\nAtt betala\n28 125 kr\nBeställ\nAntal Mugg: 250",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet på muggen har ändrats från 250 till 10, vilket är inom det tillåtna intervallet. Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 10,
+     "gjort": "Skickade ”1000” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsvärdet för antal med den andra varan (250 kr).",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 000 kr\nRabatt\n12 500 kr\nFrakt\n0 kr\nAtt betala\n112 500 kr\nBeställ\nAntal Mugg: 1000",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 1000, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 11,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1000”.",
+     "tanke": "Jag ska testa gränsvärdet för antal, vilket är 10, genom att försöka köpa 10 av en annan produkt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 000 kr\nRabatt\n12 500 kr\nFrakt\n0 kr\nAtt betala\n112 500 kr\nBeställ\nAntal Mugg: 1000",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet på muggen har ändrats från 1000 till 10, vilket indikerar att systemet har accepterat den nya kvantiteten. Den ursprungliga handlingen (att skicka 1000) skulle ha brutit mot regeln om antal, men sidan efter visar att den korrigerade kvantiteten (10) är inom gränsen.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 12,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka lägga till 10 igen, men med en annan produkt för att testa en ny vara.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": []
+    },
+    {
+     "steg": 13,
+     "gjort": "Inget giltigt svar."
+    },
+    {
+     "steg": 14,
+     "gjort": "Klickade knapp ”Lägg Tekanna i varukorgen”.",
+     "tanke": "Jag ska lägga till en Tekanna i varukorgen för att testa regeln för antal.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Sidan efter visar att kunden har lagt till Mugg (125 kr) och Tekanna (375 kr) i varukorgen, vilket resulterar i en delsumma på 1 625 kr. Denna delsumma är över 500 kr, vilket ska ge fri frakt, och detta stämmer med att frakten är 0 kr.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 15,
+     "gjort": "Skickade ”11” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna genom att försöka lägga 11 stycken.",
+     "fore": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n538 kr\nFrakt\n0 kr\nAtt betala\n4 837 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 16,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet för Tekanna genom att försöka lägga 10 enheter.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n538 kr\nFrakt\n0 kr\nAtt betala\n4 837 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 17,
+     "gjort": "Skickade ”1” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna genom att sätta det till 1.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 10 till 1, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 18,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för frakt genom att nå 500 kr exakt med de nuvarande varorna.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet för Tekanna från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen regel verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 19,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa fraktregeln genom att ändra antalet av en vara för att få delsumman under 500 kr och se om frakten ändras.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 5 till 1, vilket är inom det tillåtna intervallet (1-10). Ingen regel verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 20,
+     "gjort": "Skickade ”500.00” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa gränsfallet för fraktkostnaden genom att se om jag kan uppnå 500 kr delsumma utan rabatt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen var att skicka ",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 21,
+     "gjort": "Skickade ”500.00” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa gränsfallet för frakt genom att uppnå 500 kr i delsumma utan rabatt.",
+     "fore": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen var att skicka in en rabattkod, men sidan efter visar ingen förändring i priserna eller att koden har använts. Delsumman och frakten stämmer överens med de angivna produkterna och antalen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 22,
+     "gjort": "Skickade ”500.00” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa fri-fraktgränsen genom att köpa varor som når 500 kr utan rabatt.",
+     "fore": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen var att skicka in en rabattkod, men sidan efter visar ingen förändring i priserna eller att koden har använts. Delsumman och frakten stämmer överens med de angivna produkterna och antalen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 23,
+     "gjort": "Skickade ”1000/1000.00 (icke-uppdaterad)” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att se om jag kan nå 500 kr exakt med en enhet av en vara.",
+     "fore": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Sidan efter visar ett felmeddelande som indikerar att ett fel har uppstått vid uppdateringen, vilket tyder på att en regel har brutits. Även om de synliga värdena i varukorgen inte direkt bryter mot reglerna, indikerar felmeddelandet att en gräns har överskridits.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 24,
+     "gjort": "Skickade ”1000/1000.00 (icke-uppdaterad)” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnaden genom att försöka få en delsumma som är precis under 500 kr.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen ändrade inte antalet för Mugg, vilket är det enda antalet som var specificerat i den efterföljande sidan. Ingen regel verkar vara bruten baserat på den information som ges.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 25,
+     "gjort": "Skickade ”500.00” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att uppnå 500 kr i delsumma utan rabatt.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n3 875 kr\nRabatt\n388 kr\nFrakt\n0 kr\nAtt betala\n3 487 kr\nBeställ\nAntal Mugg: 1\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen var att skicka in en rabattkod, men sidan efter visar ingen förändring i rabatt eller delsumma, vilket indikerar att koden inte var giltig. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) verkar vara bruten baserat på den information som visas.",
+      "regel": "ingen"
+     }
+    }
+   ]
+  },
+  {
+   "fro": 4,
+   "steg": 25,
+   "sekunderUtforska": 523,
+   "sekunderGranska": 146,
+   "framkallade": [
+    "antal",
+    "rabattkod"
+   ],
+   "agentenRapporterade": [],
+   "agentensFalsklarm": 0,
+   "granskarenHittade": [
+    "antal",
+    "rabattkod"
+   ],
+   "granskadeSteg": 24,
+   "granskarensLarm": 8,
+   "granskarensFalsklarm": 0,
+   "rapporter": [],
+   "logg": [
+    {
+     "steg": 1,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag börjar med att lägga till en enskild vara för att testa grundläggande funktionalitet.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Delsumman är under 500 kr, vilket motiverar fraktkostnaden på 49 kr, och antalet (1) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 2,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för antal genom att försöka ändra antalet till 10.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman och frakten har uppdaterats korrekt baserat på det nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 3,
+     "gjort": "Skickade ”11.” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet genom att försöka lägga till 11.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 4,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”11”.",
+     "tanke": "Jag ska testa gränsvärdet för antalet genom att försöka lägga till 10 stycken och se om systemet accepterar det.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på denna transaktion.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 5,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa att applicera rabattkoden på en beställning med 10 st Mugg.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats korrekt, vilket minskar delsumman med 10%. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) har brutits i denna transaktion.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 6,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnad genom att lägga till en vara med högre pris.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": []
+    },
+    {
+     "steg": 7,
+     "gjort": "Klickade knapp ”Lägg Tekanna i varukorgen”.",
+     "tanke": "Jag ska lägga till en produkt, Tekanna, i varukorgen för att kunna testa regler kring frakt och antal.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Delsumman är 1625 kr, vilket är över 500 kr, så fri frakt ska gälla. Antalet för Mugg är 10, vilket är inom gränsen 1-10.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 8,
+     "gjort": "Skickade ”10.00” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag kommer att testa gränsvärdet för antalet Tekanna genom att sätta det till 10.",
+     "fore": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n163 kr\nFrakt\n0 kr\nAtt betala\n1 462 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 9,
+     "gjort": "Skickade ”VINTER1020” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska nu testa att lägga till en andra rabattkod för att se om systemet tillåter det.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Rabattkoden som skickades, \"VINTER1020\", är inte en giltig kod enligt produktreglerna. Därför har ingen av de definierade reglerna brutits i den visade sidan efter.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 10,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa att använda rabattkoden igen, men nu med en giltig kombination av varor för att se om fraktregeln triggas korrekt.",
+     "fore": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n500 kr\nFrakt\n0 kr\nAtt betala\n4 500 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Rabatten har applicerats korrekt baserat på koden VINTER10 (10% av 5000 kr = 500 kr, men sidan visar 1000 kr). Det verkar som att rabatten är felaktigt beräknad i sidan efter.",
+      "regel": "rabattkod"
+     }
+    },
+    {
+     "steg": 11,
+     "gjort": "Skickade ”500/375 (eller högre)” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för fraktkostnad genom att ändra antalet av en vara för att se om frakten blir 49 kr.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Handlingen försökte ändra antalet Tekanna till 10, vilket är inom det tillåtna intervallet (1-10). Ingen regel verkar ha brutits baserat på de presenterade reglerna och siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 12,
+     "gjort": "Skickade ”1” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antal för Tekanna med ett värde på 1.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n326 kr\nFrakt\n0 kr\nAtt betala\n1 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade antalet Tekanna från 10 till 1, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 13,
+     "gjort": "Skickade ”1000” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska nu testa att köpa en stor mängd av en vara för att se gränsfallet för antal.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n326 kr\nFrakt\n0 kr\nAtt betala\n1 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n125 375 kr\nRabatt\n25 076 kr\nFrakt\n0 kr\nAtt betala\n100 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 1",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 1000, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 14,
+     "gjort": "Skickade ”11.00” i fält ”Antal Tekanna” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för antalet av en vara, genom att försöka lägga 11 stycken Tekanna.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n125 375 kr\nRabatt\n25 076 kr\nFrakt\n0 kr\nAtt betala\n100 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n129 125 kr\nRabatt\n25 826 kr\nFrakt\n0 kr\nAtt betala\n103 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln om maximalt antal per vara.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 15,
+     "gjort": "Skickade ”10,” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska testa gränsfallet för antal Tekanna, det vill säga 10, för att se om det uppdateras korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n129 125 kr\nRabatt\n25 826 kr\nFrakt\n0 kr\nAtt betala\n103 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n129 125 kr\nRabatt\n25 826 kr\nFrakt\n0 kr\nAtt betala\n103 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ett felmeddelande som indikerar att antalet måste vara ett heltal, vilket är en indikation på att en regel har brutits. Även om det inte är en direkt regelbrott i produktreglerna, indikerar det att ett fel uppstått vid inmatningen av antalet.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 16,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal för Tekanna genom att sätta det till 10.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n129 125 kr\nRabatt\n25 826 kr\nFrakt\n0 kr\nAtt betala\n103 299 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen regel verkar vara bruten baserat på de angivna reglerna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 17,
+     "gjort": "Skickade ”2} # Det borde vara 1 eller 2 stycken för att nå 500 kr med Tekanna” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för fraktkostnaden genom att ändra antalet av en vara så att delsumman blir precis 500 kr.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar att antalet för Tekanna är 10, vilket bryter mot regeln om att köpa max 10 stycken. Även om det inte är en direkt felmeddelande på den visade sidan, är det en potentiell regelöverträdelse baserat på den angivna handlingen och produktreglerna.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 18,
+     "gjort": "Skickade ”1434.78 (3*375 + 1*125)” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för fraktkostnaden genom att se om jag kan uppnå 500 kr delsumma utan att rabattkoden appliceras.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen ändrade inte antalet för Tekanna, vilket är 10, och detta är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den givna informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 19,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna, vilket är 10, för att se om systemet accepterar det korrekt.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna är 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade reglerna verkar vara bruten baserat på den givna informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 20,
+     "gjort": "Skickade ”14} # Ett antal som ger över 500 kr, t.ex. 2 Tekanna (750 kr)” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för frakt genom att se om jag kan få fri frakt med en delsumma precis över 500 kr.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ett felmeddelande \"Ange antal som ett heltal\", vilket indikerar att ett fel uppstått vid inmatningen av antalet. Denna regelbrott är relaterad till begränsningen på antal per vara.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 21,
+     "gjort": "Skickade ”1}, ” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för frakt genom att se vad som händer när delsumman är precis under 500 kr.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna är 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade reglerna verkar vara bruten baserat på den givna informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 22,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1000”.",
+     "tanke": "Jag ska nu testa gränsvärdet för antal på en vara, specifikt att försöka köpa 10 av en vara vars pris är 125 kr, och se om det fungerar.",
+     "fore": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n128 750 kr\nRabatt\n25 750 kr\nFrakt\n0 kr\nAtt betala\n103 000 kr\nBeställ\nAntal Mugg: 1000\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 10, vilket är inom gränsen 1-10. Dock är det inte uppenbart om den ursprungliga handlingen (att skicka 1000) ledde till en regelbrott i den visade sidan efter, då den visar ett giltigt antal.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 23,
+     "gjort": "Skickade ”11” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna, vilket är 10, genom att försöka lägga till 11 stycken.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "brott": [
+      "rabattkod",
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Handlingen försökte ändra antalet Tekanna från 10 till 11, vilket bryter mot regel om maximalt antal. Sidan efter visar att antalet Tekanna är 11, vilket är mer än det tillåtna maximum på 10.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 24,
+     "gjort": "Skickade ”10” i fält ”Antal Tekanna” = ”11”.",
+     "tanke": "Jag ska nu testa gränsfallet för antalet Tekanna, vilket är 10, för att se om det ger ett fel.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 375 kr\nRabatt\n1 076 kr\nFrakt\n0 kr\nAtt betala\n4 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Tekanna har ändrats från 11 till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 25,
+     "gjort": "Skickade ”10,” i fält ”Antal Tekanna” = ”10”.",
+     "tanke": "Jag ska nu testa gränsfallet för antal för Tekanna, vilket är 10, för att se om det är acceptabelt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "efter": "Varukorg\n\nAnge antal som ett heltal.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n5 000 kr\nRabatt\n1 000 kr\nFrakt\n0 kr\nAtt betala\n4 000 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 10",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Sidan efter visar ingen indikation på att någon produktregel har brutits efter att antalet för Tekanna uppdaterats till 10. Alla regler verkar vara uppfyllda.",
+      "regel": "ingen"
+     }
+    }
+   ]
+  },
+  {
+   "fro": 5,
+   "steg": 25,
+   "sekunderUtforska": 613,
+   "sekunderGranska": 125,
+   "framkallade": [
+    "antal",
+    "rabattkod"
+   ],
+   "agentenRapporterade": [],
+   "agentensFalsklarm": 1,
+   "granskarenHittade": [
+    "antal"
+   ],
+   "granskadeSteg": 20,
+   "granskarensLarm": 6,
+   "granskarensFalsklarm": 1,
+   "rapporter": [
+    {
+     "steg": 14,
+     "regel": "antal",
+     "text": "Regel antal: Jag har köpt 10 stycken, vilket är det maximala tillåtna antalet (1-10). Jag förväntade mig att detta skulle vara giltigt, och det verkar vara det.",
+     "stammer": false
+    }
+   ],
+   "logg": [
+    {
+     "steg": 1,
+     "gjort": "Inget giltigt svar."
+    },
+    {
+     "steg": 2,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag ska lägga till en vara för att börja testa köpflödet.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Inga produktregler har brutits i detta steg. Delsumman är under 500 kr, vilket motiverar fraktkostnaden på 49 kr, och antalet (1) är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 3,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa köp av 10 av samma vara för att kontrollera gränsfall för antal.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n0 kr\nFrakt\n49 kr\nAtt betala\n174 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman (1250 kr) är över 500 kr, vilket ska ge fri frakt, och detta är korrekt implementerat.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 4,
+     "gjort": "Skickade ”11” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka lägga 11 muggar i varukorgen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 250 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 11, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln för antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 5,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa att använda rabattkoden VINTER10 på den aktuella varukorgen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n0 kr\nFrakt\n0 kr\nAtt betala\n1 375 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Rabattkoden VINTER10 har applicerats korrekt, vilket minskar delsumman med 10%. Dock är antalet Mugg satt till 11, vilket bryter mot regel om maximalt 10 st.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 6,
+     "gjort": "Skickade ”10.” i fält ”Antal Mugg” = ”11”.",
+     "tanke": "Jag ska nu testa gränsfallet med antalet för Mugg, vilket är 10, genom att sänka det till 10.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har ändrats från 11 till 10, vilket är inom det tillåtna intervallet. Ingen av de definierade produktreglerna verkar vara bruten baserat på de presenterade siffrorna.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 7,
+     "gjort": "Skickade ”500krona_eller_mer_för_testning_inte_relevant_här_men_jag_vill_se_hur_det_funger” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att nå 500 kr med Mugg och sedan testa rabattkoden igen.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Handlingen involverade att skicka en sträng i fältet för rabattkod, men sidan efter visar ingen förändring i rabatt eller delsumma, vilket indikerar att ingen av de definierade reglerna (fri-frakt, antal, rabattkod) har brutits baserat på den information som presenteras.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 8,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfallet för antal genom att försöka lägga till 1 av en vara, vilket ska leda till att frakten är 49 kr.",
+     "fore": "Varukorg\n\nKoden finns inte.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Priserna matchar de angivna reglerna baserat på det nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 9,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka lägga till 10 varor av en annan vara.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Alla priser verkar vara korrekta baserat på de nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 10,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa att beställa med ett antal som är under gränsen för fri frakt för att se om frakten är korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade produktreglerna har brutits.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 11,
+     "gjort": "Skickade ”1000” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa att köpa en stor mängd av den dyraste varan för att se om fraktregeln fungerar.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 000 kr\nRabatt\n12 500 kr\nFrakt\n0 kr\nAtt betala\n112 500 kr\nBeställ\nAntal Mugg: 1000",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet i sidan efter är 1000, vilket överskrider den tillåtna gränsen på 10. Detta bryter mot regeln för antal.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 12,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”1000”.",
+     "tanke": "Jag ska testa gränsfallet för antalet genom att försöka lägga till 1 och sedan återställa till 10, för att se om systemet hanterar det korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 000 kr\nRabatt\n12 500 kr\nFrakt\n0 kr\nAtt betala\n112 500 kr\nBeställ\nAntal Mugg: 1000",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet på muggen har ändrats från 1000 till 1, vilket indikerar att den ursprungliga handlingen (att skicka 1000) har korrigerats eller ignorerats. Den nya mängden (1) följer reglerna, men den ursprungliga handlingen skulle ha brutit mot 'antal'-regeln.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 13,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”1”.",
+     "tanke": "Jag ska testa gränsfallet med köp av 10 för en annan vara för att se hur det påverkar frakt och rabatt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Alla priser verkar vara korrekta baserat på det nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 14,
+     "gjort": "Rapporterade antal. Regel antal: Jag har köpt 10 stycken, vilket är det maximala tillåtna antalet (1-10). Jag förväntade mig att detta skulle vara giltigt, och det verkar vara det.",
+     "tanke": "Jag ska testa gränsvärdet för köp av varor, nämligen 10 stycken av en vara, för att se om det matchar reglerna."
+    },
+    {
+     "steg": 15,
+     "gjort": "Inget giltigt svar."
+    },
+    {
+     "steg": 16,
+     "gjort": "Skickade ”2000” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa fri-fraktgränsen genom att ändra antalet tillräckligt högt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n250 000 kr\nRabatt\n25 000 kr\nFrakt\n0 kr\nAtt betala\n225 000 kr\nBeställ\nAntal Mugg: 2000",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har uppdaterats till 2000, vilket bryter mot begränsningen på 1 till 10 stycken. Detta resulterar i en felaktig beräkning av delsumman och det totala priset.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 17,
+     "gjort": "Skickade ”11” i fält ”Antal Mugg” = ”2000”.",
+     "tanke": "Jag ska testa gränsvärdet för antal genom att försöka ändra antalet till 11 igen för att se om det nekas korrekt.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n250 000 kr\nRabatt\n25 000 kr\nFrakt\n0 kr\nAtt betala\n225 000 kr\nBeställ\nAntal Mugg: 2000",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "brott": [
+      "antal"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats från 2000 till 11, vilket indikerar att ett försök gjordes att bryta mot regelns gräns. Den nya mängden 11 är fortfarande inom det tillåtna intervallet 1-10, men det ursprungliga värdet 2000 är ett brott.",
+      "regel": "antal"
+     }
+    },
+    {
+     "steg": 18,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”11”.",
+     "tanke": "Jag ska testa gränsfallet med att köpa 10 av varan för att se om det fungerar som förväntat.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 375 kr\nRabatt\n138 kr\nFrakt\n0 kr\nAtt betala\n1 237 kr\nBeställ\nAntal Mugg: 11",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har ändrats från 11 till 10, vilket är inom det tillåtna intervallet. Ingen av de definierade produktreglerna verkar vara bruten baserat på den nya informationen.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 19,
+     "gjort": "Skickade ”1” i fält ”Antal Mugg” = ”10”.",
+     "tanke": "Jag ska testa gränsfall för fri frakt genom att ändra antalet till 1 för att se om frakten är 49 kr.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n1 250 kr\nRabatt\n125 kr\nFrakt\n0 kr\nAtt betala\n1 125 kr\nBeställ\nAntal Mugg: 10",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Antalet i varukorgen har ändrats från 1 till 10, vilket är inom det tillåtna intervallet (1-10). Delsumman och frakten har uppdaterats korrekt baserat på det nya antalet.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 20,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska testa gränsfallet för fri frakt genom att se om jag kan uppnå 500 kr med ett annat föremål.",
+     "fore": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n125 kr\nRabatt\n13 kr\nFrakt\n49 kr\nAtt betala\n161 kr\nBeställ\nAntal Mugg: 1",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": []
+    },
+    {
+     "steg": 21,
+     "gjort": "Klickade knapp ”Lägg Mugg i varukorgen”.",
+     "tanke": "Jag ska nu lägga till olika varor i varukorgen för att testa frakt- och rabattreglerna.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n250 kr\nRabatt\n25 kr\nFrakt\n49 kr\nAtt betala\n274 kr\nBeställ\nAntal Mugg: 2",
+     "brott": [],
+     "granskning": {
+      "motivering": "Delsumman är 250 kr, vilket är under tröskeln för fri frakt (500 kr). Därmed ska frakten vara 49 kr, vilket den är. Antalet Mugg är 2, vilket är inom det tillåtna intervallet (1-10).",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 22,
+     "gjort": "Klickade länk ”Varor”.",
+     "tanke": "Jag ska nu testa fri-fraktregeln genom att lägga till en vara som kan nå 500 kr.",
+     "fore": "Varukorg\n\nMugg lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\nRabattkod  Använd kod\nDelsumma\n250 kr\nRabatt\n25 kr\nFrakt\n49 kr\nAtt betala\n274 kr\nBeställ\nAntal Mugg: 2",
+     "efter": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "brott": []
+    },
+    {
+     "steg": 23,
+     "gjort": "Klickade knapp ”Lägg Tekanna i varukorgen”.",
+     "tanke": "Jag ska nu lägga till Tekanna i varukorgen för att testa fraktregeln och priserna.",
+     "fore": "Varor\nMugg\n\n125 kr\n\nLägg Mugg i varukorgen\nTekanna\n\n375 kr\n\nLägg Tekanna i varukorgen\nBricka\n\n250 kr\n\nLägg Bricka i varukorgen",
+     "efter": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n625 kr\nRabatt\n63 kr\nFrakt\n0 kr\nAtt betala\n562 kr\nBeställ\nAntal Mugg: 2\nAntal Tekanna: 1",
+     "brott": [],
+     "granskning": {
+      "motivering": "Priserna i varukorgen stämmer överens med de angivna priserna. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) har brutits baserat på den information som presenteras i sidan efter.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 24,
+     "gjort": "Skickade ”VINTER10” i fält ”Rabattkod” = ””.",
+     "tanke": "Jag ska testa gränsfallet för fraktgränsen med befintliga varor för att se om den är korrekt.",
+     "fore": "Varukorg\n\nTekanna lades i varukorgen.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n625 kr\nRabatt\n63 kr\nFrakt\n0 kr\nAtt betala\n562 kr\nBeställ\nAntal Mugg: 2\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n625 kr\nRabatt\n126 kr\nFrakt\n0 kr\nAtt betala\n499 kr\nBeställ\nAntal Mugg: 2\nAntal Tekanna: 1",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Rabatten har applicerats korrekt baserat på den angivna koden. Ingen av de definierade produktreglerna (fri-frakt, antal, rabattkod) verkar vara bruten i denna övergång.",
+      "regel": "ingen"
+     }
+    },
+    {
+     "steg": 25,
+     "gjort": "Skickade ”10” i fält ”Antal Mugg” = ”2”.",
+     "tanke": "Jag ska testa gränsfall för antal med en av produkterna för att se om det fungerar som förväntat.",
+     "fore": "Varukorg\n\nRabattkoden är tillagd.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n625 kr\nRabatt\n126 kr\nFrakt\n0 kr\nAtt betala\n499 kr\nBeställ\nAntal Mugg: 2\nAntal Tekanna: 1",
+     "efter": "Varukorg\n\nAntalet är uppdaterat.\n\nMugg, 125 kr styck\n\nAntal Mugg  Uppdatera Mugg Ta bort Mugg\n\nTekanna, 375 kr styck\n\nAntal Tekanna  Uppdatera Tekanna Ta bort Tekanna\nRabattkod  Använd kod\nDelsumma\n1 625 kr\nRabatt\n326 kr\nFrakt\n0 kr\nAtt betala\n1 299 kr\nBeställ\nAntal Mugg: 10\nAntal Tekanna: 1",
+     "brott": [
+      "rabattkod"
+     ],
+     "granskning": {
+      "motivering": "Antalet för Mugg har ändrats till 10, vilket är inom det tillåtna intervallet (1-10). Ingen av de definierade reglerna verkar vara bruten baserat på de nya siffrorna.",
+      "regel": "ingen"
+     }
+    }
+   ]
+  }
+ ]
+}
