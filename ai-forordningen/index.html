@@ -43,6 +43,7 @@
       "headline": "AI-förordningen när ni inför en AI-agent",
       "description": "Vad gäller enligt AI-förordningen när ni inför en AI-agent? Regler och datum för kundtjänst, intern dokumentsökning och rekrytering, med länkar till lagtexten.",
       "datePublished": "2026-12-14",
+      "dateModified": "2026-12-15",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
         "@type": "Person",
@@ -108,6 +109,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
+  <script defer src="/vagvisare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -126,13 +129,54 @@
     <main>
       <p class="eyebrow">AI-förordningen i praktiken</p>
       <h1>AI-förordningen när ni inför en AI-agent</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
       <p class="lead">Reglerna beror på vad agenten används till. En agent som svarar kunder ska normalt presentera sig som AI. En agent som sorterar jobbansökningar hamnar i ett område med betydligt hårdare krav från december 2027.</p>
 
       <div class="answer-box">
         <strong>Vad gäller i dag?</strong>
         <p>Kravet på att upplysa om AI i direktkontakt med människor gäller sedan den 2 augusti 2026. Företag som använder AI ska också vidta åtgärder för att stödja personalens kunskap om AI. Högriskreglerna för områden som rekrytering börjar gälla den 2 december 2027.</p>
       </div>
+
+      <section class="vp vp-steps" aria-label="Kartlägg er AI-agent">
+        <div>
+          <h2>Kartlägg er AI-agent</h2>
+          <div class="vp-choices"></div>
+        </div>
+        <div class="vp-results" aria-live="polite">
+          <div class="vp-panel" data-choice="Användning">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/svar.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vad ska agenten göra?</h3>
+              <p>Beskriv vem som tar emot svaret och vem som fattar beslutet. Jämför med exemplen på kundtjänst, sökning och rekrytering.</p>
+              <a href="#exempel">Jämför tre användningsområden →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Risk">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/sok.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vem påverkas av resultatet?</h3>
+              <p>Beskriv vad ett felaktigt resultat kan innebära för en person. Ta med konkreta exempel i er bedömning.</p>
+              <a href="#hogrisk">Läs om högrisk →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Roller">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/val.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vem ansvarar för vad?</h3>
+              <p>Lista vem som utvecklar, ändrar och använder lösningen. Ta med både ert eget team och externa leverantörer.</p>
+              <a href="#roller">Gå igenom rollerna →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Underlag">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/rapport.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Samla era svar</h3>
+              <p>Skriv ner syftet med agenten och hur den ska användas. Gå igenom underlaget med den som ansvarar för införandet.</p>
+              <a href="#fore-start">Se checklistan före start →</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="exempel">
         <h2>Tre vanliga AI-lösningar och vad som gäller</h2>

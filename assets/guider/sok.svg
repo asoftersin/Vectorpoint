@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160">
+  <defs>
+    <g id="page">
+      <rect width="86" height="114" rx="6" fill="white" stroke="#bdb6a8"/>
+      <path d="M14 20h40" stroke="#15171a" stroke-width="6"/>
+      <path d="M14 40h58M14 54h46M14 68h58M14 82h36" stroke="#e1dcd1" stroke-width="5"/>
+    </g>
+  </defs>
+  <g transform="translate(100 31) rotate(-6)">
+    <use href="#page"/>
+  </g>
+  <g transform="translate(154 19) rotate(6)">
+    <use href="#page"/>
+  </g>
+  <g stroke="#0a66d1" stroke-width="9">
+    <path d="M233 103l34 31" stroke-linecap="round"/>
+    <circle cx="210" cy="79" r="32" fill="#ffffff" fill-opacity=".72"/>
+  </g>
+  <path d="M191 72h38m-38 15h26" stroke="#15171a" stroke-width="5"/>
+</svg>

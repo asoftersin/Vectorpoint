@@ -106,6 +106,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
+  <script defer src="/vagvisare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -131,6 +133,47 @@
         <strong>Hur fungerar det?</strong>
         <p>Varje pull request får en egen körande kopia av tjänsten i Kubernetes. En podd kör skriptade Playwright-tester. I en annan utforskar en AI-agent samma tjänst i en riktig webbläsare och skriver en rapport i pull requesten. De skriptade testerna avgör om ändringen får gå vidare.</p>
       </div>
+
+      <section class="vp vp-steps" aria-label="Från kodändring till felrapport">
+        <div>
+          <h2>Från kodändring till felrapport</h2>
+          <div class="vp-choices"></div>
+        </div>
+        <div class="vp-results" aria-live="polite">
+          <div class="vp-panel" data-choice="Fördelning">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/val.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Välj vad agenten ska undersöka</h3>
+              <p>Låt befintliga tester kontrollera kända flöden. Ge agenten en produktregel att utforska vid gränsvärden.</p>
+              <a href="#tva-testare">Se hur arbetet delas upp →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Testfall">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/rapport.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vad händer vid exakt 500 kr?</h3>
+              <p>I vår testbutik ska frakten bli gratis vid 500 kr. Prova beloppet precis under, exakt på och precis över gränsen.</p>
+              <a href="#exempel">Granska arbetsprovet →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Testmiljö">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/sok.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Ge varje ändring en egen miljö</h3>
+              <p>Använd testdata och håll agentens ändringar åtskilda från de skriptade testerna. Sätt ett tak för antal steg.</p>
+              <a href="#kubernetes">Se upplägget i Kubernetes →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Rapport">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/svar.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Kan en kollega återskapa felet?</h3>
+              <p>Visa stegen, den förväntade frakten och vad kassan faktiskt visade. Ange också vad som aldrig blev testat.</p>
+              <a href="#rapport">Se vad rapporten ska innehålla →</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="tva-testare">
         <h2>Vad ska testas av vem?</h2>

@@ -32,6 +32,7 @@
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
         "datePublished": "2026-12-14",
+      "dateModified": "2026-12-15",
         "image": "https://vectorpoint.se/assets/og-image.png",
         "author": {
           "@type": "Person",
@@ -73,6 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
 </head>
 <body>
   <div class="wrap">
@@ -91,13 +93,34 @@
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
       <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
       <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
 
       <div class="answer-box">
         <strong>Hur fungerar RAG i Microsoft 365?</strong>
         <p>Vid RAG (Retrieval-Augmented Generation) letar söktjänsten först upp relevanta avsnitt som användaren har läsrätt till. Språkmodellen får dessa avsnitt som underlag för sitt svar. Kontrollera vad som faktiskt hämtats med <a href="#rag-test">fyra tester för SharePoint</a>.</p>
       </div>
+
+      <section class="vp">
+        <h2>När en kollega söker en resepolicy</h2>
+        <div class="vp-pair">
+          <div>
+            <span class="vp-label">Före · För hand</span>
+            <h3>Ni letar bland dokument</h3>
+            <p>Flera versioner av policyn ligger i SharePoint. Ni öppnar filerna för att hitta rätt avsnitt.</p>
+          </div>
+          <div>
+            <span class="vp-label">Efter · Med AI</span>
+            <h3>Ni får ett svar med källa</h3>
+            <p>Söktjänsten visar ett avsnitt ni får läsa. Öppna källan och kontrollera att svaret gäller rätt version.</p>
+          </div>
+        </div>
+        <details class="vp-example">
+          <summary>Två kollegor har olika läsrätt. Vad ser den som saknar behörighet?</summary>
+          <p>Om svaret bara finns i ett skyddat dokument ska tjänsten säga att underlag saknas. Varken utdrag eller dokumentnamn ska visas.</p>
+        </details>
+        <div class="vp-foot"><a href="#rag-test">Testa med två konton →</a></div>
+      </section>
 
       <section>
         <h2>Vad som måste vara på plats innan AI möter intern data</h2>

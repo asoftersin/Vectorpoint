@@ -117,6 +117,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
+  <script defer src="/vagvisare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -197,6 +199,28 @@
       <section id="rapportering">
         <h2>Automatisera rapportering med AI</h2>
         <p>Vector Point AB bygger rapportflöden som hämtar uppgifter från era system via API:er. AI kan tolka fritext och läsa dokument. Kod räknar ihop beloppen, kontrollerar att alla underlag kommit med och visar vilka rader en medarbetare behöver granska.</p>
+        <div class="vp vp-report">
+          <div class="vp-pair">
+            <div>
+              <span class="vp-label">Före · För hand</span>
+              <h3>Ni skriver in varje kvitto</h3>
+              <img src="/assets/guider/rapport.svg" width="360" height="160" alt="">
+              <p>Ni läser beloppen, väljer kategori och summerar veckans inköp i ett kalkylblad.</p>
+            </div>
+            <div>
+              <span class="vp-label">Efter · Med AI</span>
+              <h3>Ni granskar förslaget</h3>
+              <div class="vp-receipt">
+                <strong>ICA Nära Torget · 121 kr</strong>
+                <p>AI föreslog Fika. Facit är Mat.</p>
+                <button type="button" hidden>Ändra till Mat</button>
+              </div>
+              <p>Prova med ett av våra 20 syntetiska kvitton. Vad händer med totalsumman när ni rättar kategorin?</p>
+            </div>
+          </div>
+          <p class="vp-total" role="status">Mat 1 068 kr · Fika 121 kr · Totalt för alla kvitton 4 142 kr</p>
+        </div>
+
         <div class="card">
           <p class="eyebrow">Arbetsprov · 20 syntetiska kvitton</p>
           <h3>Totalsumman stämmer. Kan du godkänna rapporten?</h3>

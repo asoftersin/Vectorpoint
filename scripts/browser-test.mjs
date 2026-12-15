@@ -196,6 +196,7 @@ try {
   check(await ways.count() === 3 && await ways.evaluateAll((links) => links.map((a) => a.getAttribute("href")).join(" ") ===
     "https://cal.com/johan-studt/15min mailto:johan@vectorpoint.se https://www.linkedin.com/in/johan-studt/"),
     "Contact section offers booking, email and LinkedIn");
+  await page.locator("#kontakt .contact__person img").evaluate(img => img.decode());
   check(await page.locator("#kontakt .contact__person img").evaluate((img) => img.complete && img.naturalWidth > 0),
     "Contact section shows who you are writing to");
   check(await page.locator("#copyEmail").isVisible(), "Copy button appears when the clipboard is available");
@@ -366,6 +367,14 @@ try {
       await fallback.setViewportSize({width, height: 900});
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
     }
+    if (["ai-agenter", "saker-ai", "ai-prototyp", "ai-konsult-goteborg"].includes(path)) {
+      await fallback.locator(".vp-example summary").click();
+      check(await fallback.locator(".vp-example p").isVisible(), path + ": example expands without JS");
+    }
+    if (["guider", "valja-ai-konsult", "ai-testning", "ai-forordningen"].includes(path)) {
+      check(await fallback.locator(".vp-panel:visible").count() === (path === "guider" ? 5 : 4),
+        path + ": all advice remains readable without JS");
+    }
     const resources = {
       "ai-agenter": ["testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
@@ -401,6 +410,39 @@ try {
 
   const labs = await newContext({ viewport: { width: 320, height: 800 } });
   const practice = await labs.newPage();
+  for (const path of ["guider", "valja-ai-konsult", "ai-forordningen", "ai-testning"]) {
+    await practice.goto(url + path + "/");
+    const choices = practice.locator(".vp-choices button");
+    const panels = practice.locator(".vp-panel:visible");
+    const count = path === "guider" ? 5 : 4;
+    check(await choices.count() === count, path + ": all choices available");
+    for (let i = 0; i < count; i++) {
+      await choices.nth(i).click();
+      check(await panels.count() === 1 &&
+        await panels.getAttribute("data-choice") === await choices.nth(i).innerText(),
+        path + ": only the selected advice is visible");
+      check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        path + ": selected advice fits at 320px");
+      const href = await panels.locator("a").getAttribute("href");
+      if (href.startsWith("#")) check(await practice.locator(href).count() === 1, path + ": step links to article");
+    }
+    if (path !== "guider") {
+      const controls = practice.locator(".vp-controls button");
+      check(await controls.last().isDisabled(), path + ": no next step at the end");
+      await controls.first().click();
+      check(await choices.nth(2).getAttribute("aria-pressed") === "true", path + ": previous step");
+      await controls.last().click();
+      check(await choices.last().getAttribute("aria-pressed") === "true", path + ": next step");
+    }
+  }
+  await practice.goto(url + "tjanster/");
+  const correct = practice.locator(".vp-receipt button");
+  const totals = practice.locator(".vp-total");
+  const original = await totals.innerText();
+  await correct.click();
+  check(/1 189 kr.*Fika 0 kr.*4 142 kr/.test(await totals.innerText()), "Receipt moves between categories without changing total");
+  await correct.click();
+  check(await totals.innerText() === original, "Receipt correction is reversible");
   await practice.goto(url + "ai-prototyp/");
   const comparison = practice.locator("#jamfor");
   await comparison.waitFor();

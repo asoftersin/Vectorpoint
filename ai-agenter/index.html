@@ -43,6 +43,7 @@
       "headline": "AI-agenter för support och kundtjänst",
       "description": "Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.",
       "datePublished": "2026-12-14",
+      "dateModified": "2026-12-15",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
         "@type": "Person",
@@ -64,6 +65,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
 </head>
 <body>
   <div class="wrap">
@@ -82,7 +84,7 @@
     <main>
       <p class="eyebrow">AI-agenter för företag</p>
       <h1>AI-agenter för support och kundtjänst</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
       <p class="lead">Vector Point AB bygger AI-agenter för svenska företag som vill ge kundtjänsten svarsförslag med källor. När underlag saknas eller ett beslut krävs lämnar agenten över ärendet till en människa med en sammanfattning av vad som behöver kontrolleras.</p>
 
       <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#modelltest">Se modellens fem fel</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
@@ -90,6 +92,27 @@
         <strong>Behöver vi en AI-agent?</strong>
         <p>En fast regel räcker för att styra alla fakturafrågor med samma ämnesrad till ekonomi. Om en kund i stället skriver ”ni har dragit dubbelt” behöver någon tolka frågan, hitta rätt betalning och avgöra om underlaget räcker. Där kan en agent hjälpa handläggaren.</p>
       </div>
+
+      <section class="vp">
+        <h2>När en kund frågar om sin leverans</h2>
+        <div class="vp-pair">
+          <div>
+            <span class="vp-label">Före · För hand</span>
+            <h3>Handläggaren letar i flera system</h3>
+            <p>Kunden undrar var paketet är. Ni öppnar ordern, kontrollerar leveransstatus och skriver ett svar.</p>
+          </div>
+          <div>
+            <span class="vp-label">Efter · Med AI</span>
+            <h3>Ni granskar ett svarsförslag</h3>
+            <p>Agenten hämtar status och visar sin källa. Saknas en säker träff får handläggaren ta över.</p>
+          </div>
+        </div>
+        <details class="vp-example">
+          <summary>Två beställningar på samma namn. Vilken order väljer agenten?</summary>
+          <p>Ingen. Handläggaren får en följdfråga att skicka till kunden så att rätt order kan identifieras.</p>
+        </details>
+        <div class="vp-foot"><a href="#arbetsprov">Prova tolv kundärenden →</a></div>
+      </section>
 
       <section>
         <h2>Från kundmejl till granskat svar</h2>

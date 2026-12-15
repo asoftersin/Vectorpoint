@@ -43,6 +43,7 @@
       "headline": "Så väljer ni AI-konsult för ert företag",
       "description": "Jämför AI-konsulter med fem frågor om kompetens, pris, data, tester och ägande. Hämta en svensk mall för offertförfrågan med ett exempel för support.",
       "datePublished": "2026-12-14",
+      "dateModified": "2026-12-15",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
         "@type": "Person",
@@ -64,6 +65,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
+  <script defer src="/vagvisare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -82,8 +85,49 @@
     <main>
       <p class="eyebrow">Inköpsguide för företag</p>
       <h1>Så väljer ni <span style="white-space:nowrap">AI-konsult</span> för ert företag</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
       <p class="lead">Be varje konsult visa hur de skulle lösa samma arbetsuppgift, vad första steget kostar och hur ni kan avgöra om resultatet håller. Då går det att jämföra offerter även när leverantörerna föreslår olika teknik.</p>
+
+      <section class="vp vp-steps" aria-label="Från behov till offert">
+        <div>
+          <h2>Från behov till offert</h2>
+          <div class="vp-choices"></div>
+        </div>
+        <div class="vp-results" aria-live="polite">
+          <div class="vp-panel" data-choice="Behov">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/val.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vilken hjälp saknar ni?</h3>
+              <p>Beskriv en uppgift som tar tid. Behöver teamet lära sig ett verktyg eller behöver någon koppla ihop två system?</p>
+              <a href="#behov">Jämför fyra situationer →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Frågor">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/svar.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Be att få se ett arbetsprov</h3>
+              <p>Välj samma uppgift för alla leverantörer. Be utvecklaren visa vad som händer om ett system slutar svara.</p>
+              <a href="#fragor">Ta med fem frågor →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Pris">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/rapport.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Vad kostar första steget?</h3>
+              <p>Be om ett pris för en avgränsad leverans. Fråga vilka ändringar som kostar extra och vem som står för driften.</p>
+              <a href="#pris">Läs om kostnader →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Offert">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/sok.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Skicka samma underlag</h3>
+              <p>Skriv ner uppgiften, vad lösningen får läsa och hur ni avgör om den fungerar. Då kan ni jämföra svaren.</p>
+              <a href="#offert">Öppna offertmallen →</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="behov">
         <h2>Vilken typ av AI-hjälp behöver ni?</h2>

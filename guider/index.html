@@ -57,6 +57,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/vagvisare.css">
+  <script defer src="/vagvisare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -75,9 +77,58 @@
     <main>
       <p class="eyebrow">Guider · @johanstudt</p>
       <h1>Praktiska AI-guider och färdiga promptar.</h1>
-      <p class="lead">Här samlar Johan Studt och Vector Point AB alla steg-för-steg-guider från filmerna om AI i vardag och arbete: konkreta agenter, lokal AI på egen dator, kodexempel och nya modeller att testa själv.</p>
+      <p class="lead">Gå direkt till <a href="#filmguider">guiderna från filmerna</a> eller <a href="#foretag">AI på arbetsplatsen</a>.</p>
 
-      <section>
+      <section class="vp vp-advice" aria-label="Var ska vi börja med AI?">
+        <div>
+          <h2>Var ska vi börja med AI?</h2>
+          <div class="vp-choices"></div>
+        </div>
+        <div class="vp-results" aria-live="polite">
+          <div class="vp-panel" data-choice="Vi vet inte var vi ska börja">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/val.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Välj en återkommande uppgift</h3>
+              <p>Be teamet lista tre saker som tar tid varje vecka. Börja med en där ni redan vet hur ett bra resultat ser ut.</p>
+              <a href="/ai-prototyp/#kalkyl">Jämför tre uppgifter →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Vi gör rapporter för hand">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/rapport.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Prova med en gammal rapport</h3>
+              <p>Använd testkvitton med känt resultat. Låt AI föreslå kategorier och jämför med er egen rapport.</p>
+              <a href="/tjanster/#rapportering">Prova att rätta rapporten →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Vi hittar inte rätt dokument">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/sok.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Testa en fråga ni kan svaret på</h3>
+              <p>Välj ett dokument som bara vissa får läsa. Ställ samma fråga med två olika konton och kontrollera vilka källor som visas.</p>
+              <a href="/saker-ai/#rag-test">Se fyra tester för SharePoint →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Vi besvarar samma frågor varje dag">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/svar.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Börja med svarsförslag</h3>
+              <p>Välj vanliga kundfrågor. Be en kollega granska svaren och markera vilka ärenden som behöver tas över av en människa.</p>
+              <a href="/ai-agenter/#arbetsprov">Prova tolv ärenden →</a>
+            </div>
+          </div>
+          <div class="vp-panel" data-choice="Vi behöver hjälp att välja konsult">
+            <div class="vp-art" aria-hidden="true"><img src="/assets/guider/val.svg" alt="" width="360" height="160"></div>
+            <div class="vp-copy">
+              <h3>Ge alla samma uppgift</h3>
+              <p>Be varje konsult visa hur de skulle lösa ett verkligt problem hos er. Jämför första leveransen, priset och hur ni kan testa resultatet.</p>
+              <a href="/valja-ai-konsult/#fragor">Se fem frågor till konsulten →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="filmguider">
         <h2>AI-agenter för arbete och vardag</h2>
         <div class="grid">
           <a class="guide" href="/mote/">
@@ -160,7 +211,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="foretag">
         <h2>AI på arbetsplatsen</h2>
         <div class="grid">
           <a class="guide" href="/ai-prototyp/#kalkyl"><span class="tag">Projektval</span><h3>Vilken uppgift tar mest tid?</h3><p>Jämför tre AI-projekt med granskning och efterarbete inräknat.</p></a>
