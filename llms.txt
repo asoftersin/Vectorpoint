@@ -35,6 +35,7 @@
 - [Prenumerationsagenten i Claude](https://vectorpoint.se/prenumeration/): Hitta abonnemang, prisökningar och provperioder i Gmail och spara i Google Sheet.
 - [Köpgranskaren i ChatGPT](https://vectorpoint.se/rea/): Jämför priser, frakt, lager och prishistorik.
 - [Kör AI på din egen dator (Ollama + Gemma)](https://vectorpoint.se/lokal/): Lokal AI för kvitton och tabeller utan att data lämnar datorn.
+- [Träna din egen mini-AI](https://vectorpoint.se/trana/): Träna en mini-AI på en mening i webbläsaren och se hur facit styr svaret, även när facit är fel.
 - [Claude Apps på datorn](https://vectorpoint.se/appar/): Installera det Claude bygger som en fristående app på Mac eller Windows.
 - [Canva Cora](https://vectorpoint.se/cora/): Från tre bilder till färdig hemsida i Canva.
 - [Nano Banana 3](https://vectorpoint.se/banan/): Var du testar Googles bildmodell i Gemini-appen, Google Flow och för utvecklare.
