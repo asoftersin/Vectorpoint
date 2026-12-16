@@ -282,7 +282,7 @@ const checks = [
       founder.sameAs.every(url => !company.sameAs?.includes(url));
   })()],
   ["structured data carries the contact address", html.includes('"email": "johan@vectorpoint.se"')],
-  ["analytics snippet", html.includes("data-goatcounter=") && html.includes("gc.zgo.at/count.js")],
+  ["analytics snippet", html.includes("https://app.familjefix.com/wa/script.js") && !html.includes('data-site="SAJTNYCKEL"')],
   ["no placeholders left", !html.includes("PLACEHOLDER")],
   ["favicon link", html.includes('rel="icon"') && html.includes("favicon.svg")],
   ["og image", html.includes('property="og:image"') && html.includes("assets/og-image.png")],

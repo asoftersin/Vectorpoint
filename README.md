@@ -86,7 +86,7 @@ always available if embedding fails. Without JavaScript the links go directly
 to Cal.com. The optional contact form carries the visitor's text into booking
 or their mail program; no AI processes it.
 
-GoatCounter counts CTA clicks and contact intent. `bokning-klar` means the
+Crosspost web analytics counts CTA clicks and contact intent. `bokning-klar` means the
 embedded calendar emitted `bookingSuccessful`; other CTA events do not mean
 confirmed bookings or sent emails. Cal.com remains the source of truth for
 meetings. Never include visitor text in analytics event names.
