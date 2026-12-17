@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metas AI-agent Muse: tre saker att testa · Vectorpoint</title>
+  <meta name="description" content="Exakt vad du ska skriva till Metas AI-agent Muse för att hitta billigaste varianten, få kassan ifylld och jämföra dina försäkringar. Texterna att kopiera.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Metas AI-agent Muse: tre saker att testa">
+  <meta property="og:description" content="Exakt vad du ska skriva till Metas AI-agent Muse för att hitta billigaste varianten, få kassan ifylld och jämföra dina försäkringar. Texterna att kopiera.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/muse/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/muse/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "Guider", "item": "https://vectorpoint.se/guider/" },
+          { "@type": "ListItem", "position": 3, "name": "Tre saker att testa i Muse", "item": "https://vectorpoint.se/muse/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Metas AI-agent Muse: tre saker att testa",
+        "description": "Exakt vad du ska skriva till Metas AI-agent Muse för att hitta billigaste varianten, få kassan ifylld och jämföra dina försäkringar. Texterna att kopiera.",
+        "url": "https://vectorpoint.se/muse/",
+        "inLanguage": "sv",
+        "author": {
+          "@type": "Person",
+          "@id": "https://vectorpoint.se/#founder",
+          "name": "Johan Studt",
+          "url": "https://vectorpoint.se/#about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://vectorpoint.se/#organization",
+          "name": "Vector Point AB",
+          "url": "https://vectorpoint.se/"
+        }
+      }
+    ]
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .byline { color: var(--dim); font-size: .9rem; margin-bottom: 16px; }
+    .byline a { color: #075bbd; text-underline-offset: .2em; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="muse-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="muse-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Testa AI-agenten · Meta Muse</p>
+      <h1>Tre saker att testa i Muse</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB</p>
+      <p class="lead">Muse är Metas nya AI-agent. Den letar på nätet, jämför och gör saker åt dig. Här är exakt vad du ska skriva för de tre sakerna i videon.</p>
+      <p class="note">Muse är gratis för de flesta och finns för alla över 18 i EU sedan 7 december. Den fungerar på svenska. Ändra det som står inom [hakparenteser] innan du skickar.</p>
+
+
+      <ol class="steps">
+        <li>
+          <h2>Skaffa Muse</h2>
+          <p>Ladda ner appen <span class="path">Muse</span> i App Store eller Google Play, eller gå till <span class="path">muse.ai</span> på datorn. Du kan också chatta med Muse direkt i WhatsApp.</p>
+        </li>
+
+        <li>
+          <h2>Hitta billigaste varianten</h2>
+          <p>Skriv vad du ska köpa och vad som är viktigt för dig. Muse letar på nätet och jämför åt dig:</p>
+          <div class="copy"><pre>Jag ska köpa [vad du ska köpa]. Det viktigaste för mig är [till exempel låg vikt, bra betyg, svensk leverans].
+
+1. Leta upp fem varianter som passar, från butiker som säljer till Sverige.
+2. Jämför dem i en tabell: pris inklusive frakt, butik, leveranstid och betyg.
+3. Säg vilken du tycker att jag ska välja och varför, i två meningar.
+4. Köp ingenting. Jag vill se jämförelsen först.</pre><button type="button" data-goatcounter-click="muse-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Låt den fylla i kassan</h2>
+          <p>När du har valt kan Muse fylla i kassan på butikens webbsida åt dig. Den frågar dig innan den köper, och den ser aldrig dina kortuppgifter:</p>
+          <div class="copy"><pre>Lägg [produkten] från [butiken] i varukorgen och fyll i kassan åt mig.
+
+Leveransadress: [din adress]
+Leverans: billigaste alternativet
+
+Stanna innan du betalar och visa mig totalsumman, så godkänner jag själv.</pre><button type="button" data-goatcounter-click="muse-kopiera-3">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Gå igenom dina försäkringar</h2>
+          <p>Ta fram vad du betalar i dag, till exempel från försäkringsbreven eller bankappen, och skriv in det:</p>
+          <div class="copy"><pre>Hjälp mig att se om jag betalar för mycket för mina försäkringar. Det här har jag i dag:
+
+- Hemförsäkring: [bolag], [pris per månad], [boendeform och kommun]
+- Bilförsäkring: [bolag], [pris per månad], [bilmodell och årsmodell]
+- [Annan försäkring]: [bolag], [pris per månad]
+
+1. Leta upp vad samma skydd kostar hos andra svenska försäkringsbolag.
+2. Visa en tabell per försäkring: bolag, ungefärligt pris och vad som skiljer i skyddet.
+3. Säg var jag kan spara mest. Gissa inte priser. Står inget pris på nätet, skriv det.</pre><button type="button" data-goatcounter-click="muse-kopiera-4">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Be bolagen om offert</h2>
+          <p>Låt Muse skriva mejlen. Den visar dem och frågar dig innan något skickas:</p>
+          <div class="copy"><pre>Skriv ett kort mejl till vart och ett av de tre billigaste bolagen och be om en offert på samma skydd som jag har i dag. Ta med mina uppgifter från listan ovan.
+
+Visa mig alla mejl först. Skicka ingenting förrän jag har sagt ja.</pre><button type="button" data-goatcounter-click="muse-kopiera-5">Kopiera</button></div>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>En sak till.</strong> Muse frågar dig innan den gör något viktigt, som att köpa eller skicka ett mejl, och enligt Meta ser den aldrig dina lösenord eller kortuppgifter. Läs ändå igenom totalsumman och mejlen innan du säger ja. Metas köpdemo är gjord i USA, och jag har inte testat att handla i Sverige än.</div>
+
+      <section class="cta">
+        <h3>Jag testar Muse på riktigt i Sverige</h3>
+        <p>Följ på Instagram så ser du hur det går, och vad som fungerar här.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="muse-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni ha AI-agenter som gör det tråkiga jobbet på er arbetsplats? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="muse-boka">Boka 15 minuter med mig</a>.</p>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
