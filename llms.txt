@@ -43,6 +43,7 @@
 - [Testa GPT-6.2 Astra i ChatGPT](https://vectorpoint.se/astra/): Fem konkreta prompter för spel, presentationer och kalkylark.
 - [Din stad som 3D-bilspel](https://vectorpoint.se/spel/): Bygg ett 3D-bilspel över Göteborg med Google AI Studio och Google Maps.
 - [Tre saker att testa i Meta Muse](https://vectorpoint.se/muse/): Färdiga texter till Metas AI-agent för prisjämförelse, kassan och försäkringar.
+- [Claude Quick Write](https://vectorpoint.se/claude/): Låt Claude skriva i vilken app som helst; så slår du på det och tangenterna för Mac och Windows.
 - [Din första ML-modell i Python](https://vectorpoint.se/modell/): Linjär regression i Python med scikit-learn.
 
 ## Fullständig kontext
