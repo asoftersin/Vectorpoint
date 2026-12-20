@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Din egen kodagent med Ollama och Claude Code · Vectorpoint</title>
+  <meta name="description" content="Kör en kodagent på din egen dator: modellen i Ollama, Claude Code som harness. Alla rader att kopiera, steg för steg.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Din egen kodagent med Ollama och Claude Code">
+  <meta property="og:description" content="Kör en kodagent på din egen dator: modellen i Ollama, Claude Code som harness. Alla rader att kopiera, steg för steg.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/harness/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/harness/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "Guider", "item": "https://vectorpoint.se/guider/" },
+          { "@type": "ListItem", "position": 3, "name": "Din egen kodagent, lokalt", "item": "https://vectorpoint.se/harness/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Din egen kodagent med Ollama och Claude Code",
+        "description": "Kör en kodagent på din egen dator: modellen i Ollama, Claude Code som harness. Alla rader att kopiera, steg för steg.",
+        "url": "https://vectorpoint.se/harness/",
+        "inLanguage": "sv",
+        "author": {
+          "@type": "Person",
+          "@id": "https://vectorpoint.se/#founder",
+          "name": "Johan Studt",
+          "url": "https://vectorpoint.se/#about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://vectorpoint.se/#organization",
+          "name": "Vector Point AB",
+          "url": "https://vectorpoint.se/"
+        }
+      }
+    ]
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .byline { color: var(--dim); font-size: .9rem; margin-bottom: 16px; }
+    .byline a { color: #075bbd; text-underline-offset: .2em; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="harness-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="harness-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Lokal AI · Kodagent</p>
+      <h1>Din egen kodagent, lokalt</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB</p>
+      <p class="lead">En kodagent har två delar. <strong>Modellen</strong> är hjärnan, och den kör vi i Ollama. <strong>Harnessen</strong> är kroppen som låter modellen läsa filer och köra kommandon, och där tar vi Claude Code. Här är alla rader från videon.</p>
+      <p class="note">Gör det på datorn, i terminalen. Jag körde Gemma 4 (gemma4:e4b) på en Mac med 16 GB minne, där tog modellen ungefär 9,5 GB. En liten modell är långsammare än molnet, så ge den några minuter.</p>
+
+
+      <ol class="steps">
+        <li>
+          <h2>Installera Ollama</h2>
+          <p>Gå till <span class="path">ollama.com/download</span> och ladda ner appen. På Mac och Linux går det också med en rad i terminalen:</p>
+          <div class="copy"><pre>curl -fsSL https://ollama.com/install.sh | sh</pre><button type="button" data-goatcounter-click="harness-kopiera-1">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Hämta modellen</h2>
+          <p>Öppna terminalen och hämta hjärnan. Gemma 4 från Google klarar en dator med 16 GB minne. Har du mer minne kan du ta en större modell.</p>
+          <div class="copy"><pre>ollama pull gemma4:e4b</pre><button type="button" data-goatcounter-click="harness-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Installera Claude Code</h2>
+          <p>Nu kroppen. Claude Code installeras med en enda rad. På Windows kör du i stället <strong>irm https://claude.ai/install.ps1 | iex</strong> i PowerShell.</p>
+          <div class="copy"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><button type="button" data-goatcounter-click="harness-kopiera-3">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Den magiska raden</h2>
+          <p>Gå till mappen du vill jobba i och starta agenten. Raden kopplar ihop modellen och harnessen. Jag begränsar verktygen till de fyra den behöver, annars blir den lilla modellen för långsam. Vill du testa en annan harness byter du <span class="path">claude</span> mot till exempel <span class="path">codex</span> eller <span class="path">opencode</span>.</p>
+          <div class="copy"><pre>ollama launch claude --model gemma4:e4b -- --tools "Read,Write,Edit,Bash"</pre><button type="button" data-goatcounter-click="harness-kopiera-4">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Proffstips: mer kontext</h2>
+          <p>Agenter behöver mycket kontext, alltså arbetsminne. Ollama sätter 4 000 tokens som standard på datorer med mindre än 24 GB grafikminne och råder till minst 64 000 för agenter. Du höjer det med reglaget för kontextlängd under <span class="path">Settings</span> i Ollama-appen. Mer kontext tar mer av datorns minne.</p>
+        </li>
+
+        <li>
+          <h2>Ge den ett riktigt jobb</h2>
+          <p>Skapa en tom mapp och lägg filen <span class="path">test_moms.py</span> där med det här innehållet. Funktionen som räknar finns inte än.</p>
+          <div class="copy"><pre>from moms import med_moms
+
+assert med_moms(100) == 125
+assert med_moms(80) == 100
+print("Testet är godkänt")</pre><button type="button" data-goatcounter-click="harness-kopiera-6">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Låt agenten lösa det</h2>
+          <p>Starta agenten i mappen med raden från steg 4 och skriv uppgiften. Den läser testet, skriver koden och kör testet själv. Godkänd när det står Testet är godkänt.</p>
+          <div class="copy"><pre>Skapa funktionen som gör att testet går igenom. Kör sedan python3 test_moms.py.</pre><button type="button" data-goatcounter-click="harness-kopiera-7">Kopiera</button></div>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>En sak till.</strong> En kodagent skriver filer och kör kommandon på din dator. Starta den i en egen mapp, och läs vad den vill göra innan du godkänner.</div>
+
+      <section class="cta">
+        <h3>Mer lokal AI kommer</h3>
+        <p>Jag testar nya modeller och harnesses på min egen dator och visar vad som faktiskt fungerar.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="harness-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni köra AI lokalt på jobbet, utan att data lämnar huset? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="harness-boka">Boka 15 minuter med mig</a>.</p>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script data-goatcounter="https://vectorpoint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
