@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vectorpoint.se/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://vectorpoint.se/harness/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -112,12 +112,12 @@
   </url>
   <url>
     <loc>https://vectorpoint.se/claude/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://vectorpoint.se/muse/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -139,5 +139,10 @@
     <loc>https://vectorpoint.se/tolk/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vectorpoint.se/integritet/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
   </url>
 </urlset>

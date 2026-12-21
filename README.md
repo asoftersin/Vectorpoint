@@ -91,6 +91,12 @@ embedded calendar emitted `bookingSuccessful`; other CTA events do not mean
 confirmed bookings or sent emails. Cal.com remains the source of truth for
 meetings. Never include visitor text in analytics event names.
 
+## Privacy
+
+`/integritet/` describes what bookings, email, analytics and hosting collect. Update
+it whenever one of those services changes. Fonts are self-hosted in `assets/fonts/`;
+do not load them from Google.
+
 ## Design and assets
 
 The opening and main page share a warm paper canvas, dark ink and one brand-blue

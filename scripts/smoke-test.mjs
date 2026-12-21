@@ -45,6 +45,8 @@ const sitemap = await readFile("sitemap.xml", "utf8");
 const robots = await readFile("robots.txt", "utf8");
 const llms = await readFile("llms.txt", "utf8");
 const llmsFull = await readFile("llms-full.txt", "utf8");
+const fontCss = await readFile("assets/fonts/fonts.css", "utf8");
+const notFound = await readFile("404.html", "utf8");
 const indexnow = await readFile("scripts/indexnow.mjs", "utf8");
 
 // Top-level folder pages with an index.html must be in sitemap.xml.
@@ -251,7 +253,11 @@ const checks = [
     html.includes('<link rel="preload" as="image" href="assets/johan-cutout.webp"')],
   ["header CTA yields to the hero booking button", js.includes('nav.classList.toggle("is-hero-cta"') && js.includes('document.getElementById("heroCta")') && css.includes(".nav.is-hero-cta .nav__cta {") && !html.includes("is-hero-cta")],
   ["no external js deps", !html.includes("cdn.jsdelivr.net")],
-  ["fonts", html.includes("family=Geist+Mono") && html.includes("family=Inter") && !html.includes("Gasoek") && !css.includes("Gasoek")],
+  ["fonts are served from our own domain on every page", [...pages.values(), notFound].every((s) =>
+    s.includes('<link rel="stylesheet" href="/assets/fonts/fonts.css">') && !/fonts\.(googleapis|gstatic)\.com/.test(s)) &&
+    ['"Inter"', '"Geist Mono"'].every((name) => fontCss.includes(`font-family: ${name}`)) &&
+    [...fontCss.matchAll(/url\("([^"]+)"\)/g)].length === 4 &&
+    [...fontCss.matchAll(/url\("([^"]+)"\)/g)].every(([, file]) => existsSync(`assets/fonts/${file}`))],
   ["load hook", js.includes("vectorpoint-loaded")],
   ["reveal on scroll", css.includes("[data-reveal]") && js.includes("IntersectionObserver")],
   ["reduced motion support", css.includes("prefers-reduced-motion") && js.includes("prefers-reduced-motion")],
@@ -268,7 +274,7 @@ const checks = [
       html.indexOf('id="kontakt"') > html.indexOf('id="faq"');
   })()],
   ["contact form hands the text to cal.com", html.includes('id="askForm"') && html.includes('action="https://cal.com/johan-studt/15min"') && html.includes('name="notes"') && html.includes('name="title"') && js.includes("askForm")],
-  ["contact form is honest about no AI", html.includes("Ingen AI läser den") && !html.includes("Fråga vår AI")],
+  ["contact form says who reads the text", html.includes("Johan läser den själv.") && !html.includes("Ingen AI läser den") && !html.includes("Fråga vår AI")],
   ["contact controls degrade without script", html.includes('id="askMail" href="mailto:johan@vectorpoint.se"') && /id="copyEmail"[^>]* hidden>/.test(html) &&
     js.includes("copyEmail.hidden = false") && js.includes("navigator.clipboard.writeText")],
   ["no contact detail or promise we were not given", !/tel:|\+46/.test(html) && !/kostnadsfri|gratis|svar inom/i.test(html)],
@@ -282,7 +288,10 @@ const checks = [
       founder.sameAs.every(url => !company.sameAs?.includes(url));
   })()],
   ["structured data carries the contact address", html.includes('"email": "johan@vectorpoint.se"')],
-  ["analytics snippet", html.includes("https://app.familjefix.com/wa/script.js") && !html.includes('data-site="SAJTNYCKEL"')],
+  ["every page reports to the same analytics", [...pages.values()].every((s) =>
+    s.includes('src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"') && !s.includes("gc.zgo.at"))],
+  ["every page links to the privacy policy", [...pages].every(([path, s]) => path === "integritet/" || s.includes('href="/integritet/"')) && notFound.includes('href="/integritet/"')],
+  ["main menu leads to the services page", html.split('<a href="/tjanster/">Tjänster</a>').length === 3],
   ["no placeholders left", !html.includes("PLACEHOLDER")],
   ["favicon link", html.includes('rel="icon"') && html.includes("favicon.svg")],
   ["og image", html.includes('property="og:image"') && html.includes("assets/og-image.png")],
@@ -333,7 +342,7 @@ const checks = [
   ["no 'produktion' cliché", !/produktion/i.test(html) && !/produktion/i.test(js)],
   ["no 'tränade på' claim", !html.includes("tränade på")],
   ["hero tools line removed", !html.includes("hero__tools") && !css.includes(".hero__tools")],
-  ["meta speaks to large organisations", html.includes('<meta name="description" content="Vectorpoint hjälper stora organisationer') && html.includes('"legalName": "Vector Point AB"')],
+  ["meta and footer speak to the same audience as the hero", html.includes('<meta name="description" content="Vectorpoint hjälper företag i Sverige') && !html.includes("stora organisationer") && html.includes('"legalName": "Vector Point AB"')],
   ["skip link and focus styles", html.includes('class="skip-link"') && css.includes(":focus-visible")],
   ["commitments are spelled out in the optional delivery detail", ["med källhänvisning", "oklara fall går till en människa", "Varje ändring testas innan den släpps", "Behörigheter, loggning och spårbarhet", "hur det mäts"].every((t) => html.includes(t))],
   ["hero prompt and direct booking route", (() => {

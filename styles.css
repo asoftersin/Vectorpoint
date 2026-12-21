@@ -2355,6 +2355,8 @@ html.is-booking { overflow: hidden; }
   color: var(--text);
 }
 
+.book__privacy { margin: 0; font-size: 0.82rem; }
+.book__privacy a, .ask__note a, .footer__base a { color: inherit; text-underline-offset: 3px; }
 .book__alt { margin: auto 0 0; font-size: 0.88rem; color: var(--muted); }
 .book__alt a { color: var(--text); text-underline-offset: 3px; }
 
