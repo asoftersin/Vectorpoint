@@ -290,7 +290,7 @@ const checks = [
   ["structured data carries the contact address", html.includes('"email": "johan@vectorpoint.se"')],
   ["every page reports to the same analytics", [...pages.values()].every((s) =>
     s.includes('src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"') && !s.includes("gc.zgo.at"))],
-  ["every page links to the privacy policy", [...pages].every(([path, s]) => path === "integritet/" || s.includes('href="/integritet/"'))],
+  ["every page links to the privacy policy", [...pages].every(([path, s]) => path === "integritet/" || s.includes('href="/integritet/"')) && notFound.includes('href="/integritet/"')],
   ["main menu leads to the services page", html.split('<a href="/tjanster/">Tjänster</a>').length === 3],
   ["no placeholders left", !html.includes("PLACEHOLDER")],
   ["favicon link", html.includes('rel="icon"') && html.includes("favicon.svg")],
