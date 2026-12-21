@@ -63,8 +63,8 @@ Email and LinkedIn remain alternative contact routes.
 
 ## Content and claims
 
-Use only claims Johan has supplied. The hero shows Prevas (current assignment),
-Stratsys and Chalmers under “Nuvarande och tidigare arbeten”, not as clients; use the supplied local logo assets.
+Use only claims Johan has supplied. The hero labels Stratsys, Prevas and
+Chalmers as “Tidigare arbeten”, not clients; use the supplied local logo assets.
 Do not invent testimonials, results, delivery times, response-time promises,
 prices, a phone number, or free-service claims.
 
