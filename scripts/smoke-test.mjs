@@ -274,7 +274,7 @@ const checks = [
       html.indexOf('id="kontakt"') > html.indexOf('id="faq"');
   })()],
   ["contact form hands the text to cal.com", html.includes('id="askForm"') && html.includes('action="https://cal.com/johan-studt/15min"') && html.includes('name="notes"') && html.includes('name="title"') && js.includes("askForm")],
-  ["contact form is honest about no AI", html.includes("Ingen AI läser den") && !html.includes("Fråga vår AI")],
+  ["contact form says who reads the text", html.includes("Johan läser den själv.") && !html.includes("Ingen AI läser den") && !html.includes("Fråga vår AI")],
   ["contact controls degrade without script", html.includes('id="askMail" href="mailto:johan@vectorpoint.se"') && /id="copyEmail"[^>]* hidden>/.test(html) &&
     js.includes("copyEmail.hidden = false") && js.includes("navigator.clipboard.writeText")],
   ["no contact detail or promise we were not given", !/tel:|\+46/.test(html) && !/kostnadsfri|gratis|svar inom/i.test(html)],

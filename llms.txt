@@ -27,7 +27,7 @@
 - **Grundare:** Johan Studt (12+ år inom mjukvaruutveckling och kvalitetssäkring, Developer of the Year 2024/2025 på Stratsys, Azure AI Engineer, ISTQB)
 - **Plats och upptagningsområde:** Säte i Kungsbacka, aktiv på plats i Göteborg och Västsverige samt på distans i hela Sverige
 - **Kontakt och bokning:** johan@vectorpoint.se | https://cal.com/johan-studt/15min
-- **Upphandling:** Direktuppdrag eller avrop via ramavtal, helst direkt utan mellanhänder
+- **Upphandling:** Direktuppdrag, för offentliga organisationer genom direktupphandling när reglerna tillåter det. Inget ramavtal i dag
 
 ## Praktiska AI-guider på vectorpoint.se
 - [Lönesamtalsagenten i Claude](https://vectorpoint.se/lon/): Bygg en AI-agent som samlar leveranser och tar fram argument med källor.

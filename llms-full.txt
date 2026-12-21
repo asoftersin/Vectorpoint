@@ -73,7 +73,7 @@ Färdiga verktyg kan räcka för exempelvis mötessammanfattningar. Regler kan r
 1. **Hur vet vi att det ger effekt?** Vi bestämmer tillsammans vad som ska bli bättre och hur det mäts innan vi bygger. Efter prototypen följer vi upp mot just det, så att beslutet om fortsättning vilar på resultat.
 2. **Vad händer med vår data?** Vi kommer överens om vilka data som får behandlas, var de behandlas och vilka tjänster som används, även externa AI-tjänster. Behörigheter, loggning och dataskydd planeras innan vi börjar.
 3. **Kan ni bygga i vår molnmiljö?** Ja. Vi bygger helst i er befintliga plattform, till exempel Microsoft 365 och Azure, så att säkerhet, drift och förvaltning följer era rutiner.
-4. **Kan ni avropas via ramavtal?** Ja, via ramavtal eller direkt. Vi arbetar helst direkt med er, utan mellanhänder.
+4. **Kan ni avropas via ramavtal?** Nej, vi har inget ramavtal i dag. Offentliga organisationer kan anlita oss genom direktupphandling när reglerna tillåter det. Vi arbetar helst direkt med er, utan mellanhänder.
 5. **Hur börjar vi?** Med ett kort samtal om problemet ni vill lösa. Därefter en avgränsad prototyp på er data till fast pris, innan ni tar ställning till något större.
 6. **Hur skiljer sig kodbaserad AI-automation från low-code och färdiga chattbottar?** Kod ger full versionshantering, automatiska integrationstester på varje ändring och exakt kontroll över behörigheter och datavägar. Ni äger koden i ert eget repository och slipper inlåsning i externa drag-and-drop-verktyg.
 7. **Hur fungerar RAG på våra interna dokument?** Vi kopplar sökningen till era befintliga källor, till exempel SharePoint, Microsoft 365 eller ärendesystem, så att svaren bara bygger på er data med tydlig källhänvisning och respekt för användarnas behörigheter.
