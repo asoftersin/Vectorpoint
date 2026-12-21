@@ -26,7 +26,7 @@
 - https://vectorpoint.se/saker-ai/#rag-test visar ett fiktivt test av RAG med olika användarbehörigheter i SharePoint.
 - https://vectorpoint.se/ai-forordningen/ beskriver vad AI-förordningen innebär för AI-agenter i kundtjänst, intern dokumentsökning och rekrytering. Upplysningskravet i artikel 50.1 gäller sedan den 2 augusti 2026 och högriskreglerna för bilaga III från den 2 december 2027.
 - https://vectorpoint.se/ai-testning/ visar hur skriptade Playwright-tester och en utforskande AI-agent kan testa samma pull request i Kubernetes. Exemplet är en påhittad webbutik med tre inplanterade fel och en lokal modell. Resultaten gäller bara det exemplet.
-- https://vectorpoint.se/#about beskriver Johan Studts bakgrund och tidigare arbeten. Exemplen på sajten är illustrationer och utgör inga uppmätta kundresultat.
+- https://vectorpoint.se/#about beskriver Johan Studts bakgrund samt nuvarande och tidigare arbeten. Exemplen på sajten är illustrationer och utgör inga uppmätta kundresultat.
 
 ## Kärnerbjudande: Vad Vector Point AB bygger
 Vector Point hjälper större företag och organisationer att gå från AI-idé till lösningar som fungerar i daglig drift. Allt byggs som riktig programvara i kod, med versionshantering, automatiska tester och fullt kundägandeskap.
@@ -63,7 +63,7 @@ Vector Point hjälper större företag och organisationer att gå från AI-idé 
 - 12+ år inom mjukvaruutveckling, testautomation och kvalitetssäkring.
 - **2013–2021:** Chalmers, testautomation och testledare.
 - **2021–2026:** Stratsys, QA och AI-system; utsedd till Developer of the Year 2024/2025.
-- **2026–:** Grundare av Vector Point AB. Prevas anges under tidigare arbeten på webbplatsen.
+- **2026–:** Grundare av Vector Point AB. Prevas är nuvarande uppdrag.
 - **Certifieringar:** Azure AI Engineer, ISTQB.
 
 ## Val av lösning

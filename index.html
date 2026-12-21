@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-konsult för företag i Sverige | Johan Studt · Vectorpoint</title>
-  <meta name="description" content="Vectorpoint hjälper stora organisationer i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
+  <meta name="description" content="Vectorpoint hjälper företag i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="AI-konsult för företag i Sverige | Johan Studt · Vectorpoint">
-  <meta property="og:description" content="Vectorpoint hjälper stora organisationer i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
+  <meta property="og:description" content="Vectorpoint hjälper företag i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vectorpoint.se/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="1260">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI-konsult för företag i Sverige | Johan Studt · Vectorpoint">
-  <meta name="twitter:description" content="Vectorpoint hjälper stora organisationer i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
+  <meta name="twitter:description" content="Vectorpoint hjälper företag i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.">
   <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
   <link rel="canonical" href="https://vectorpoint.se/">
   <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
@@ -40,7 +40,7 @@
         "alternateName": ["Vector Point AB", "Vector Point"],
         "legalName": "Vector Point AB",
         "identifier": { "@type": "PropertyValue", "propertyID": "Organisationsnummer", "value": "559589-2000" },
-        "description": "Vectorpoint hjälper stora organisationer i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.",
+        "description": "Vectorpoint hjälper företag i Sverige med AI-agenter för support, dokumentsökning med RAG och säker AI i Microsoft 365 och Azure. Bas i Kungsbacka.",
         "url": "https://vectorpoint.se/",
         "logo": "https://vectorpoint.se/assets/brand/vectorpoint-logo.svg",
         "image": "https://vectorpoint.se/assets/johan-portrait.jpg",
@@ -200,9 +200,8 @@
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="preload" as="image" href="assets/johan-cutout.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -222,7 +221,7 @@
         <img src="assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26">
       </a>
       <nav class="nav__links" aria-label="Huvudmeny">
-        <a href="#services">Uppdrag</a>
+        <a href="/tjanster/">Tjänster</a>
         <a href="#build">Så bygger vi</a>
         <a href="#work">Exempel</a>
         <a href="#approach">Börja här</a>
@@ -236,7 +235,7 @@
       </button>
     </div>
     <nav class="nav__mobile" id="mobileNav" aria-label="Mobilmeny">
-      <a href="#services">Uppdrag</a>
+      <a href="/tjanster/">Tjänster</a>
       <a href="#build">Så bygger vi</a>
       <a href="#work">Exempel</a>
       <a href="#approach">Börja här</a>
@@ -284,12 +283,12 @@
             <img class="founder__photo" src="assets/johan-cutout.webp" alt="Johan Studt" width="640" height="650" fetchpriority="high">
           </div>
         </aside>
-        <!-- TIDIGARE ARBETEN: bara namn och logotyper som Johan uttryckligen har sagt får visas -->
+        <!-- NUVARANDE OCH TIDIGARE ARBETEN: Prevas är nuvarande uppdrag och står först. Bara namn och logotyper som Johan uttryckligen har sagt får visas -->
         <div class="clients" data-reveal>
-          <h2 class="clients__title" id="clientsTitle">Tidigare arbeten</h2>
+          <h2 class="clients__title" id="clientsTitle">Nuvarande och tidigare arbeten</h2>
           <ul class="clients__list" aria-labelledby="clientsTitle">
-            <li><img class="clients__logo clients__logo--stratsys" src="assets/clients/stratsys.png" alt="Stratsys" width="600" height="134"></li>
             <li><img class="clients__logo clients__logo--prevas" src="assets/clients/prevas.png" alt="Prevas" width="500" height="185"></li>
+            <li><img class="clients__logo clients__logo--stratsys" src="assets/clients/stratsys.png" alt="Stratsys" width="600" height="134"></li>
             <li><img class="clients__logo clients__logo--chalmers" src="assets/clients/chalmers.png" alt="Chalmers" width="224" height="224"></li>
           </ul>
         </div>
@@ -310,7 +309,7 @@
       </div>
     </section>
 
-    <!-- UPPDRAG: problemen stora organisationer oftast kommer med -->
+    <!-- UPPDRAG: problemen företag oftast kommer med -->
     <section class="section" id="services">
       <div class="section__head">
         <p class="eyebrow" data-reveal>UPPDRAG</p>
@@ -803,7 +802,7 @@
               <button class="btn btn--primary btn--lg" type="submit" data-goatcounter-click="cta-kontakt-med-text">Välj tid för ett samtal</button>
               <a class="btn btn--ghost btn--lg" id="askMail" href="mailto:johan@vectorpoint.se" data-goatcounter-click="contact-email-form">Skicka som mejl</a>
             </div>
-            <p class="ask__note">Texten följer med till bokningen eller mejlet. Ingen AI läser den, det gör vi.</p>
+            <p class="ask__note">Texten följer med till bokningen eller mejlet. Ingen AI läser den, det gör vi. <a href="/integritet/">Så hanterar vi dina uppgifter</a>.</p>
           </form>
           </details>
           <div class="contact__after" data-reveal>
@@ -849,7 +848,7 @@
         <a class="nav__logo" href="#top">
           <img src="assets/brand/vectorpoint-logo-white.svg" alt="Vectorpoint" width="145" height="26" loading="lazy">
         </a>
-        <p>AI för stora organisationer, från idé till mätbar effekt.</p>
+        <p>AI för företag, från idé till mätbar effekt.</p>
       </div>
       <div class="footer__col">
         <h3>Sidan</h3>
@@ -877,7 +876,7 @@
     </div>
     <div class="footer__base">
       <span>© 2026 Vector Point AB · Org.nr 559589-2000 · vectorpoint.se</span>
-      <span>Kungsbacka &amp; Göteborg, Sverige</span>
+      <span>Kungsbacka &amp; Göteborg, Sverige · <a href="/integritet/">Integritetspolicy</a></span>
     </div>
   </footer>
 
@@ -904,6 +903,7 @@
           <span class="book__note-k">Följer med bokningen</span>
           <p id="bookNote"></p>
         </div>
+        <p class="book__privacy"><a href="/integritet/" target="_blank">Så hanterar vi dina uppgifter</a></p>
         <p class="book__alt">Hellre mejl? <a href="mailto:johan@vectorpoint.se" data-goatcounter-click="contact-email-bokning">johan@vectorpoint.se</a></p>
       </div>
       <div class="book__main">
