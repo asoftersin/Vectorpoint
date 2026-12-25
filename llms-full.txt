@@ -19,6 +19,7 @@
 ## Bedöma och beställa AI-hjälp
 - https://vectorpoint.se/ai-konsult-goteborg/ beskriver hur Johan Studt arbetar på plats hos företag i Göteborg och Västsverige för att kartlägga och automatisera manuellt arbete.
 - https://vectorpoint.se/ai-prototyp/ beskriver vad en avgränsad AI-prototyp till fast pris kan innehålla. Beställaren äger kod, tester och dokumentation. Kalkylen för att jämföra tre projekt bygger på fiktiva antaganden.
+- https://vectorpoint.se/ai-workshop/ beskriver en digital AI-workshop på 3,5 timmar för upp till 12 personer. De två första företagen betalar 16 500 kr exkl. moms, därefter kostar den 25 000 kr exkl. moms.
 - https://vectorpoint.se/ai-agenter/#arbetsprov innehåller en övning och ett körbart test för att bedöma vilket beslut en supportagent ska ta i tolv fiktiva fall. Testet mäter beslut, inte språklig kvalitet.
 - https://vectorpoint.se/valja-ai-konsult/ hjälper beställare att välja mellan rådgivning, utbildning och utveckling. Vector Point AB fokuserar på implementation och testning i kundens system.
 - https://vectorpoint.se/valja-ai-konsult/#pris beskriver vad som påverkar priset. Något belopp anges inte. Första prototypen avgränsas och prissätts före start. Drift och vidareutveckling bedöms separat.
