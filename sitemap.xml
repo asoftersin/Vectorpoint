@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://vectorpoint.se/guider/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -138,6 +138,11 @@
   <url>
     <loc>https://vectorpoint.se/hylla/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vectorpoint.se/resa/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>

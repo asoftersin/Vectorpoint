@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planera bilresan med Fråga Maps i Google Maps · Vectorpoint</title>
+  <meta name="description" content="Ställ hela frågan om resan i Google Maps och få förslag på var ni ska stanna. Här är frågorna att kopiera, steg för steg.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Planera bilresan med Fråga Maps i Google Maps">
+  <meta property="og:description" content="Ställ hela frågan om resan i Google Maps och få förslag på var ni ska stanna. Här är frågorna att kopiera, steg för steg.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/resa/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/resa/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "Guider", "item": "https://vectorpoint.se/guider/" },
+          { "@type": "ListItem", "position": 3, "name": "Låt Google Maps planera stoppen", "item": "https://vectorpoint.se/resa/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Planera bilresan med Fråga Maps i Google Maps",
+        "description": "Ställ hela frågan om resan i Google Maps och få förslag på var ni ska stanna. Här är frågorna att kopiera, steg för steg.",
+        "url": "https://vectorpoint.se/resa/",
+        "datePublished": "2026-12-25",
+        "image": "https://vectorpoint.se/assets/og-image.png",
+        "inLanguage": "sv",
+        "author": {
+          "@type": "Person",
+          "@id": "https://vectorpoint.se/#founder",
+          "name": "Johan Studt",
+          "url": "https://vectorpoint.se/#about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://vectorpoint.se/#organization",
+          "name": "Vector Point AB",
+          "url": "https://vectorpoint.se/"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .byline { color: var(--dim); font-size: .9rem; margin-bottom: 16px; }
+    .byline a { color: #075bbd; text-underline-offset: .2em; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="resa-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="123" height="22"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="resa-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Guide · Google Maps</p>
+      <h1>Låt Google Maps planera stoppen</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-25">25 december 2026</time></p>
+      <p class="lead">I Fråga Maps skriver du som till en kompis: vart du ska, när du åker och vad som är viktigt. Du får förslag på ställen längs vägen. Sedan kan du fortsätta fråga, och den minns resan.</p>
+      <p class="note">Fråga Maps finns i Google Maps på svenska. Google släpper funktionen stegvis. Ser du den inte, uppdatera appen och prova igen senare.</p>
+
+
+      <ol class="steps">
+        <li>
+          <h2>Öppna Google Maps</h2>
+          <p>Öppna <span class="path">Google Maps</span> och tryck på <span class="path">Fråga Maps</span>.</p>
+        </li>
+
+        <li>
+          <h2>Ställ hela frågan</h2>
+          <p>Kopiera frågan och byt orter, dag och tid till din egen resa.</p>
+          <div class="copy"><pre>Vi kör från Göteborg till Stockholm på söndag och startar klockan 9. Var ska vi stanna och äta lunch? Riktig mat, ingen hamburgerkedja. Högst fem minuter från vägen, bra betyg och öppet när vi kommer dit.</pre><button type="button" data-goatcounter-click="resa-kopiera-2">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Fortsätt med det krångliga</h2>
+          <p>Skriv nästa fråga i samma samtal. Byt hund och elbil mot det som gäller för er.</p>
+          <div class="copy"><pre>Vi har hund med oss, och elbilen behöver laddas medan vi äter. Vilket ställe passar bäst då?</pre><button type="button" data-goatcounter-click="resa-kopiera-3">Kopiera</button></div>
+        </li>
+
+        <li>
+          <h2>Dubbelkolla innan ni åker</h2>
+          <p>Kontrollera öppettiden på restaurangens egen sida, och att laddaren finns och fungerar.</p>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>AI kan ha fel.</strong> I mitt test föreslog den ett ställe där vi skulle vara framme 11.30, men köket öppnade 12.00. Den sa till om det själv, men räkna inte med att den alltid gör det.</div>
+
+
+      <section class="cta">
+        <h3>Fler AI-grejer du kan använda i morgon</h3>
+        <p>Jag visar en ny AI-grej varje dag som du kan testa själv, steg för steg.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="resa-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small">Vill ni få ut mer av AI på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="resa-boka">Boka 15 minuter med mig</a>.</p>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
+</body>
+</html>

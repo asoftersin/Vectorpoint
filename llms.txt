@@ -46,6 +46,7 @@
 - [Tre saker att testa i Meta Muse](https://vectorpoint.se/muse/): Färdiga texter till Metas AI-agent för prisjämförelse, kassan och försäkringar.
 - [Claude Quick Write](https://vectorpoint.se/claude/): Låt Claude skriva i vilken app som helst; så slår du på det och tangenterna för Mac och Windows.
 - [Hylla för snedtak (Claude 3D Builds)](https://vectorpoint.se/hylla/): Låt Claude rita en bokhylla efter dina mått, med kaplista, inköpslista och byggsteg.
+- [Planera bilresan med Fråga Maps](https://vectorpoint.se/resa/): Ställ hela frågan om resan i Google Maps och få förslag på var ni ska stanna, med frågor att kopiera.
 - [Din första ML-modell i Python](https://vectorpoint.se/modell/): Linjär regression i Python med scikit-learn.
 
 ## Fullständig kontext
