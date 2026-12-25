@@ -5,7 +5,7 @@
 ## Hjälp för företag
 - [AI-konsult i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/): Johan Studt kartlägger manuellt arbete på plats. Arbetsblad och genomgång av en fiktiv orderavstämning.
 - [AI-prototyp till fast pris](https://vectorpoint.se/ai-prototyp/): Jämför tre möjliga första projekt. Exempel på vad som ingår i en pilot och hur kod, tester och dokumentation lämnas över.
-- [AI-workshop för företag](https://vectorpoint.se/ai-workshop/): Digital halvdag för upp till 12 personer som löser egna arbetsuppgifter med AI. Innehåll, vad som ingår och pris.
+- [AI-workshop för företag](https://vectorpoint.se/ai-workshop/): Digital halvdag för upp till 12 personer som provar AI på egna arbetsuppgifter. Innehåll, vad som ingår och pris.
 - [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): Jämför kompetens, pris, åtkomst, tester och ägande. Innehåller en mall för offertförfrågan.
 - [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument.
