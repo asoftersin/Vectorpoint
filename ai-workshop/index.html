@@ -96,6 +96,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/ai-workshop/workshop.css">
 </head>
 <body>
   <div class="wrap">
@@ -107,75 +108,113 @@
         <a href="/saker-ai/">Säker AI &amp; RAG</a>
         <a href="/valja-ai-konsult/">Välja konsult</a>
         <a href="/guider/">Guider</a>
-        <a class="btn" data-goatcounter-click="ai-workshop-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="ai-workshop-topp" href="#boka">Se lediga tider</a>
       </nav>
     </header>
 
     <main>
-      <p class="eyebrow">AI-workshop · Vector Point AB</p>
-      <h1>AI i jobbet på en halvdag</h1>
-      <p class="lead">Några hos er använder redan AI. Andra har provat en gång och gett upp. Efter den här halvdagen har alla provat AI på en egen arbetsuppgift och har ett arbetssätt att fortsätta med.</p>
-
-      <div class="answer-box">
-        <strong>Kort om workshopen</strong>
-        <p>Digitalt, 3,5 timmar, för upp till 12 personer. Introduktionspriset är 16&nbsp;500&nbsp;kr exkl. moms för hela gruppen. <a href="/#about">Johan Studt</a> håller i workshopen.</p>
-      </div>
+      <section class="ws-hero">
+        <div>
+          <p class="eyebrow">AI-workshop för företag</p>
+          <h1><span>AI i jobbet.</span> <span>På en halvdag.</span></h1>
+          <p class="lead">Dina medarbetare tar med uppgifter som tar onödig tid. Vi löser dem med AI, i de verktyg ni redan har.</p>
+          <a class="btn btn--big ws-jump" id="bokaHopp" data-goatcounter-click="ai-workshop-hero" href="#boka">Se lediga tider</a>
+          <ul class="ws-facts">
+            <li><span><strong>Digitalt, 3,5 timmar.</strong> Ingen behöver resa.</span></li>
+            <li><span><strong>Upp till 12 personer.</strong> Alla får hjälp med sin egen uppgift.</span></li>
+            <li><span><strong>Uppföljning efter två veckor.</strong> Vi ser vad som faktiskt används.</span></li>
+          </ul>
+          <p class="ws-price"><b>16&nbsp;500&nbsp;kr</b> <span>exkl. moms för hela gruppen.<br>Gäller de två första företagen, sedan 25&nbsp;000&nbsp;kr.</span></p>
+        </div>
+        <div class="ws-book" id="boka">
+          <div class="ws-book__head">
+            <img src="/assets/johan-portrait.jpg" alt="" width="56" height="56">
+            <div>
+              <h2>Välj en tid med Johan</h2>
+              <p>15 minuter på video. Du binder dig inte till något.</p>
+            </div>
+          </div>
+          <div class="ws-book__body">
+            <div class="ws-book__wait">
+              <div class="ws-book__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <ol class="ws-book__steps">
+                <li>Du berättar vad som tar tid hos er.</li>
+                <li>Jag säger ärligt om workshopen passar.</li>
+                <li>Gör den det bestämmer vi en dag.</li>
+              </ol>
+              <a class="btn btn--big" id="bokaVisa" data-goatcounter-click="ai-workshop-boka" href="https://cal.com/johan-studt/15min?title=AI-workshop%20p%C3%A5%20en%20halvdag" target="_blank" rel="noreferrer">Se lediga tider</a>
+              <p id="bokaStatus" role="status">Kalendern öppnas här på sidan.</p>
+            </div>
+            <div class="ws-book__cal" id="bokaKalender"></div>
+          </div>
+          <a class="ws-book__out" data-goatcounter-click="ai-workshop-ny-flik" href="https://cal.com/johan-studt/15min?title=AI-workshop%20p%C3%A5%20en%20halvdag" target="_blank" rel="noreferrer">Öppna kalendern i en ny flik →</a>
+        </div>
+      </section>
 
       <section id="innehall">
-        <h2>Ni arbetar med era egna uppgifter</h2>
-        <p>Varje deltagare tar med något som tar onödig tid i dag. Vi löser det i de AI-verktyg ni redan har, till exempel Copilot, ChatGPT eller Claude. Mer än halva tiden arbetar ni själva.</p>
-        <ol class="steps">
-          <li>
-            <h3>En av era uppgifter löses live</h3>
-            <p>Vi väljer den tillsammans i förmötet, så att exemplet kommer från er vardag.</p>
-          </li>
-          <li>
-            <h3>Rätt underlag och koll på felen</h3>
-            <p>Ni lär er vad AI:n behöver veta och hur ni märker att svaret är fel.</p>
-          </li>
-          <li>
-            <h3>Först en gemensam övning, sedan er egen</h3>
-            <p>Alla löser samma vardagsuppgift. Därefter arbetar var och en med det de tog med och får hjälp i mindre grupper.</p>
-          </li>
-          <li>
-            <h3>Enkla regler för vad ni får mata in</h3>
-            <p>Vi går igenom kunduppgifter, avtal och vilka konton som gäller hos er. Ni får med er ett första utkast till regler.</p>
-          </li>
-          <li>
-            <h3>Tre arbetssätt att fortsätta med</h3>
-            <p>Alla visar vad de kom fram till. Tillsammans väljer ni de tre som verkar spara mest tid.</p>
-          </li>
+        <h2 class="ws-h">Så går halvdagen till</h2>
+        <p class="ws-sub">Lite genomgång och mycket eget arbete. Mer än halva tiden är det ni som jobbar.</p>
+        <ol class="ws-day">
+          <li><span>20 min</span><h3>En av era uppgifter löses live</h3><p>Vi har valt den i förmötet, så att exemplet kommer från er vardag.</p></li>
+          <li><span>30 min</span><h3>Rätt underlag och koll på felen</h3><p>Vad AI:n behöver veta, och hur ni märker att svaret är fel.</p></li>
+          <li><span>40 min</span><h3>Alla löser samma uppgift</h3><p>Till exempel mötesanteckningar eller ett svar till en kund.</p></li>
+          <li class="is-main"><span>60 min</span><h3>Var och en löser sin egen</h3><p>Ni arbetar med det ni tog med och får hjälp i mindre grupper.</p></li>
+          <li><span>20 min</span><h3>Vad får ni mata in?</h3><p>Kunduppgifter, avtal och konton. Ni får ett första utkast till enkla regler.</p></li>
+          <li><span>25 min</span><h3>Ni väljer tre att fortsätta med</h3><p>Alla visar sitt arbetssätt. Ni väljer de tre som verkar spara mest tid.</p></li>
         </ol>
       </section>
 
-      <section id="ingar">
-        <h2>Det här ingår</h2>
-        <ul class="checklist">
-          <li><h3>Förmöte</h3><p>Vi går igenom era uppgifter, era verktyg och vilken information som inte får lämna företaget.</p></li>
-          <li><h3>Workshop</h3><p>3,5 timmar digitalt med paus, för upp till 12 personer.</p></li>
-          <li><h3>Er egen guide</h3><p>Arbetssätten ni tog fram, samlade så att fler kan använda dem.</p></li>
-          <li><h3>Uppföljning</h3><p>30 minuter efter två veckor. Vad används, och vad fungerade inte?</p></li>
-        </ul>
+      <section class="ws-take">
+        <div>
+          <p class="eyebrow">Det här tar ni med er</p>
+          <h2 class="ws-h">Ett arbetssätt var, inte bara inspiration</h2>
+          <p>Efteråt samlar vi dem i en guide, så att kollegor som inte var med också kan använda dem.</p>
+        </div>
+        <div class="ws-card">
+          <h3>Exempel: från möte till åtgärdslista</h3>
+          <dl>
+            <div><dt>Underlag</dt><dd>Anteckningarna från mötet och namnen på dem som var med.</dd></div>
+            <div><dt>Instruktion</dt><dd>”Lista vad vi bestämde, vem som gör vad och till när. Skriv ’saknas’ om det inte framgår.”</dd></div>
+            <div><dt>Kontroll</dt><dd>Läs namn och datum mot anteckningarna innan listan skickas.</dd></div>
+          </dl>
+        </div>
       </section>
 
-      <section id="pris">
-        <h2>Vad kostar workshopen?</h2>
-        <p>De två första företagen betalar ett introduktionspris på <strong>16&nbsp;500&nbsp;kr exkl. moms</strong> för hela gruppen. Därefter kostar halvdagen 25&nbsp;000&nbsp;kr exkl. moms. Licenser för AI-verktyg ingår inte.</p>
+      <section class="ws-offer" id="pris">
+        <div>
+          <h2>Pris för hela gruppen</h2>
+          <p class="sum">16&nbsp;500&nbsp;kr</p>
+          <p>exkl. moms, för de två första företagen. Därefter kostar halvdagen 25&nbsp;000&nbsp;kr exkl. moms.</p>
+          <a class="btn btn--big" data-goatcounter-click="ai-workshop-pris" href="#boka">Se lediga tider</a>
+        </div>
+        <div>
+          <h2>Det här ingår</h2>
+          <ul class="ws-facts">
+            <li><span><strong>Förmöte</strong> om era uppgifter, verktyg och vad som inte får lämna företaget</span></li>
+            <li><span><strong>Workshop</strong> på 3,5 timmar för upp till 12 personer</span></li>
+            <li><span><strong>Guide</strong> med era egna arbetssätt</span></li>
+            <li><span><strong>Uppföljning</strong> på 30 minuter efter två veckor</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ws-johan">
+        <img src="/assets/johan-cutout.webp" alt="Johan Studt" width="640" height="650" loading="lazy">
+        <div>
+          <h2 class="ws-h">Du pratar med den som håller i den</h2>
+          <p>Jag heter Johan Studt och bygger AI-lösningar åt företag. Jag har arbetat över tio år med testautomation, så ni får också lära er att kontrollera att svaren stämmer.</p>
+          <p>Vill ni efteråt att en uppgift ska skötas automatiskt kan vi bygga en <a href="/ai-prototyp/">prototyp till fast pris</a>. Det beslutar ni om separat.</p>
+        </div>
       </section>
 
       <section>
-        <h2>Vem håller i den?</h2>
-        <p>Johan Studt bygger AI-lösningar åt företag och har arbetat över tio år med testautomation. Därför får ni också lära er att kontrollera att svaren stämmer.</p>
-        <p>Vill ni efteråt att en av uppgifterna ska skötas automatiskt? Då kan vi bygga en <a href="/ai-prototyp/">prototyp till fast pris</a>. Det är ett eget beslut och ingår inte i workshopen.</p>
-      </section>
-
-      <div class="cta-panel">
-        <div>
-          <h2>Vad tar onödig tid hos er?</h2>
-          <p>Berätta det på 15 minuter, så ser vi om workshopen passar er.</p>
+        <h2 class="ws-h">Vanliga frågor</h2>
+        <div class="faq">
+          <details><summary>Vilka AI-verktyg behöver vi?</summary><p>De ni redan har, till exempel Copilot, ChatGPT eller Claude. Vi går igenom det i förmötet. Licenser ingår inte i priset.</p></details>
+          <details><summary>Måste deltagarna kunna något om AI?</summary><p>Nej. De behöver bara ta med en uppgift från sitt eget arbete.</p></details>
+          <details><summary>Vad händer på de första 15 minuterna?</summary><p>Du berättar vad som tar tid hos er. Jag säger ärligt om workshopen passar. Gör den det bestämmer vi en dag.</p></details>
         </div>
-        <a class="btn" data-goatcounter-click="ai-workshop-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
-      </div>
+      </section>
     </main>
 
     <footer class="foot">
@@ -183,6 +222,8 @@
       <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI &amp; RAG</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="ai-workshop-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
+  <div class="ws-bar" id="bokaRad"><span><strong>AI i jobbet</strong><br>16&nbsp;500&nbsp;kr exkl. moms</span><a class="btn" data-goatcounter-click="ai-workshop-rad" href="#boka">Se lediga tider</a></div>
+  <script defer src="/ai-workshop/boka.js"></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>
