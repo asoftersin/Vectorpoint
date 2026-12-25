@@ -1,0 +1,124 @@
+/* AI-workshop: säljsida med kalendern direkt i första vyn. Färger och typsnitt från innehall.css. */
+.wrap { max-width: 1160px; }
+.topbar { margin-bottom: 40px; }
+section { margin-bottom: 88px; scroll-margin-top: 24px; }
+
+.ws-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.ws-hero h1 { font-size: clamp(38px, 4.7vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 22px; max-width: none; hyphens: manual; }
+.ws-hero h1 span { display: block; }
+.ws-hero h1 span + span { color: var(--accent); }
+.ws-hero .lead { font-size: 1.18rem; max-width: 46ch; margin-bottom: 26px; }
+.ws-facts { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
+.ws-facts li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--dim); }
+.ws-facts li::before { content: ""; width: 14px; height: 7px; margin-top: 7px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.ws-facts strong { color: var(--text); font-weight: 600; }
+.ws-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ws-price b { font-size: 1.9rem; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+.ws-price span { color: var(--dim); font-size: .95rem; }
+.ws-jump { display: none; }
+
+/* Bokningskortet */
+.ws-book { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(21,23,26,.04), 0 24px 60px rgba(21,23,26,.1); overflow: hidden; scroll-margin-top: 16px; }
+.ws-book__head { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+.ws-book__head img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.ws-book__head h2 { font-size: 1.2rem; font-weight: 600; margin: 0; line-height: 1.3; }
+.ws-book__head p { color: var(--dim); font-size: .92rem; line-height: 1.45; }
+.ws-book__body { position: relative; min-height: 330px; }
+.ws-book__cal iframe { display: block; width: 100% !important; }
+.ws-book__wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 28px; text-align: center; color: var(--dim); }
+.ws-book.is-loading .ws-book__body { min-height: 440px; }
+.ws-book.is-ready .ws-book__wait { display: none; }
+.ws-book__grid { display: none; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; max-width: 380px; }
+.ws-book__grid i { aspect-ratio: 1; border-radius: 8px; background: var(--bg-alt); animation: ws-pulse 1.4s ease-in-out infinite alternate; }
+.ws-book.is-loading .ws-book__grid { display: grid; }
+.ws-book.is-loading .ws-book__wait .btn, .ws-book.is-loading .ws-book__steps { display: none; }
+.ws-book__steps { list-style: none; counter-reset: b; display: grid; gap: 14px; width: 100%; text-align: left; }
+.ws-book__steps li { counter-increment: b; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px; color: var(--text); font-size: 1.02rem; }
+.ws-book__steps li::before { content: counter(b); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ws-book__wait .btn { width: 100%; }
+.ws-book__wait > p { font-size: .88rem; }
+@keyframes ws-pulse { to { opacity: .45; } }
+.ws-book__out { display: block; padding: 12px 22px; border-top: 1px solid var(--line); font-size: .84rem; text-align: right; }
+
+.btn--big { font-size: 1rem; padding: 15px 26px; border-radius: 8px; }
+
+.ws-h { font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -.03em; margin-bottom: 14px; }
+.ws-sub { color: var(--dim); font-size: 1.08rem; max-width: 60ch; margin-bottom: 32px; }
+
+/* Körschemat */
+.ws-day { list-style: none; border-top: 1px solid var(--line-strong); }
+.ws-day li { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.ws-day span { font: 500 .9rem var(--mono); color: var(--accent); }
+.ws-day h3 { font-size: 1.15rem; font-weight: 600; }
+.ws-day p { color: var(--dim); }
+.ws-day .is-main { background: linear-gradient(90deg, transparent, var(--accent-soft) 12%, var(--accent-soft) 88%, transparent); }
+
+/* Exempel på vad en deltagare går hem med */
+.ws-take { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; background: #0d0e10; color: #f2f2f2; border-radius: 20px; padding: clamp(26px, 5vw, 60px); }
+.ws-take .ws-h { color: #fff; }
+.ws-take .eyebrow { color: #4db8ff; }
+.ws-take > div > p:not(.eyebrow) { color: #cfcfcf; }
+.ws-card { background: #17191c; border: 1px solid #2b2e33; border-radius: 14px; padding: 24px; }
+.ws-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+.ws-card dl { display: grid; gap: 14px; }
+.ws-card dt { font: 500 .75rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #4db8ff; margin-bottom: 4px; }
+.ws-card dd { color: #dcdcdc; font-size: .96rem; line-height: 1.55; }
+
+/* Igenkänning */
+.ws-signs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 28px; }
+.ws-signs li { border-top: 2px solid var(--accent); padding-top: 18px; }
+.ws-signs h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+.ws-signs p { color: var(--dim); }
+
+/* Kalkylen */
+.ws-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.ws-calc > div > p { color: var(--dim); font-size: 1.05rem; margin-bottom: 14px; max-width: 48ch; }
+.ws-calc dl { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 28px 22px; }
+.ws-calc dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ws-calc dt { color: var(--dim); }
+.ws-calc dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ws-calc .is-sum { border-bottom: 0; }
+.ws-calc .is-sum dt { color: var(--text); font-weight: 600; }
+.ws-calc .is-sum dd { font-size: 1.6rem; letter-spacing: -.02em; color: var(--accent); }
+.ws-calc .is-note { border: 0; padding: 0; } .ws-calc .is-note dt { font-size: .85rem; color: var(--muted); } .ws-calc .is-note dd { display: none; }
+
+.ws-not { display: grid; gap: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.ws-not li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 1.08rem; }
+
+/* Pris och vad som ingår */
+.ws-offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
+.ws-offer > div { padding: clamp(24px, 4vw, 48px); }
+.ws-offer > div + div { background: var(--bg-alt); }
+.ws-offer .ws-facts { margin: 0; }
+.ws-offer .sum { font-size: clamp(38px, 5vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; }
+.ws-offer .sum + p { color: var(--dim); margin: 8px 0 24px; }
+.ws-offer h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 18px; }
+
+/* Johan */
+.ws-johan { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; align-items: end; border-bottom: 1px solid var(--line-strong); }
+.ws-johan img { display: block; width: 100%; height: auto; }
+.ws-johan > div { padding-bottom: 48px; align-self: center; }
+.ws-johan p { color: var(--dim); max-width: 56ch; margin-bottom: 14px; font-size: 1.05rem; }
+
+.ws-bar { display: none; }
+
+@media (max-width: 900px) {
+  section { margin-bottom: 64px; }
+  .navlinks a:not(.btn) { display: none; }
+  .topbar { flex-wrap: nowrap; margin-bottom: 28px; padding-bottom: 16px; }
+  .ws-hero, .ws-take, .ws-offer, .ws-calc, .ws-signs { grid-template-columns: minmax(0, 1fr); }
+  .ws-hero { gap: 36px; }
+  .ws-calc, .ws-signs { gap: 26px; }
+  .ws-calc dl { padding: 8px 20px 18px; }
+  .ws-take { gap: 28px; margin-inline: -6px; }
+  .ws-jump { display: flex; margin-bottom: 26px; }
+  .ws-day li { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
+  .ws-johan { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ws-johan img { width: 220px; order: 2; margin: 0 auto; }
+  .ws-johan > div { padding-bottom: 0; }
+  .ws-bar { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: rgba(246,244,239,.95); border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.35; transition: transform .2s; }
+  .ws-bar[data-off] { transform: translateY(110%); visibility: hidden; }
+  .wrap { padding-bottom: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .ws-book__grid i { animation: none; } .ws-bar { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
