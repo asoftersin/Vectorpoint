@@ -38,6 +38,7 @@
 - [Kör AI på din egen dator (Ollama + Gemma)](https://vectorpoint.se/lokal/): Lokal AI för kvitton och tabeller utan att data lämnar datorn.
 - [Träna din egen mini-AI](https://vectorpoint.se/trana/): Träna en mini-AI på en mening i webbläsaren och se hur facit styr svaret, även när facit är fel.
 - [Din egen kodagent, lokalt (Ollama + Claude Code)](https://vectorpoint.se/harness/): Kör en kodagent på din egen dator, modellen i Ollama och Claude Code som harness.
+- [Tre gratis GitHub-projekt till din AI](https://vectorpoint.se/github/): Koppla REA, Context7 och Playwright MCP till Claude Code, med raderna och en första fråga att kopiera.
 - [AI döper dina bilder (Ollama + Gemma 4)](https://vectorpoint.se/bilder/): Ge gamla bilder riktiga namn med en AI på din egen dator, med skriptet och raderna att kopiera.
 - [Claude Apps på datorn](https://vectorpoint.se/appar/): Installera det Claude bygger som en fristående app på Mac eller Windows.
 - [Canva Cora](https://vectorpoint.se/cora/): Från tre bilder till färdig hemsida i Canva.

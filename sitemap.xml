@@ -151,6 +151,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://vectorpoint.se/github/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://vectorpoint.se/resa/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
