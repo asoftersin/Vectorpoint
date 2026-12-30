@@ -1,6 +1,10 @@
 # Vector Point AB · Johan Studt
 
-[Vector Point AB](https://vectorpoint.se/) bygger AI-lösningar för svenska företag. Johan Studt är AI-konsult med bas i Kungsbacka och arbetar [på plats i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/) och på distans i hela Sverige.
+[Vector Point AB](https://vectorpoint.se/) hjälper företag i hela Sverige att automatisera manuellt arbete med AI. Johan Studt är AI-konsult med bas i Kungsbacka. Han kartlägger arbetsflöden [på plats hos er i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/) eller [på distans i hela Sverige](https://vectorpoint.se/tjanster/).
+
+## Vilket moment ska vi automatisera först?
+
+Använd [arbetsbladet för kartläggning](ai-konsult-goteborg/arbetsblad.txt) för att jämföra ett vanligt ärende med ett undantag. Om en leverantör anger ett annat datum än det som står på orderraden, vem ska få godkänna ändringen? Se [exemplet med två leveransdatum](https://vectorpoint.se/ai-konsult-goteborg/#exempel) och [räkna på tiden för granskning](https://vectorpoint.se/ai-prototyp/#kalkyl).
 
 ## Svenska arbetsprov och verktyg
 
