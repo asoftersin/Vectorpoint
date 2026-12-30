@@ -193,7 +193,7 @@ const checks = [
     return firstSection === html.indexOf('<section class="hero" id="hero">');
   })()],
   ["hero headline and tagline remain, title names the consultant and market", html.includes('class="hero__title" data-reveal><span class="hero__line">AI som fungerar i drift.</span> <span class="hero__line">Inte bara i en demo.</span></h1>') &&
-    html.includes("<title>AI-konsult för företag i Sverige | Johan Studt · Vectorpoint</title>") && html.includes("från idé till mätbar effekt.</p>")],
+    html.includes("<title>AI-konsult för företag i Sverige | Johan Studt · Vectorpoint</title>") && html.includes("AI-konsult för företag och organisationer i hela Sverige.</p>")],
   ["examples are progressively enhanced tabs", html.includes('id="exampleTabs" role="tablist"') && html.includes('aria-controls="work-report"') && js.includes('panel.setAttribute("role", "tabpanel")') && css.includes("[hidden] { display: none !important; }")],
   ["prototype offer outside every panel", html.indexOf('id="prototype"') > html.indexOf('id="demoReport"') && html.includes("Fast pris och omfattning bestäms före start.")],
   ["founder portrait in hero", (() => {
@@ -333,7 +333,17 @@ const checks = [
   ["no 'produktion' cliché", !/produktion/i.test(html) && !/produktion/i.test(js)],
   ["no 'tränade på' claim", !html.includes("tränade på")],
   ["hero tools line removed", !html.includes("hero__tools") && !css.includes(".hero__tools")],
-  ["meta speaks to large organisations", html.includes('<meta name="description" content="Vectorpoint hjälper stora organisationer') && html.includes('"legalName": "Vector Point AB"')],
+  ["national offer is consistent across metadata", (() => {
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    return description?.includes("Johan Studt på Vector Point AB hjälper företag i hela Sverige") &&
+      html.includes('property="og:description" content="' + description + '"') &&
+      html.includes('name="twitter:description" content="' + description + '"') &&
+      company.description === description && company.legalName === "Vector Point AB";
+  })()],
+  ["workshop and pilot linked both ways", html.includes('href="/ai-workshop/"') &&
+    pages.get("ai-workshop/")?.includes('href="/ai-prototyp/#prioritera"') &&
+    pages.get("ai-prototyp/")?.includes('id="prioritera"') &&
+    pages.get("ai-prototyp/")?.includes('href="/ai-workshop/"')],
   ["skip link and focus styles", html.includes('class="skip-link"') && css.includes(":focus-visible")],
   ["commitments are spelled out in the optional delivery detail", ["med källhänvisning", "oklara fall går till en människa", "Varje ändring testas innan den släpps", "Behörigheter, loggning och spårbarhet", "hur det mäts"].every((t) => html.includes(t))],
   ["hero prompt and direct booking route", (() => {

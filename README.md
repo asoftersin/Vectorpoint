@@ -6,6 +6,8 @@
 
 Använd [arbetsbladet för kartläggning](ai-konsult-goteborg/arbetsblad.txt) för att jämföra ett vanligt ärende med ett undantag. Om en leverantör anger ett annat datum än det som står på orderraden, vem ska få godkänna ändringen? Se [exemplet med två leveransdatum](https://vectorpoint.se/ai-konsult-goteborg/#exempel) och [räkna på tiden för granskning](https://vectorpoint.se/ai-prototyp/#kalkyl).
 
+[Arbetsblad för en intern workshop på 45 minuter](ai-prototyp/pilotbeslut.txt) hjälper er välja mellan tre projekt. Jämför tillgång till testdata, tid för granskning och vilka fel som ska stoppa en pilot. [Se ett exempel på ett beslut](https://vectorpoint.se/ai-prototyp/#prioritera).
+
 ## Svenska arbetsprov och verktyg
 
 - [Testa en supportagent](ai-agenter/test/README.md) med tolv fiktiva kundärenden, facit och ett lokalt testprogram i Node.js. [Prova i webbläsaren](https://vectorpoint.se/ai-agenter/#arbetsprov).

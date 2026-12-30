@@ -1,0 +1,45 @@
+VILKET AI-PROJEKT SKA VI TESTA FÖRST?
+Arbetsblad för en intern workshop på 45 minuter · Vector Point AB
+https://vectorpoint.se/ai-prototyp/#prioritera
+
+Ta med den som gör arbetet, den som får godkänna åtkomst och den som
+avgör om resultatet håller. Använd påhittade exempel. Fyll i lokalt.
+
+0–10 MINUTER  |  Välj tre återkommande moment
+Beskriv vad som kommer in, vad ni gör och vad som ska lämnas vidare.
+A ___________________________________________________________________
+B ___________________________________________________________________
+C ___________________________________________________________________
+
+10–20 MINUTER  |  Stryk det som inte går att testa ännu
+Svara ja eller nej i varje kolumn. Vid nej, skriv upp vad som saknas.
+                                             A       B       C
+Har vi tillstånd att använda testunderlaget?  ___     ___     ___
+Har vi ett facit och någon som kan granska?   ___     ___     ___
+Kan vi stoppa fel innan de påverkar någon?    ___     ___     ___
+Vad saknas, vem löser det och när? ___________________________________
+Kan en enkel regel lösa uppgiften? Testa i så fall regeln först.
+
+20–30 MINUTER  |  Jämför de alternativ som är kvar
+                                             A       B       C
+Antal tillfällen per månad                    ___     ___     ___
+Minuter per gång i dag                        ___     ___     ___
+Minuter med AI, inklusive granskning          ___     ___     ___
+Extra rättningar och underhåll i min/månad    ___     ___     ___
+Timmar som kan frigöras per månad             ___     ___     ___
+
+Timmar = (antal × (minuter i dag − minuter med AI) − extra minuter) / 60.
+Exempel med fiktiva värden för supportmejl: (400 × (6 − 3) − 240) / 60 = 16.
+Kalkyl med tre exempel finns på https://vectorpoint.se/ai-prototyp/#kalkyl
+Ange vilka värden som är uppskattningar. Räkna separat på drift och licenser.
+
+30–45 MINUTER  |  Fatta ett beslut
+[ ] Testa en regel   [ ] Testa en AI-prototyp   [ ] Avvakta
+Valt moment och skäl ________________________________________________
+Vanligt exempel och förväntat resultat _______________________________
+Undantag där en människa måste ta över _______________________________
+Vad får prototypen aldrig göra? ______________________________________
+Vilka testfall sparar vi till slutprovet? ____________________________
+Vilket mätvärde krävs för att gå vidare? _____________________________
+Vilket fel stoppar försöket direkt? __________________________________
+Vem granskar, och när fattar vi ett nytt beslut? ______________________

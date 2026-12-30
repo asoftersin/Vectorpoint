@@ -378,6 +378,7 @@ try {
     const resources = {
       "ai-agenter": ["testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
+      "ai-prototyp": ["pilotbeslut.txt"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
     if (path === "ai-agenter") {
