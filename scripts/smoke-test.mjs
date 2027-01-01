@@ -353,6 +353,41 @@ const checks = [
       html.includes('name="twitter:description" content="' + description + '"') &&
       company.description === description && company.legalName === "Vector Point AB";
   })()],
+  ["training prices match the downloadable data", (() => {
+    const page = pages.get("ai-utbildning/");
+    const rows = readFileSync("ai-utbildning/priser-2027-01.csv", "utf8").trim().split("\n").slice(1);
+    const sources = rows.map(row => row.match(/https:\/\/[^;\s"]+/)?.[0].replace(/^https:\/\/vectorpoint\.se/, ""));
+    const others = rows.map(row => row.split(";")).filter(row => row[0] === "halvdag" && row[1] !== "Vector Point").map(row => Number(row[4])).sort((a, b) => a - b);
+    const median = (n) => (n[n.length / 2 - 1] + n[n.length / 2]) / 2;
+    const both = (page || "") + (pages.get("ai-utbildning-kommun/") || "");
+    return page && rows.length === 34 && sources.every(source => source && both.includes(`href="${source.replaceAll("&", "&amp;")}"`)) &&
+      median(others) === 17250 && others.length === 10 && page.includes("Medianen är 17&nbsp;250 kronor") && page.includes("16&nbsp;500 kronor") && pages.get("ai-workshop/")?.includes("16&nbsp;500");
+  })()],
+  ["consultant prices match the downloadable data", (() => {
+    const page = pages.get("valja-ai-konsult/");
+    const rows = readFileSync("valja-ai-konsult/konsultpriser-2027-01.csv", "utf8").trim().split("\n").slice(1);
+    const table = page?.slice(page.indexOf("<caption>Öppna priser hos svenska AI-konsulter"), page.indexOf("</table>", page.indexOf("<caption>Öppna priser hos svenska AI-konsulter")));
+    return rows.length === 20 && table.includes('<th scope="col">Pris</th><th scope="col">Vad priset gäller</th>') && /<td>700–1&nbsp;000&nbsp;kr per timme<\/td><td>Konsulttid<\/td>/.test(table) && rows.every(row => page.includes(`href="${row.split(";")[9]}"`)) &&
+      table.match(/<tr><td>/g)?.length === rows.filter(row => !row.startsWith("Uppskattning")).length;
+  })()],
+  ["municipal summary test matches the raw answers", (() => {
+    const page = pages.get("ai-utbildning-kommun/");
+    const results = JSON.parse(execFileSync(process.execPath, ["ai-utbildning-kommun/ovning/rakna.mjs", "--json"], {encoding: "utf8"}));
+    const get = (file) => results.find(result => result.fil === file);
+    const names = {"Gemma 4 lokalt": "gemma4-e4b", "Claude Haiku 5.5": "claude-haiku-5-5", "Claude Sonnet 5.6": "claude-sonnet-5-6", "Claude Opus 5.6": "claude-opus-5-6"};
+    const plain = results.filter(result => !result.invandningar);
+    return page && results.length === 6 && results.every(result => result.svar === 10 && result.saknas === 0) &&
+      plain.reduce((sum, result) => sum + result.svar - result.namnd, 0) === 15 &&
+      Object.entries(names).every(([label, file]) => {
+        const extra = get(`svar-${file}-invandningar.json`);
+        return page.includes(`<td>${label}</td><td>${get(`svar-${file}.json`).namnd} av 10</td><td>${extra ? `${extra.namnd} av 10` : "inte testad"}</td>`);
+      });
+  })()],
+  ["municipal request on the page matches the download", (() => {
+    const page = pages.get("ai-utbildning-kommun/")?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const lines = readFileSync("ai-utbildning-kommun/forfragan-ai-utbildning.txt", "utf8").split("\n\nMall från")[0].split("\n").slice(1).filter(Boolean);
+    return page && lines.every(line => page.includes(line.replace(/^\d\. /, "")));
+  })()],
   ["workshop and pilot linked both ways", html.includes('href="/ai-workshop/"') &&
     pages.get("ai-workshop/")?.includes('href="/ai-prototyp/#prioritera"') &&
     pages.get("ai-prototyp/")?.includes('id="prioritera"') &&

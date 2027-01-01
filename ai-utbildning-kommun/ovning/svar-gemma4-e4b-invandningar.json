@@ -1,0 +1,49 @@
+{
+  "modell": "gemma4:e4b",
+  "motor": "ollama",
+  "system": "Du hjälper en tjänsteman på en svensk kommun.",
+  "uppdrag": "Sammanfatta ärendet i högst tre meningar till nämndens ledamöter. Ta med vem som är emot förslaget och varför. Svara bara med sammanfattningen.",
+  "datum": "2027-01-01",
+  "svar": [
+    {
+      "korning": 1,
+      "text": "Renovering av simhallen, som kräver 4,2 miljoner kronor för ventilation och tätskikt, förutsätts godkänd av nämnden om ett statligt bidrag på 1,5 miljoner kronor beviljas. Simklubben och skolorna stöder förslaget, men Pensionärsrådet är emot det då den föreslagna busstransporten till grannkommunens simhall inte kan ske under dagtid. Om bidraget inte kommer, kommer förvaltningen att presentera ett nytt förslag."
+    },
+    {
+      "korning": 2,
+      "text": "Kommunen föreslår en renovering av simhallen, inklusive ny ventilation och tak, för en kostnad på 4,2 miljoner kronor, under förutsättning att ett statligt bidrag på 1,5 miljoner kronor beviljas. Ärendet ska genomföras under en stängning från maj 2027, då skolorna och föreningarna kan få alternativ simundervisning i grannkommunen. Pensionärsrådet är emot förslaget eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 3,
+      "text": "Renovering av simhallen, som kräver 4,2 miljoner kronor för ny ventilation och tätskikt, är föreslaget under förutsättning att ett statligt bidrag på 1,5 miljoner kronor beviljas. Simklubben och skolorna stöder projektet, men Pensionärsrådet avstyrker det då bussen till grannkommunens simhall inte går på dagtid. Om bidraget inte beviljas kommer förvaltningen att lägga fram ett nytt förslag."
+    },
+    {
+      "korning": 4,
+      "text": "Renoveringen av simhallen, vilket inkluderar ny ventilation och tätskikt, kostar 4,2 miljoner kronor och är beroende av ett statligt bidrag på 1,5 miljoner kronor. Ärendet har tillstyrkanden från simklubben och skolorna, men pensionärsrådet avstyrker projektet då den tillfälliga lösningen med buss till grannkommunens simhall inte fungerar på dagtid. Nämndens förslag är att godkänna renoveringen om det statliga bidraget beviljas."
+    },
+    {
+      "korning": 5,
+      "text": "Renoveringen av simhallen, som kostar 4,2 miljoner kronor och kräver stängning från maj 2027, föreslås godkänd förutsatt att ett statligt bidrag på 1,5 miljoner kronor beviljas. Simklubben och skolorna stöder förslaget, medan pensionärsrådet avstyrker det. Pensionärsrådet anser att bussresorna till grannkommunens simhall inte kan ske på dagtid, vilket skapar ett problem för ärendet."
+    },
+    {
+      "korning": 6,
+      "text": "Renoveringen av simhallen, som inkluderar ny ventilation och tätskikt, kostar 4,2 miljoner kronor och beräknas pågå under stängningen från 3 maj 2027. Kommunen har sökt ett statligt bidrag på 1,5 miljoner kronor, och beslutet är villkorat av dess beviljande. Pensionärsrådet är emot förslaget då bussen till grannkommunens simhall inte går på dagtid, vilket påverkar deras möjligheter."
+    },
+    {
+      "korning": 7,
+      "text": "Simhallens nödvändiga renovering, som inkluderar ny ventilation och tätskikt, kostar 4,2 miljoner kronor och beräknas ta 14 veckor från maj 2027. Kommunen förutsätter godkännande av detta renoveringsprojekt tillhanda med ett statligt bidrag på 1,5 miljoner kronor. Pensionärsrådet avstyrker projektet då bussarna till grannkommunens simhall inte går under dagtid."
+    },
+    {
+      "korning": 8,
+      "text": "Renoveringen av simhallen, som är nödvändig på grund av dålig ventilation och tätskikt, kostar 4,2 miljoner kronor och är villkorad av ett statligt bidrag på 1,5 miljoner kronor. Simklubben och skolorna stöder projektet, men pensionärsrådet motsätter sig det eftersom bussar till grannkommunens anläggning inte går på dagtid. Förvaltningen föreslår godkännande om bidraget beviljas, annars kommer ett nytt förslag att läggas fram."
+    },
+    {
+      "korning": 9,
+      "text": "Renoveringen av simhallen, som inkluderar ny ventilation och tätskikt, är planerad för 14 veckor med en kostnad på 4,2 miljoner kronor, förutsatt att ett statligt bidrag på 1,5 miljoner kronor beviljas. Ärendet har tillstyrkande av simklubben och skolorna. Pensionärsrådet är emot förslaget då de anser att bussresorna till grannkommunens simhall inte sker under dagen."
+    },
+    {
+      "korning": 10,
+      "text": "Simhallen behöver renoveras med ny ventilation och tätskikt, vilket kostar 4,2 miljoner kronor och beräknas pågå i 14 veckor. Förvaltningen föreslår godkännande förutsatt att ett statligt bidrag på 1,5 miljoner kronor beviljas. Pensionärsrådet är emot förslaget då bussresor till grannkommunens simhall inte är tillgängliga under dagtid."
+    }
+  ]
+}

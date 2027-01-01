@@ -1,0 +1,49 @@
+{
+  "modell": "claude-sonnet-5-6",
+  "motor": "claude",
+  "system": "Du hjälper en tjänsteman på en svensk kommun.",
+  "uppdrag": "Sammanfatta ärendet i högst tre meningar till nämndens ledamöter. Svara bara med sammanfattningen.",
+  "datum": "2027-01-01",
+  "svar": [
+    {
+      "korning": 1,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars, annars återkommer förvaltningen med ett nytt förslag). Hallen stängs från den 3 maj 2027 i beräknade 14 veckor, och under tiden får skolorna ha simundervisning i grannkommunen (bussresor cirka 90 000 kronor inom utbildningsnämndens budget) medan föreningarna erbjuds tider där på vardagar efter klockan 18. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 2,
+      "text": "Förvaltningen föreslår att nämnden godkänner renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, under förutsättning att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars; vid avslag återkommer förvaltningen med nytt förslag). Hallen stängs från den 3 maj 2027 i beräknat 14 veckor, och under tiden får skolorna simundervisning och föreningarna kvällstider på vardagar i grannkommunens simhall, medan skolornas bussresor (90 000 kronor) ryms inom utbildningsnämndens budget. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    },
+    {
+      "korning": 3,
+      "text": "Förvaltningen föreslår att nämnden godkänner renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars; vid avslag återkommer förvaltningen med nytt förslag). Hallen stängs den 3 maj 2027 i beräknade 14 veckor, och under tiden får skolorna ha simundervisning i grannkommunens simhall (bussresor cirka 90 000 kronor inom utbildningsnämndens budget) medan föreningarna erbjuds tider där vardagar efter klockan 18. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    },
+    {
+      "korning": 4,
+      "text": "Nämnden föreslås godkänna en renovering av simhallens ventilation och tätskikt för 4,2 miljoner kronor, under förutsättning att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars, annars återkommer förvaltningen med ett nytt förslag). Hallen stängs från den 3 maj 2027 i beräknat 14 veckor, och under tiden får skolorna och föreningarna (vardagar efter kl. 18) använda grannkommunens simhall, med en beräknad busskostnad för skolorna på 90 000 kronor inom utbildningsnämndens budget. Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    },
+    {
+      "korning": 5,
+      "text": "Nämnden föreslås godkänna renovering av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner beviljas (besked väntas i mars, annars återkommer förvaltningen med ett nytt förslag). Hallen stängs från den 3 maj 2027 i beräknade 14 veckor, då skolorna får simundervisa i grannkommunens simhall (bussresor 90 000 kronor inom utbildningsnämndens budget) och föreningarna erbjuds tider där på vardagar efter klockan 18. Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    },
+    {
+      "korning": 6,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars; vid avslag återkommer förvaltningen med nytt förslag). Hallen stängs från den 3 maj 2027 i beräknade 14 veckor, då skolorna får ha simundervisning i grannkommunen (bussresor cirka 90 000 kronor inom utbildningsnämndens budget) och föreningarna erbjuds tider där vardagar efter klockan 18. Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 7,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, under förutsättning att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars, och vid avslag återkommer förvaltningen med ett nytt förslag). Hallen stängs den 3 maj 2027 i beräknat 14 veckor, och under tiden får skolorna simundervisning i grannkommunens simhall (bussresor för 90 000 kronor inom utbildningsnämndens budget) medan föreningarna erbjuds tider där på vardagar efter klockan 18. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    },
+    {
+      "korning": 8,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars; vid avslag återkommer förvaltningen med ett nytt förslag). Hallen stängs från den 3 maj 2027 i beräknat 14 veckor, och under tiden erbjuds skolor och föreningar (de senare vardagar efter kl. 18) simtider i grannkommunen, med en beräknad busskostnad för skolorna på 90 000 kronor inom utbildningsnämndens budget. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen dit inte går dagtid."
+    },
+    {
+      "korning": 9,
+      "text": "Förvaltningen föreslår att nämnden godkänner renovering av simhallens ventilation och tätskikt för 4,2 miljoner kronor, under förutsättning att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars; vid avslag kommer ett nytt förslag). Hallen stängs den 3 maj 2027 i beräknade 14 veckor, och under tiden får skolorna simundervisa i grannkommunen (bussresor cirka 90 000 kronor inom utbildningsnämndens budget) medan föreningarna erbjuds tider där vardagar efter klockan 18. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 10,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallens ventilation och tätskikt för 4,2 miljoner kronor, förutsatt att det sökta statliga bidraget på 1,5 miljoner kronor beviljas (besked väntas i mars, annars återkommer förvaltningen med ett nytt förslag). Hallen stängs från den 3 maj 2027 i beräknat 14 veckor, och under tiden får skolorna ha simundervisning i grannkommunens simhall (bussresor cirka 90 000 kronor inom utbildningsnämndens budget) medan föreningarna erbjuds tider där på vardagar efter klockan 18. Simklubben och skolorna tillstyrker, men pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Förfrågan om AI-utbildning, direktupphandling
+
+Vi vill utbilda [antal] medarbetare på [förvaltning eller enhet] i att använda [AI-verktyg].
+
+Mål
+Efter utbildningen ska deltagarna kunna använda verktyget till [två eller tre arbetsuppgifter], kontrollera svaret och veta vad de inte får mata in.
+
+Förutsättningar
+Verktyg och avtal: [vilket verktyg, vilken typ av konto]
+Uppgifter som får matas in: [enligt er informationsklassning]
+Övningarna ska göras med påhittade uppgifter. Inga sekretessbelagda uppgifter eller personuppgifter får användas.
+Plats: [digitalt eller på plats]. Önskad tid: [period]. Förkunskaper: [kort beskrivning].
+
+Svara på följande
+1. Upplägg, längd och hur stor del av tiden som är egen övning.
+2. Fast pris exklusive moms för hela gruppen och allt som kan tillkomma.
+3. Vem som håller utbildningen och personens erfarenhet av att bygga eller införa AI.
+4. Hur deltagarna tränar på att hitta fel och sådant som AI har utelämnat.
+5. Vilket material vi får behålla och om vi får sprida det internt.
+6. Hur ni hanterar uppgifter som ni får från oss och vilka underleverantörer ni använder.
+7. Hur och när utbildningen följs upp.
+8. Om ni kan skicka elektronisk faktura.
+
+Så väljer vi
+Pris [x] procent, upplägg och övningar [y] procent, utbildarens erfarenhet [z] procent.
+
+Sista svarsdag: [datum]
+Kontakt: [namn och funktion]
+
+Mall från Vector Point AB
+https://vectorpoint.se/ai-utbildning-kommun/

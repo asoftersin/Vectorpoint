@@ -123,3 +123,14 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 .tabell th, .tabell td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tabell tbody tr:last-child td { border-bottom: 0; }
 .tabell th { font-weight: 600; white-space: nowrap; }
+
+/* Förfrågan och ärenden som läses som dokument. */
+.dokument h3 { margin: 18px 0 6px; }
+.dokument > :first-child { margin-top: 0; }
+.dokument p + p { margin-top: 10px; }
+.dokument ol { padding-left: 22px; color: var(--dim); font-size: .95rem; }
+.dokument li + li { margin-top: 4px; }
+.tabell + p, .dokument + p { margin-top: 16px; }
+/* Hela ord i tabellerna. Smala skärmar rullar tabellen i sidled. */
+.tabell th, .tabell td { overflow-wrap: break-word; }
+.tabell td:nth-child(2), .tabell td:nth-child(3) { min-width: 8em; }

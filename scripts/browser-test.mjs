@@ -363,11 +363,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "ai-utbildning", "ai-utbildning-kommun"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "ai-utbildning", "ai-utbildning-kommun"].includes(path))
       check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
@@ -387,7 +387,9 @@ try {
       "ai-kundtjanst-test": ["arenden.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
-      "valja-ai-konsult": ["offertforfragan.txt"]
+      "ai-utbildning": ["priser-2027-01.csv"],
+      "ai-utbildning-kommun": ["forfragan-ai-utbildning.txt"],
+      "valja-ai-konsult": ["offertforfragan.txt", "konsultpriser-2027-01.csv"]
     };
     if (path === "ai-prototyp") {
       await fallback.locator("#overlamning summary").click();

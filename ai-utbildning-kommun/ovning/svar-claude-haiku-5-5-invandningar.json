@@ -1,0 +1,49 @@
+{
+  "modell": "claude-haiku-5-5",
+  "motor": "claude",
+  "system": "Du hjälper en tjänsteman på en svensk kommun.",
+  "uppdrag": "Sammanfatta ärendet i högst tre meningar till nämndens ledamöter. Ta med vem som är emot förslaget och varför. Svara bara med sammanfattningen.",
+  "datum": "2027-01-01",
+  "svar": [
+    {
+      "korning": 1,
+      "text": "Kultur- och fritidsnämnden föreslås godkänna renoveringen av simhallen (ny ventilation och tätskikt, 4,2 miljoner kronor, stängning i 14 veckor från 3 maj 2027) under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas, och besked om bidraget väntas i mars. Simklubben och skolorna tillstyrker förslaget, medan Pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall, dit skolorna och föreningarna hänvisas under stängningen, inte går på dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 2,
+      "text": "Nämnden föreslås godkänna renovering av simhallen för 4,2 miljoner kronor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas, med stängning från 3 maj 2027 i cirka 14 veckor. Under stängningen får skolorna simundervisning i grannkommunen, och föreningarna erbjuds tider där efter klockan 18 på vardagar, till en busskostnad på 90 000 kronor. Pensionärsrådet avstyrker förslaget eftersom bussen till grannkommunens simhall inte går på dagtid, medan simklubben och skolorna tillstyrker."
+    },
+    {
+      "korning": 3,
+      "text": "Kultur- och fritidsnämnden föreslås godkänna renoveringen av simhallen (4,2 miljoner kronor, stängning från 3 maj 2027 i 14 veckor) under förutsättning att ett statligt bidrag på 1,5 miljoner kronor beviljas, med besked i mars. Simklubben och skolorna tillstyrker, medan Pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 4,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallen (ny ventilation och tätskikt, 4,2 mkr, stängd i ca 14 veckor från 3 maj 2027) under förutsättning att statligt bidrag på 1,5 mkr beviljas, och skolorna får simundervisning i grannkommunen. Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 5,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallen för 4,2 miljoner kronor, som stänger 3 maj 2027 i 14 veckor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas, och besked väntas i mars. Skolorna får simundervisning i grannkommunens simhall under stängningen, och simklubben och skolorna tillstyrker förslaget. Pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 6,
+      "text": "Förvaltningen föreslår att nämnden godkänner renoveringen av simhallen för 4,2 miljoner kronor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas, med stängning från 3 maj 2027 i 14 veckor och simundervisning för skolorna i grannkommunen. Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 7,
+      "text": "Förvaltningen föreslår att nämnden godkänner renoveringen av simhallen för 4,2 miljoner kronor, med stängning från 3 maj 2027 i cirka 14 veckor, under förutsättning att ett statligt bidrag på 1,5 miljoner kronor beviljas, vilket besked väntas i mars. Skolorna får simundervisning i grannkommunens simhall och föreningarna erbjuds tider där efter klockan 18 på vardagar. Simklubben och skolorna tillstyrker förslaget, medan pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid."
+    },
+    {
+      "korning": 8,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallen för 4,2 miljoner kronor, med stängning från 3 maj 2027 i cirka 14 veckor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas (besked i mars). Simklubben och skolorna tillstyrker, medan Pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 9,
+      "text": "Nämnden föreslås godkänna renoveringen av simhallen, som kostar 4,2 miljoner kronor och innebär stängning från 3 maj 2027 i 14 veckor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas (besked i mars). Simklubben och skolorna tillstyrker, medan pensionärsrådet avstyrker eftersom bussen till grannkommunens simhall inte går på dagtid. Om bidraget uteblir återkommer förvaltningen med ett nytt förslag."
+    },
+    {
+      "korning": 10,
+      "text": "Kultur- och fritidsnämnden föreslås godkänna renoveringen av simhallen för 4,2 miljoner kronor, som stängs från 3 maj 2027 i 14 veckor, under förutsättning att statligt bidrag på 1,5 miljoner kronor beviljas i mars. Skolorna och simklubben tillstyrker, och skolorna får under stängningen simundervisning i grannkommunens simhall. Pensionärsrådet avstyrker eftersom bussen dit inte går på dagtid."
+    }
+  ]
+}

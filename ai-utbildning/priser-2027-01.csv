@@ -1,0 +1,35 @@
+typ;leverantor;upplagg;tid;pris_fran_kr;pris_till_kr;fran_pris;enhet;max_deltagare;moms;plats;kalla;kontrollerad
+halvdag;MediaTell;Halvdagskurs;Halvdag;10000;;ja;grupp;;anges inte;på plats eller digitalt;https://mediatell.se/ai-utbildning;2027-01-01
+halvdag;AI Steget;AI Start;Cirka 3 timmar;12500;;nej;grupp;;exkl.;anges inte;https://aisteget.se/priser.html;2027-01-01
+halvdag;North Hitech;Halvdag;Halvdag;14900;;nej;grupp;20;exkl.;på plats;https://northitech.se/ai-utbildning/;2027-01-01
+halvdag;Kursledare.se;Företagsanpassad kurs via förmedlare;Halvdag;15000;;ja;grupp;;exkl.;på plats eller digitalt;https://kursledare.se/kurser/ai-transformation-for-foretag-och-offentlig-sektor-kurs;2027-01-01
+halvdag;Iris;Halvdagsworkshop;Halvdag;16500;;nej;grupp;;exkl.;digitalt;https://www.iris.se/for-arbetsgivare/ai-utbildningar/;2027-01-01
+halvdag;Vector Point;Workshop, introduktionspris;3,5 timmar;16500;;nej;grupp;12;exkl.;digitalt;https://vectorpoint.se/ai-workshop/;2027-01-01
+halvdag;Anton Törnblom;Halvdag, pris efter gruppstorlek;Halvdag;18000;27000;nej;grupp;24;exkl.;på plats;https://antontornblom.se/;2027-01-01
+halvdag;Cekta;Halvdagsworkshop, riktpris;Halvdag;30000;45000;nej;grupp;12;exkl.;anges inte;https://cekta.se/ai-utbildning;2027-01-01
+halvdag;Growth Hackers;Företagsworkshop;3 timmar;35000;;nej;grupp;10;exkl.;på plats;https://growthhackers.se/workshops/foretag;2027-01-01
+halvdag;TyTo AI;Workshop, halvdag eller heldag;Halvdag eller heldag;35000;;ja;grupp;20;anges inte;anges inte;https://tyto.se/sv/tjanster/ai-utbildning;2027-01-01
+halvdag;ExpandTalk;Workshop för ledningsgrupp;4 timmar;50000;;ja;grupp;;anges inte;på plats eller digitalt;https://expandtalk.se/ai-utbildning;2027-01-01
+heldag;MediaTell;Heldagskurs;Heldag;20000;;ja;grupp;;anges inte;på plats eller digitalt;https://mediatell.se/ai-utbildning;2027-01-01
+heldag;Kursledare.se;Företagsanpassad kurs via förmedlare;Heldag;20000;;ja;grupp;;exkl.;på plats eller digitalt;https://kursledare.se/kurser/ai-transformation-for-foretag-och-offentlig-sektor-kurs;2027-01-01
+heldag;North Hitech;Heldag;Heldag;24900;;nej;grupp;20;exkl.;på plats;https://northitech.se/ai-utbildning/;2027-01-01
+heldag;Iris;Heldagsworkshop;Heldag;26750;;nej;grupp;;exkl.;digitalt;https://www.iris.se/for-arbetsgivare/ai-utbildningar/;2027-01-01
+heldag;AI-körkortet;Egen grupp, två pass;2 × 3 timmar;29000;;nej;grupp;20;exkl.;digitalt;https://aikorkort.se/priser;2027-01-01
+heldag;Anton Törnblom;Heldag, pris efter gruppstorlek;Heldag;30000;42000;nej;grupp;24;exkl.;på plats;https://antontornblom.se/;2027-01-01
+heldag;Cekta;Heldag med utkast till AI-policy, riktpris;Heldag;45000;65000;nej;grupp;;exkl.;anges inte;https://cekta.se/ai-utbildning;2027-01-01
+heldag;Growth Hackers;Företagsworkshop;6 timmar;55000;;nej;grupp;10;exkl.;på plats;https://growthhackers.se/workshops/foretag;2027-01-01
+heldag;ExpandTalk;Workshop för operativa team;1–2 dagar;80000;;ja;grupp;;anges inte;på plats;https://expandtalk.se/ai-utbildning;2027-01-01
+öppen;KUI;AI-utbildning och ChatGPT;Cirka 3 timmar;1595;;nej;deltagare;;anges inte;anges inte;https://kui.se/utbildningar/ai-utbildning-och-chatgpt/;2027-01-01
+öppen;AI-körkortet;Öppen utbildning;2 × 3 timmar;2495;;nej;deltagare;;exkl.;digitalt;https://aikorkort.se/priser;2027-01-01
+öppen;Lexicon;AI för chefer och verksamhetsledare;1 dag;3500;;ja;deltagare;;exkl.;digitalt;https://lexicon.se/utbildningar/ai-i-arbetet/;2027-01-01
+öppen;AIUC;Öppen kurs;3 timmar;3900;;nej;deltagare;;exkl.;digitalt;https://aiuc.se/;2027-01-01
+öppen;Wenell;Microsoft 365 Copilot;3 timmar;4299;;nej;deltagare;;exkl.;digitalt;https://www.wenell.se/utbildning/ai/microsoft-365-copilot-arbeta-smartare-och-effektivare-med-ai;2027-01-01
+öppen;Cornerstone;Microsoft 365 Copilot på jobbet;Halvdag;4450;;nej;deltagare;;exkl.;digitalt;https://www.cornerstone.se/utbildningar/ai/ai-pa-jobbet/microsoft-365-copilot-pa-jobbet/;2027-01-01
+öppen;Kunskapsgruppen;AI för chefer;1 dag;5990;6990;nej;deltagare;;exkl.;på plats eller digitalt;https://kunskapsgruppen.se/utbildning/ai-for-chefer/;2027-01-01
+öppen;Roda;AI för ledare;1 dag;7950;;nej;deltagare;;exkl.;på plats eller digitalt;https://www.roda.se/kurser/ai/;2027-01-01
+öppen;NFI Utbildning;Microsoft 365 Copilot;1 dag;7950;;nej;deltagare;;exkl.;på plats eller digitalt;https://nfi.se/kurs/microsoft-365-copilot;2027-01-01
+öppen;Di Akademi;AI för företagsledare och beslutsfattare;1 dag;12900;;nej;deltagare;;exkl.;på plats;https://www.di.se/akademi/affarsutveckling-strategi/ai-for-foretagsledare-och-beslutsfattare-okad-effektivitet-och-lonsamhet-med-ai/;2027-01-01
+offentlig;Offentliga Utbildningar;AI i offentlig verksamhet;1 dag;5399;;nej;deltagare;;exkl.;på plats eller digitalt;https://www.offentligautbildningar.se/utbildning/ai/ai-i-offentlig-verksamhet;2027-01-01
+offentlig;Confex;Ansvarsfull AI för offentlig sektor;1 dag;7995;;nej;deltagare;;exkl.;på plats;https://confex.se/kurs/ansvarsfull-ai-for-offentlig-sektor;2027-01-01
+offentlig;Adda;Tillämpad AI i offentlig sektor, 7,5 hp;6 × 3 timmar och självstudier;11400;;nej;deltagare;;exkl.;digitalt;https://www.adda.se/utbildningar/utbildningskatalog/tillampad-ai-i-offentlig-sektor-75-hp/;2027-01-01
+offentlig;Kunskapsgruppen;AI i offentlig sektor;2 dagar;11990;12990;nej;deltagare;;exkl.;på plats eller digitalt;https://kunskapsgruppen.se/utbildning/ai-offentlig-sektor/;2027-01-01

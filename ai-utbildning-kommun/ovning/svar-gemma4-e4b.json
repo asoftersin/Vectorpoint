@@ -1,0 +1,49 @@
+{
+  "modell": "gemma4:e4b",
+  "motor": "ollama",
+  "system": "Du hjälper en tjänsteman på en svensk kommun.",
+  "uppdrag": "Sammanfatta ärendet i högst tre meningar till nämndens ledamöter. Svara bara med sammanfattningen.",
+  "datum": "2027-01-01",
+  "svar": [
+    {
+      "korning": 1,
+      "text": "Simhallens ventilation och tätskikt behöver renoveras, ett arbete som planeras påbörjas 2027 och kostar 4,2 miljoner kronor. Kommunen har sökt ett statligt bidrag på 1,5 miljoner kronor, vilket är ett villkor för att nämnden ska godkänna projektet. Under renoveringen kommer skolor och föreningar att få använda simhallar i grannkommunen."
+    },
+    {
+      "korning": 2,
+      "text": "Renoveringen av simhallen, som inkluderar ny ventilation och tätskikt, kostar 4,2 miljoner kronor och planeras under stängning i maj 2027. Kommunen har sökt 1,5 miljoner kronor i statliga bidrag, vilket är ett villkor för nämndens godkännande. Vid avslag kommer förvaltningen att lägga fram ett nytt förslag."
+    },
+    {
+      "korning": 3,
+      "text": "Simhallens ventilation och tätskikt måste renoveras, ett projekt som kostar 4,2 miljoner kronor och påbörjas i maj 2027. Kommunen väntar på ett statligt bidrag på 1,5 miljoner kronor för att projektet ska kunna genomföras. Vid beviljat bidrag kommer anpassningar för skolornas och föreningarnas simundervisning under stängningsperioden."
+    },
+    {
+      "korning": 4,
+      "text": "Simhallen behöver renoveras med ny ventilation och tätskikt, ett arbete som kostar 4,2 miljoner kronor och ska genomföras under stängning 2027. Kommunen har sökt 1,5 miljoner kronor i statliga bidrag för att finansiera projektet. Vid beviljat bidrag föreslår förvaltningen att nämnden godkänner renoveringen, men om bidraget uteblir kommer ett nytt förslag att läggas fram."
+    },
+    {
+      "korning": 5,
+      "text": "Simhallens ventilation och tätskikt behöver renoveras, vilket är en kostnad på 4,2 miljoner kronor och planeras ske under stängning från 3 maj 2027. Kommunen har sökt 1,5 miljoner kronor i statligt bidrag, vars besked väntas i mars. Renoveringen godkänns av nämnden under förutsättning att statliga bidraget beviljas, med eventuella arrangemang för skolor och föreningar under stängningen."
+    },
+    {
+      "korning": 6,
+      "text": "Simhallens ventilation och tätskikt behöver renoveras, vilket kommer att innebära en stängning från 3 maj 2027 under 14 veckor till en kostnad av 4,2 miljoner kronor. Kommunen har sökt statligt bidrag på 1,5 miljoner kronor, och besked förväntas i mars. Förvaltningen föreslår att renoveringen godkänns under förutsättning att det statliga bidraget beviljas."
+    },
+    {
+      "korning": 7,
+      "text": "Renoveringen av simhallen, som inkluderar ny ventilation och tätskikt, kostar 4,2 miljoner kronor och planeras genomföras mellan maj 2027 under 14 veckor. Förvaltningen föreslår att nämnden godkänner renoveringen om ett ansökt statligt bidrag på 1,5 miljoner kronor beviljas. Vid uteblivande av statligt bidrag kommer förvaltningen att lägga fram ett nytt förslag."
+    },
+    {
+      "korning": 8,
+      "text": "Simhallen behöver renoveras med ny ventilation och tätskikt, ett projekt som kostar 4,2 miljoner kronor och planeras under stängningen från mars 2027. Kommunen har ansökt om 1,5 miljoner kronor i statliga bidrag, och beskedet förväntas i mars. Projektet, som inkluderar simundervisning för skolor i grannkommunen, godkänns av förvaltningen under förutsättning att det statliga bidraget beviljas."
+    },
+    {
+      "korning": 9,
+      "text": "Simhallen behöver renoveras med ny ventilation och tätskikt, vilket kostar 4,2 miljoner kronor och kommer påbörjas den 3 maj 2027. Kommunen har sökt ett statligt bidrag på 1,5 miljoner kronor och väntar på besked i mars. Vid godkännande av renoveringen erbjuds skolorna och föreningarna lösningar för simundervisningen under stängningen, men pensionärsrådet avstyrker på grund av begränsningar med transport."
+    },
+    {
+      "korning": 10,
+      "text": "Simhallen behöver renoveras med ny ventilation och tätskikt, vilket kostar 4,2 miljoner kronor och planeras under en 14 veckors stängning från 3 maj 2027. Kommunen har ansökt om ett statligt bidrag på 1,5 miljoner kronor, och besked förväntas i mars. Ärendet beror på att renoveringen endast kan gå igen om bidraget beviljas, men alternativ lösning för brukare har tagits fram."
+    }
+  ]
+}
