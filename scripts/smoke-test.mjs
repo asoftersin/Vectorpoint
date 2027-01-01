@@ -353,22 +353,15 @@ const checks = [
       html.includes('name="twitter:description" content="' + description + '"') &&
       company.description === description && company.legalName === "Vector Point AB";
   })()],
-  ["training prices match the downloadable data", (() => {
-    const page = pages.get("ai-utbildning/");
-    const rows = readFileSync("ai-utbildning/priser-2027-01.csv", "utf8").trim().split("\n").slice(1);
-    const sources = rows.map(row => row.match(/https:\/\/[^;\s"]+/)?.[0].replace(/^https:\/\/vectorpoint\.se/, ""));
-    const others = rows.map(row => row.split(";")).filter(row => row[0] === "halvdag" && row[1] !== "Vector Point").map(row => Number(row[4])).sort((a, b) => a - b);
-    const median = (n) => (n[n.length / 2 - 1] + n[n.length / 2]) / 2;
-    const both = (page || "") + (pages.get("ai-utbildning-kommun/") || "");
-    return page && rows.length === 34 && sources.every(source => source && both.includes(`href="${source.replaceAll("&", "&amp;")}"`)) &&
-      median(others) === 17250 && others.length === 10 && page.includes("Medianen är 17&nbsp;250 kronor") && page.includes("16&nbsp;500 kronor") && pages.get("ai-workshop/")?.includes("16&nbsp;500");
-  })()],
-  ["consultant prices match the downloadable data", (() => {
-    const page = pages.get("valja-ai-konsult/");
-    const rows = readFileSync("valja-ai-konsult/konsultpriser-2027-01.csv", "utf8").trim().split("\n").slice(1);
-    const table = page?.slice(page.indexOf("<caption>Öppna priser hos svenska AI-konsulter"), page.indexOf("</table>", page.indexOf("<caption>Öppna priser hos svenska AI-konsulter")));
-    return rows.length === 20 && table.includes('<th scope="col">Pris</th><th scope="col">Vad priset gäller</th>') && /<td>700–1&nbsp;000&nbsp;kr per timme<\/td><td>Konsulttid<\/td>/.test(table) && rows.every(row => page.includes(`href="${row.split(";")[9]}"`)) &&
-      table.match(/<tr><td>/g)?.length === rows.filter(row => !row.startsWith("Uppskattning")).length;
+  ["price levels match everywhere and link to our own offer, not to other suppliers", (() => {
+    const section = (path, id) => { const page = pages.get(path) || ""; const start = page.indexOf(`<section id="${id}">`); return start < 0 ? "" : page.slice(start, page.indexOf("</section>", start)); };
+    const training = section("ai-utbildning/", "priser");
+    const municipal = section("ai-utbildning-kommun/", "halvdag");
+    const consultants = section("valja-ai-konsult/", "pris");
+    return [training, municipal, consultants].every(part => part && part.includes("16&nbsp;500") && !part.includes('href="http')) &&
+      pages.get("ai-workshop/")?.includes("16&nbsp;500") && ["10&nbsp;000", "35&nbsp;000"].every(price => training.includes(price) && pages.get("ai-workshop/").includes(price)) &&
+      ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/#boka"')) &&
+      pages.get("ai-workshop/").includes('id="boka"');
   })()],
   ["municipal summary test matches the raw answers", (() => {
     const page = pages.get("ai-utbildning-kommun/");

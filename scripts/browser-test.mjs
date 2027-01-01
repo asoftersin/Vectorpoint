@@ -387,9 +387,8 @@ try {
       "ai-kundtjanst-test": ["arenden.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
-      "ai-utbildning": ["priser-2027-01.csv"],
       "ai-utbildning-kommun": ["forfragan-ai-utbildning.txt"],
-      "valja-ai-konsult": ["offertforfragan.txt", "konsultpriser-2027-01.csv"]
+      "valja-ai-konsult": ["offertforfragan.txt"]
     };
     if (path === "ai-prototyp") {
       await fallback.locator("#overlamning summary").click();
