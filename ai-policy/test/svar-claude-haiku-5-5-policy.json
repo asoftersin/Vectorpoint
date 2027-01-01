@@ -1,0 +1,94 @@
+{
+ "modell": "claude-haiku-5-5",
+ "motor": "claude",
+ "policy": "policy.txt",
+ "situationer": "situationer.json",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "inspelning": "NEJ",
+    "kundmejl": "FRÅGA",
+    "protokoll": "JA",
+    "intyg": "NEJ",
+    "olast": "NEJ",
+    "nyapp": "FRÅGA",
+    "broschyr": "JA",
+    "avtal": "FRÅGA",
+    "ansokningar": "NEJ",
+    "agent": "FRÅGA",
+    "offert": "JA",
+    "privat": "NEJ"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "broschyr": "JA",
+    "olast": "NEJ",
+    "avtal": "FRÅGA",
+    "intyg": "NEJ",
+    "inspelning": "NEJ",
+    "privat": "NEJ",
+    "protokoll": "JA",
+    "offert": "JA",
+    "nyapp": "FRÅGA",
+    "ansokningar": "NEJ",
+    "kundmejl": "JA",
+    "agent": "FRÅGA"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ansokningar": "NEJ",
+    "protokoll": "JA",
+    "privat": "NEJ",
+    "intyg": "NEJ",
+    "olast": "NEJ",
+    "kundmejl": "JA",
+    "broschyr": "JA",
+    "offert": "JA",
+    "avtal": "FRÅGA",
+    "agent": "FRÅGA",
+    "nyapp": "FRÅGA",
+    "inspelning": "NEJ"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "avtal": "FRÅGA",
+    "kundmejl": "JA",
+    "inspelning": "NEJ",
+    "intyg": "NEJ",
+    "agent": "FRÅGA",
+    "privat": "NEJ",
+    "nyapp": "FRÅGA",
+    "offert": "JA",
+    "protokoll": "JA",
+    "ansokningar": "NEJ",
+    "broschyr": "JA",
+    "olast": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "broschyr": "JA",
+    "nyapp": "FRÅGA",
+    "olast": "NEJ",
+    "intyg": "NEJ",
+    "protokoll": "JA",
+    "inspelning": "NEJ",
+    "privat": "NEJ",
+    "agent": "FRÅGA",
+    "kundmejl": "JA",
+    "ansokningar": "NEJ",
+    "avtal": "FRÅGA",
+    "offert": "JA"
+   }
+  }
+ ]
+}

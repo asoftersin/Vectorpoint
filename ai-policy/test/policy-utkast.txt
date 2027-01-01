@@ -1,0 +1,22 @@
+AI-policy för Exempelbolaget
+
+1. Syfte
+Policyn ska säkerställa att AI används på ett ansvarsfullt, säkert och etiskt sätt i hela företaget.
+
+2. Omfattning
+Policyn gäller alla medarbetare och all användning av AI-verktyg i arbetet.
+
+3. Användning
+AI ska användas där det skapar värde för verksamheten. Medarbetare ska använda sunt förnuft och välja lämpliga verktyg.
+
+4. Dataskydd
+Känslig information ska hanteras varsamt och i enlighet med GDPR. Medarbetare ska vara försiktiga med vilka uppgifter som delas med AI-verktyg.
+
+5. Kvalitet
+Resultat från AI kan innehålla fel och ska granskas i lämplig omfattning.
+
+6. Transparens
+Användningen av AI ska vara öppen och transparent där det är relevant.
+
+7. Ansvar
+Varje medarbetare ansvarar för sin egen användning av AI. Ledningen ansvarar för att policyn följs upp.

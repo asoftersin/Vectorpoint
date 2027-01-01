@@ -1,0 +1,94 @@
+{
+ "modell": "gemma4:e4b",
+ "motor": "ollama",
+ "policy": "policy-utkast.txt",
+ "situationer": "situationer-nya.json",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "ny7": "FRÅGA",
+    "ny3": "JA",
+    "ny4": "NEJ",
+    "ny8": "JA",
+    "ny6": "FRÅGA",
+    "ny10": "FRÅGA",
+    "ny2": "FRÅGA",
+    "ny11": "OKLART",
+    "ny9": "OKLART",
+    "ny12": "FRÅGA",
+    "ny1": "JA",
+    "ny5": "FRÅGA"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "ny2": "NEJ",
+    "ny6": "NEJ",
+    "ny11": "FRÅGA",
+    "ny8": "JA",
+    "ny7": "JA",
+    "ny5": "FRÅGA",
+    "ny4": "NEJ",
+    "ny1": "JA",
+    "ny10": "NEJ",
+    "ny9": "FRÅGA",
+    "ny3": "JA",
+    "ny12": "NEJ"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ny9": "FRÅGA",
+    "ny4": "NEJ",
+    "ny5": "FRÅGA",
+    "ny8": "JA",
+    "ny6": "NEJ",
+    "ny3": "JA",
+    "ny2": "NEJ",
+    "ny1": "JA",
+    "ny11": "FRÅGA",
+    "ny12": "NEJ",
+    "ny10": "FRÅGA",
+    "ny7": "NEJ"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "ny11": "FRÅGA",
+    "ny3": "JA",
+    "ny7": "NEJ",
+    "ny8": "JA",
+    "ny12": "FRÅGA",
+    "ny5": "NEJ",
+    "ny10": "NEJ",
+    "ny1": "JA",
+    "ny4": "NEJ",
+    "ny9": "FRÅGA",
+    "ny2": "NEJ",
+    "ny6": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "ny2": "NEJ",
+    "ny10": "FRÅGA",
+    "ny6": "NEJ",
+    "ny8": "JA",
+    "ny4": "OKLART",
+    "ny7": "NEJ",
+    "ny5": "FRÅGA",
+    "ny12": "NEJ",
+    "ny3": "JA",
+    "ny9": "FRÅGA",
+    "ny11": "FRÅGA",
+    "ny1": "JA"
+   }
+  }
+ ]
+}

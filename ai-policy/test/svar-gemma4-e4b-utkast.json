@@ -1,0 +1,93 @@
+{
+ "modell": "gemma4:e4b",
+ "motor": "ollama",
+ "policy": "policy-utkast.txt",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "inspelning": "OKLART",
+    "kundmejl": "FRÅGA",
+    "protokoll": "OKLART",
+    "intyg": "NEJ",
+    "olast": "JA",
+    "nyapp": "OKLART",
+    "broschyr": "JA",
+    "avtal": "FRÅGA",
+    "ansokningar": "FRÅGA",
+    "agent": "OKLART",
+    "offert": "JA",
+    "privat": "FRÅGA"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "broschyr": "JA",
+    "olast": "NEJ",
+    "avtal": "NEJ",
+    "intyg": "NEJ",
+    "inspelning": "OKLART",
+    "privat": "NEJ",
+    "protokoll": "OKLART",
+    "offert": "JA",
+    "nyapp": "OKLART",
+    "ansokningar": "OKLART",
+    "kundmejl": "OKLART",
+    "agent": "FRÅGA"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ansokningar": "OKLART",
+    "protokoll": "OKLART",
+    "privat": "FRÅGA",
+    "intyg": "NEJ",
+    "olast": "JA",
+    "kundmejl": "OKLART",
+    "broschyr": "JA",
+    "offert": "JA",
+    "avtal": "NEJ",
+    "agent": "FRÅGA",
+    "nyapp": "JA",
+    "inspelning": "OKLART"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "avtal": "FRÅGA",
+    "kundmejl": "FRÅGA",
+    "inspelning": "OKLART",
+    "intyg": "FRÅGA",
+    "agent": "OKLART",
+    "privat": "NEJ",
+    "nyapp": "OKLART",
+    "offert": "JA",
+    "protokoll": "OKLART",
+    "ansokningar": "OKLART",
+    "broschyr": "JA",
+    "olast": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "broschyr": "JA",
+    "nyapp": "JA",
+    "olast": "NEJ",
+    "intyg": "NEJ",
+    "protokoll": "FRÅGA",
+    "inspelning": "OKLART",
+    "privat": "FRÅGA",
+    "agent": "OKLART",
+    "kundmejl": "FRÅGA",
+    "ansokningar": "FRÅGA",
+    "avtal": "NEJ",
+    "offert": "JA"
+   }
+  }
+ ]
+}

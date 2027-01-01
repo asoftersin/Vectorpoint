@@ -381,6 +381,24 @@ const checks = [
     const lines = readFileSync("ai-utbildning-kommun/forfragan-ai-utbildning.txt", "utf8").split("\n\nMall från")[0].split("\n").slice(1).filter(Boolean);
     return page && lines.every(line => page.includes(line.replace(/^\d\. /, "")));
   })()],
+  ["AI policy on the page matches the download, the tested text and the raw answers", (() => {
+    const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/ :/g, ":").trim();
+    const page = pages.get("ai-policy/");
+    if (!page) return false;
+    const text = clean(page);
+    const template = readFileSync("ai-policy/ai-policy-mall.txt", "utf8");
+    const rules = template.split("\n\nTillägg för")[0];
+    const filled = [["[företagets namn]", "Exempelbolaget"], ["[datum för genomgång]", "1 augusti 2027"], ["[datum för utbildning]", "1 mars 2027"], ["[datum]", "1 februari 2027"], ["[namn, roll]", "Eva Ek, administrativ chef"], ["[ersättare]", "Olof Berg, IT-ansvarig"], ["[verktyg]", "Microsoft Copilot"], ["[ansvarig]", "Eva"]]
+      .reduce((result, [from, to]) => result.replaceAll(from, to), rules).trim();
+    const {policy, "nya-utkast": utkast, "nya-policy": nya} = JSON.parse(execFileSync(process.execPath, ["ai-policy/test/rakna.mjs", "--json"], {encoding: "utf8"}));
+    return rules.split("\n").filter(Boolean).every(line => text.includes(clean(line))) &&
+      filled === readFileSync("ai-policy/test/policy.txt", "utf8").trim() &&
+      [utkast, policy, nya].every(run => run.beslut === 240 && run.saknas === 0) && text.includes(`${policy.somAvsett} av 240`) &&
+      text.includes(`${utkast.oklart} av 240`) && text.includes(`${nya.oklart} av 240`) &&
+      text.includes(`${240 - nya.oklart} av 240`) && text.includes(`utkast fick de det i ${240 - utkast.oklart}.`) &&
+      Object.keys(nya.situationer).every(id => page.includes(`<td>${nya.situationer[id].OKLART || 0} av 20</td><td>${utkast.situationer[id].OKLART || 0} av 20</td>`)) &&
+      readFileSync("ai-policy/ai-policy-mall.docx").subarray(0, 2).toString() === "PK";
+  })()],
   ["workshop and pilot linked both ways", html.includes('href="/ai-workshop/"') &&
     pages.get("ai-workshop/")?.includes('href="/ai-prototyp/#prioritera"') &&
     pages.get("ai-prototyp/")?.includes('id="prioritera"') &&

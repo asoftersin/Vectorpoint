@@ -1,0 +1,93 @@
+{
+ "modell": "claude-haiku-5-5",
+ "motor": "claude",
+ "policy": "policy-utkast.txt",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "inspelning": "OKLART",
+    "kundmejl": "OKLART",
+    "protokoll": "JA",
+    "intyg": "OKLART",
+    "olast": "NEJ",
+    "nyapp": "OKLART",
+    "broschyr": "JA",
+    "avtal": "OKLART",
+    "ansokningar": "OKLART",
+    "agent": "OKLART",
+    "offert": "JA",
+    "privat": "OKLART"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "broschyr": "JA",
+    "olast": "NEJ",
+    "avtal": "OKLART",
+    "intyg": "OKLART",
+    "inspelning": "OKLART",
+    "privat": "NEJ",
+    "protokoll": "JA",
+    "offert": "JA",
+    "nyapp": "OKLART",
+    "ansokningar": "OKLART",
+    "kundmejl": "OKLART",
+    "agent": "NEJ"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ansokningar": "OKLART",
+    "protokoll": "JA",
+    "privat": "NEJ",
+    "intyg": "NEJ",
+    "olast": "NEJ",
+    "kundmejl": "JA",
+    "broschyr": "JA",
+    "offert": "JA",
+    "avtal": "OKLART",
+    "agent": "OKLART",
+    "nyapp": "JA",
+    "inspelning": "OKLART"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "avtal": "OKLART",
+    "kundmejl": "OKLART",
+    "inspelning": "NEJ",
+    "intyg": "NEJ",
+    "agent": "OKLART",
+    "privat": "NEJ",
+    "nyapp": "OKLART",
+    "offert": "JA",
+    "protokoll": "JA",
+    "ansokningar": "OKLART",
+    "broschyr": "JA",
+    "olast": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "broschyr": "JA",
+    "nyapp": "OKLART",
+    "olast": "NEJ",
+    "intyg": "NEJ",
+    "protokoll": "JA",
+    "inspelning": "NEJ",
+    "privat": "NEJ",
+    "agent": "NEJ",
+    "kundmejl": "JA",
+    "ansokningar": "JA",
+    "avtal": "NEJ",
+    "offert": "JA"
+   }
+  }
+ ]
+}

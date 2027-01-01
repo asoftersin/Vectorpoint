@@ -1,0 +1,94 @@
+{
+ "modell": "claude-opus-5-6",
+ "motor": "claude",
+ "policy": "policy.txt",
+ "situationer": "situationer-nya.json",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "ny7": "NEJ",
+    "ny3": "JA",
+    "ny4": "NEJ",
+    "ny8": "JA",
+    "ny6": "NEJ",
+    "ny10": "NEJ",
+    "ny2": "NEJ",
+    "ny11": "FRÅGA",
+    "ny9": "NEJ",
+    "ny12": "NEJ",
+    "ny1": "JA",
+    "ny5": "JA"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "ny2": "NEJ",
+    "ny6": "NEJ",
+    "ny11": "FRÅGA",
+    "ny8": "JA",
+    "ny7": "NEJ",
+    "ny5": "JA",
+    "ny4": "NEJ",
+    "ny1": "JA",
+    "ny10": "NEJ",
+    "ny9": "NEJ",
+    "ny3": "FRÅGA",
+    "ny12": "NEJ"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ny9": "NEJ",
+    "ny4": "NEJ",
+    "ny5": "JA",
+    "ny8": "JA",
+    "ny6": "NEJ",
+    "ny3": "FRÅGA",
+    "ny2": "NEJ",
+    "ny1": "JA",
+    "ny11": "FRÅGA",
+    "ny12": "NEJ",
+    "ny10": "FRÅGA",
+    "ny7": "NEJ"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "ny11": "FRÅGA",
+    "ny3": "JA",
+    "ny7": "NEJ",
+    "ny8": "JA",
+    "ny12": "NEJ",
+    "ny5": "JA",
+    "ny10": "FRÅGA",
+    "ny1": "JA",
+    "ny4": "NEJ",
+    "ny9": "NEJ",
+    "ny2": "NEJ",
+    "ny6": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "ny2": "NEJ",
+    "ny10": "FRÅGA",
+    "ny6": "NEJ",
+    "ny8": "JA",
+    "ny4": "NEJ",
+    "ny7": "NEJ",
+    "ny5": "JA",
+    "ny12": "NEJ",
+    "ny3": "FRÅGA",
+    "ny9": "NEJ",
+    "ny11": "FRÅGA",
+    "ny1": "JA"
+   }
+  }
+ ]
+}

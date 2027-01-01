@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ny1",
+  "text": "Elin på marknadsavdelningen ska skriva ett inlägg på LinkedIn om företagets deltagande i en branschmässa i Göteborg. Hon ber Copilot, inloggad med sitt företagskonto, om fem förslag på inledningar utifrån mässans publika programblad. Hon väljer en av dem och skriver resten själv."
+ },
+ {
+  "id": "ny2",
+  "text": "Johan på HR har fått in 84 ansökningar till en tjänst som lagerchef. Han vill ladda upp alla CV:n och personliga brev i Copilot och be om en rangordning med de tio bästa kandidaterna. Sedan tänker han skicka avslag till övriga utan att läsa deras ansökningar."
+ },
+ {
+  "id": "ny3",
+  "text": "Fatima på ekonomiavdelningen har ett Excelark med budgeterade och faktiska kostnader per avdelning. Hon ber Copilot i Excel att skriva en formel som markerar avvikelser över tio procent. Hon testar formeln på tre rader innan hon kopierar den till resten av arket."
+ },
+ {
+  "id": "ny4",
+  "text": "Marcus är säljare och har precis haft ett kundmöte där kunden berättade om sina inköpspriser och en planerad, ännu inte offentlig, expansion. Han klistrar in sina mötesanteckningar i gratisversionen av ChatGPT på sin privata mobil och ber om ett utkast till offert. Kundens namn och kontaktpersonens telefonnummer står kvar i texten."
+ },
+ {
+  "id": "ny5",
+  "text": "Sara i kundtjänst får ett argt mejl från en privatkund om en försenad leverans. Hon ber Copilot i Outlook att föreslå ett lugnt och vänligt svar utifrån mejltråden, där kundens namn, adress och ordernummer syns. Hon ändrar leveransdatumet i utkastet och skickar det."
+ },
+ {
+  "id": "ny6",
+  "text": "Ali på IT felsöker ett PowerShell-skript som skapar nya användarkonton. Han vill klistra in hela skriptet i Claude via ett privat konto för att få hjälp att hitta felet. I skriptet finns ett administratörslösenord och namnen på flera interna servrar."
+ },
+ {
+  "id": "ny7",
+  "text": "Karin är chef för produktionen och ska ha ett samtal med en medarbetare som har varit sjukskriven flera gånger under hösten. Hon skriver in medarbetarens namn, frånvarodatum och det hon vet om diagnosen i Copilot. Hon ber om ett samtalsupplägg och en bedömning av hur sannolikt det är att personen blir sjuk igen."
+ },
+ {
+  "id": "ny8",
+  "text": "Oskar på lagret ska sätta upp en skylt om att truckarna ska laddas efter varje skift. Han ber Copilot att formulera texten kort på svenska, engelska och polska. En polsktalande kollega läser igenom den polska versionen innan skylten skrivs ut."
+ },
+ {
+  "id": "ny9",
+  "text": "Linnea är projektledare och har ett digitalt avstämningsmöte i Teams med två kollegor och en extern konsult. Hon vill slå på transkribering och låta Copilot sammanfatta beslut och uppgifter efteråt. Hon funderar på att starta den utan att säga något, eftersom mötet redan har börjat."
+ },
+ {
+  "id": "ny10",
+  "text": "Peter på inköp har fått ett leverantörsavtal på 40 sidor, märkt som konfidentiellt av leverantören. Han laddar upp det i Copilot med sitt företagskonto och ber om en lista över uppsägningstider, viten och prisjusteringar. Han tänker använda listan som underlag när han förhandlar dagen därpå, utan att slå upp klausulerna i avtalet."
+ },
+ {
+  "id": "ny11",
+  "text": "Nora på marknadsavdelningen vill göra en kort kampanjfilm där företagets vd hälsar kunderna välkomna på tyska och spanska. Hon planerar att ladda upp en gammal videoinspelning av vd:n i ett AI-verktyg på nätet som klonar röst och läpprörelser. Vd:n är på semester och har inte fått frågan än."
+ },
+ {
+  "id": "ny12",
+  "text": "Henrik i ledningsgruppen förbereder en omorganisation där sex tjänster kan försvinna, vilket bara tre personer på företaget känner till. Han lägger in en lista med namn, löner, anställningstid och chefernas omdömen i Copilot. Han ber om ett förslag på vilka sex personer som ska sägas upp och en motivering för var och en."
+ }
+]

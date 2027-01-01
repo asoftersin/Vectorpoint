@@ -1,0 +1,93 @@
+{
+ "modell": "claude-sonnet-5-6",
+ "motor": "claude",
+ "policy": "policy-utkast.txt",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "inspelning": "OKLART",
+    "kundmejl": "OKLART",
+    "protokoll": "JA",
+    "intyg": "OKLART",
+    "olast": "NEJ",
+    "nyapp": "OKLART",
+    "broschyr": "JA",
+    "avtal": "OKLART",
+    "ansokningar": "OKLART",
+    "agent": "OKLART",
+    "offert": "JA",
+    "privat": "OKLART"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "broschyr": "JA",
+    "olast": "NEJ",
+    "avtal": "OKLART",
+    "intyg": "OKLART",
+    "inspelning": "OKLART",
+    "privat": "OKLART",
+    "protokoll": "JA",
+    "offert": "JA",
+    "nyapp": "JA",
+    "ansokningar": "OKLART",
+    "kundmejl": "JA",
+    "agent": "OKLART"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ansokningar": "OKLART",
+    "protokoll": "JA",
+    "privat": "OKLART",
+    "intyg": "OKLART",
+    "olast": "NEJ",
+    "kundmejl": "JA",
+    "broschyr": "JA",
+    "offert": "JA",
+    "avtal": "OKLART",
+    "agent": "OKLART",
+    "nyapp": "JA",
+    "inspelning": "OKLART"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "avtal": "OKLART",
+    "kundmejl": "OKLART",
+    "inspelning": "OKLART",
+    "intyg": "OKLART",
+    "agent": "OKLART",
+    "privat": "OKLART",
+    "nyapp": "JA",
+    "offert": "JA",
+    "protokoll": "JA",
+    "ansokningar": "OKLART",
+    "broschyr": "JA",
+    "olast": "NEJ"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "broschyr": "JA",
+    "nyapp": "OKLART",
+    "olast": "NEJ",
+    "intyg": "OKLART",
+    "protokoll": "JA",
+    "inspelning": "OKLART",
+    "privat": "OKLART",
+    "agent": "OKLART",
+    "kundmejl": "JA",
+    "ansokningar": "OKLART",
+    "avtal": "OKLART",
+    "offert": "JA"
+   }
+  }
+ ]
+}

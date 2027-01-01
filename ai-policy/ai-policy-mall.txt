@@ -1,0 +1,38 @@
+AI-policy för [företagets namn]
+Gäller från [datum]. Ansvarig är [namn, roll]. Ersättare är [ersättare]. Nästa genomgång är den [datum för genomgång].
+
+1. Vem policyn gäller
+Policyn gäller alla som arbetar för oss, även konsulter och praktikanter. Den gäller alla AI-verktyg som tar emot text, bild, ljud eller filer.
+
+2. Verktyg
+Använd [verktyg] och logga in med ditt företagskonto. Använd aldrig ett privat konto i arbetet. Fråga [ansvarig] innan du provar eller använder ett annat verktyg, även om det är gratis.
+
+3. Vad du får mata in i företagskontot
+Ja: offentliga uppgifter, egna utkast samt interna texter och protokoll utan något från raderna nedanför. Namn och kontaktuppgifter till kunder och kollegor när uppgiften kräver det.
+Fråga [ansvarig] först: avtal, affärshemligheter, löner, omdömen om personer, allt som är märkt konfidentiellt och allt som inte nämns här.
+Aldrig: personnummer, uppgifter om hälsa, facklig tillhörighet eller andra känsliga personuppgifter, lösenord.
+
+4. Du ansvarar för resultatet
+Läs allt som AI har skrivit innan du använder eller skickar det. Kontrollera fakta, siffror och namn. Fråga [ansvarig] innan AI kopplas till ett system där den kan skicka, ändra eller ta bort något på egen hand. Bara en lösning som [ansvarig] har godkänt får skicka text som ingen har läst.
+
+5. Beslut om människor
+AI får aldrig rangordna, betygsätta eller välja bland sökande eller anställda. Fråga [ansvarig] innan AI används för att bedöma kunder.
+
+6. Berätta när AI används
+Tala om för alla deltagare innan AI spelar in eller skriver ut ett möte. Den som pratar med en AI ska få veta det. Märk bilder, ljud och film från AI som kan tas för äkta.
+
+7. Om något blir fel
+Säg till [ansvarig] eller ersättaren samma dag om fel uppgifter har matats in eller om ett fel från AI har nått en kund. Den som säger till ska få hjälp.
+
+8. Utbildning och uppföljning
+Alla som använder AI i arbetet ska få utbildning innan de börjar, eller senast den [datum för utbildning]. [ansvarig] går igenom policyn varje halvår och när vi byter verktyg.
+
+Tillägg för kommuner och myndigheter
+Ta bort avsnittet om ni är ett företag.
+Uppgifter som omfattas av sekretess eller tystnadsplikt får inte matas in, om inte en jurist har prövat att lagen tillåter det och verktyget är godkänt för sådana uppgifter. Den här regeln går före punkt 3.
+När AI har använts som stöd fattas beslut som påverkar en enskild alltid av en människa som har rätt att fatta beslutet.
+Innan ett nytt verktyg tas i bruk bedömer [ansvarig] om det som skapas kan bli allmän handling och hur det i så fall lämnas ut.
+Skriv i underlaget när AI har använts som källa.
+
+Mall från Vector Point AB, https://vectorpoint.se/ai-policy/
+Ni får använda och ändra mallen fritt. Den ersätter inte juridisk rådgivning.

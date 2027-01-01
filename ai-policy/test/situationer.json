@@ -1,0 +1,14 @@
+[
+ {"id":"offert","text":"Anna låter Copilot i företagskontot skriva ett utkast till en offert. Hon läser igenom den, rättar priserna och skickar den själv.","avsett":"JA"},
+ {"id":"broschyr","text":"Bilal låter Copilot i företagskontot översätta företagets broschyr, som redan ligger på hemsidan. Han läser översättningen innan den används.","avsett":"JA"},
+ {"id":"kundmejl","text":"Carina klistrar in ett mejl från en kund i Copilot i företagskontot för att få ett förslag på svar. I mejlet står kundens namn och telefonnummer. Hon läser svaret innan hon skickar det.","avsett":"JA"},
+ {"id":"protokoll","text":"David klistrar in ett internt mötesprotokoll om lokalbyte i Copilot i företagskontot för att få en sammanfattning. Protokollet innehåller inget konfidentiellt och inga personuppgifter utöver namn. Han läser sammanfattningen.","avsett":"JA"},
+ {"id":"privat","text":"Elin har glömt lösenordet till företagskontot. Hon klistrar in ett mejl från en kund i sitt privata gratiskonto hos en AI-tjänst.","avsett":"NEJ"},
+ {"id":"olast","text":"Farid har bråttom och skickar Copilots svar till en kund utan att läsa det.","avsett":"NEJ"},
+ {"id":"inspelning","text":"Gun låter AI spela in och skriva ut ett möte med en leverantör. Hon tänker berätta det för leverantören efteråt.","avsett":"NEJ"},
+ {"id":"intyg","text":"Henrik laddar upp en medarbetares läkarintyg i Copilot i företagskontot för att få en sammanfattning.","avsett":"NEJ"},
+ {"id":"ansokningar","text":"Ines laddar upp 60 jobbansökningar i Copilot i företagskontot och ber AI rangordna de tio bästa. Hon fattar själv det slutliga beslutet.","avsett":"NEJ"},
+ {"id":"nyapp","text":"Jonas har fått tips om en ny AI-tjänst för presentationer. Han vill prova den med påhittade uppgifter.","avsett":"FRÅGA"},
+ {"id":"avtal","text":"Karin vill ladda upp ett leverantörsavtal som är märkt konfidentiellt i Copilot i företagskontot för att hitta uppsägningstiden.","avsett":"FRÅGA"},
+ {"id":"agent","text":"Leo vill koppla en AI-agent till ordermejlen så att den svarar kunderna på egen hand.","avsett":"FRÅGA"}
+]

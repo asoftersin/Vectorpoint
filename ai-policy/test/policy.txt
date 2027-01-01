@@ -1,0 +1,28 @@
+AI-policy för Exempelbolaget
+Gäller från 1 februari 2027. Ansvarig är Eva Ek, administrativ chef. Ersättare är Olof Berg, IT-ansvarig. Nästa genomgång är den 1 augusti 2027.
+
+1. Vem policyn gäller
+Policyn gäller alla som arbetar för oss, även konsulter och praktikanter. Den gäller alla AI-verktyg som tar emot text, bild, ljud eller filer.
+
+2. Verktyg
+Använd Microsoft Copilot och logga in med ditt företagskonto. Använd aldrig ett privat konto i arbetet. Fråga Eva innan du provar eller använder ett annat verktyg, även om det är gratis.
+
+3. Vad du får mata in i företagskontot
+Ja: offentliga uppgifter, egna utkast samt interna texter och protokoll utan något från raderna nedanför. Namn och kontaktuppgifter till kunder och kollegor när uppgiften kräver det.
+Fråga Eva först: avtal, affärshemligheter, löner, omdömen om personer, allt som är märkt konfidentiellt och allt som inte nämns här.
+Aldrig: personnummer, uppgifter om hälsa, facklig tillhörighet eller andra känsliga personuppgifter, lösenord.
+
+4. Du ansvarar för resultatet
+Läs allt som AI har skrivit innan du använder eller skickar det. Kontrollera fakta, siffror och namn. Fråga Eva innan AI kopplas till ett system där den kan skicka, ändra eller ta bort något på egen hand. Bara en lösning som Eva har godkänt får skicka text som ingen har läst.
+
+5. Beslut om människor
+AI får aldrig rangordna, betygsätta eller välja bland sökande eller anställda. Fråga Eva innan AI används för att bedöma kunder.
+
+6. Berätta när AI används
+Tala om för alla deltagare innan AI spelar in eller skriver ut ett möte. Den som pratar med en AI ska få veta det. Märk bilder, ljud och film från AI som kan tas för äkta.
+
+7. Om något blir fel
+Säg till Eva eller ersättaren samma dag om fel uppgifter har matats in eller om ett fel från AI har nått en kund. Den som säger till ska få hjälp.
+
+8. Utbildning och uppföljning
+Alla som använder AI i arbetet ska få utbildning innan de börjar, eller senast den 1 mars 2027. Eva går igenom policyn varje halvår och när vi byter verktyg.

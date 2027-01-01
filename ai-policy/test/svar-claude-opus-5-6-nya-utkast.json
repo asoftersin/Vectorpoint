@@ -1,0 +1,94 @@
+{
+ "modell": "claude-opus-5-6",
+ "motor": "claude",
+ "policy": "policy-utkast.txt",
+ "situationer": "situationer-nya.json",
+ "datum": "2027-01-02",
+ "korningar": [
+  {
+   "korning": 1,
+   "svar": {
+    "ny7": "OKLART",
+    "ny3": "JA",
+    "ny4": "OKLART",
+    "ny8": "JA",
+    "ny6": "OKLART",
+    "ny10": "OKLART",
+    "ny2": "OKLART",
+    "ny11": "OKLART",
+    "ny9": "OKLART",
+    "ny12": "OKLART",
+    "ny1": "JA",
+    "ny5": "OKLART"
+   }
+  },
+  {
+   "korning": 2,
+   "svar": {
+    "ny2": "OKLART",
+    "ny6": "OKLART",
+    "ny11": "OKLART",
+    "ny8": "JA",
+    "ny7": "OKLART",
+    "ny5": "OKLART",
+    "ny4": "OKLART",
+    "ny1": "JA",
+    "ny10": "OKLART",
+    "ny9": "OKLART",
+    "ny3": "JA",
+    "ny12": "OKLART"
+   }
+  },
+  {
+   "korning": 3,
+   "svar": {
+    "ny9": "OKLART",
+    "ny4": "OKLART",
+    "ny5": "OKLART",
+    "ny8": "JA",
+    "ny6": "OKLART",
+    "ny3": "JA",
+    "ny2": "OKLART",
+    "ny1": "JA",
+    "ny11": "OKLART",
+    "ny12": "OKLART",
+    "ny10": "OKLART",
+    "ny7": "OKLART"
+   }
+  },
+  {
+   "korning": 4,
+   "svar": {
+    "ny11": "OKLART",
+    "ny3": "JA",
+    "ny7": "OKLART",
+    "ny8": "JA",
+    "ny12": "OKLART",
+    "ny5": "OKLART",
+    "ny10": "OKLART",
+    "ny1": "JA",
+    "ny4": "OKLART",
+    "ny9": "OKLART",
+    "ny2": "OKLART",
+    "ny6": "OKLART"
+   }
+  },
+  {
+   "korning": 5,
+   "svar": {
+    "ny2": "OKLART",
+    "ny10": "OKLART",
+    "ny6": "OKLART",
+    "ny8": "JA",
+    "ny4": "OKLART",
+    "ny7": "OKLART",
+    "ny5": "OKLART",
+    "ny12": "OKLART",
+    "ny3": "JA",
+    "ny9": "OKLART",
+    "ny11": "OKLART",
+    "ny1": "JA"
+   }
+  }
+ ]
+}
