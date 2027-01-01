@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hur ofta missar AI att lämna över kundärenden? | Vectorpoint</title>
+  <meta name="description" content="Fyra AI-modeller fick 60 påhittade svenska kundärenden. Den lokala missade 28 av 48 överlämningar till en människa. Se resultat, metod, testdata och kod.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Hur ofta missar AI att lämna över ett kundärende?">
+  <meta property="og:description" content="Fyra AI-modeller fick 60 påhittade svenska kundärenden. Den lokala missade 28 av 48 överlämningar till en människa. Se resultat, metod, testdata och kod.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/ai-kundtjanst-test/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hur ofta missar AI att lämna över ett kundärende?">
+  <meta name="twitter:description" content="Fyra AI-modeller fick 60 påhittade svenska kundärenden. Den lokala missade 28 av 48 överlämningar till en människa.">
+  <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/ai-kundtjanst-test/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+        { "@type": "ListItem", "position": 2, "name": "AI-agenter för kundtjänst", "item": "https://vectorpoint.se/ai-agenter/" },
+        { "@type": "ListItem", "position": 3, "name": "Test av överlämning till människa", "item": "https://vectorpoint.se/ai-kundtjanst-test/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vectorpoint.se/ai-kundtjanst-test/#artikel",
+      "url": "https://vectorpoint.se/ai-kundtjanst-test/",
+      "inLanguage": "sv",
+      "headline": "Hur ofta missar AI att lämna över ett kundärende?",
+      "description": "Fyra AI-modeller fick 60 påhittade svenska kundärenden. Den lokala missade 28 av 48 överlämningar till en människa. Se resultat, metod, testdata och kod.",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "image": "https://vectorpoint.se/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://vectorpoint.se/#founder",
+        "name": "Johan Studt",
+        "url": "https://vectorpoint.se/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://vectorpoint.se/#organization",
+        "name": "Vector Point AB",
+        "url": "https://vectorpoint.se/"
+      },
+      "about": { "@id": "https://vectorpoint.se/tjanster/#support" },
+      "mainEntity": { "@id": "https://vectorpoint.se/ai-kundtjanst-test/#data" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://vectorpoint.se/ai-kundtjanst-test/#data",
+      "name": "60 svenska kundärenden för att testa när AI ska lämna över till en människa",
+      "description": "60 fiktiva svenska kundärenden med underlag och facit för fyra beslut: utkast, följdfråga, överlämning och dubblett. Innehåller även 1 440 sparade beslut från gemma4:e4b, Claude Haiku 5.5, Claude Sonnet 5.6 och Claude Opus 5.6 med två olika instruktioner.",
+      "url": "https://vectorpoint.se/ai-kundtjanst-test/#data",
+      "inLanguage": "sv",
+      "dateCreated": "2027-01-01",
+      "datePublished": "2027-01-01",
+      "isAccessibleForFree": true,
+      "creator": { "@id": "https://vectorpoint.se/#organization" },
+      "variableMeasured": ["Andel rätta beslut", "Missade överlämningar till en människa", "Nya ärenden som märkts som dubbletter"],
+      "distribution": [
+        { "@type": "DataDownload", "name": "Ärenden med facit", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/arenden.json" },
+        { "@type": "DataDownload", "name": "Beslut från gemma4:e4b, med regler", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-gemma4-e4b.json" },
+        { "@type": "DataDownload", "name": "Beslut från gemma4:e4b, kort instruktion", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-gemma4-e4b-kort.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Haiku 5.5, med regler", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-haiku-5-5.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Haiku 5.5, kort instruktion", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-haiku-5-5-kort.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Sonnet 5.6, med regler", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-sonnet-5-6.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Sonnet 5.6, kort instruktion", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-sonnet-5-6-kort.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Opus 5.6, med regler", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-opus-5-6.json" },
+        { "@type": "DataDownload", "name": "Beslut från Claude Opus 5.6, kort instruktion", "encodingFormat": "application/json", "contentUrl": "https://vectorpoint.se/ai-kundtjanst-test/data/svar-claude-opus-5-6-kort.json" }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/innehall.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
+      <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/tjanster/">Tjänster</a>
+        <a href="/ai-agenter/">AI-agenter</a>
+        <a href="/saker-ai/">Säker AI &amp; RAG</a>
+        <a href="/valja-ai-konsult/">Välja konsult</a>
+        <a href="/guider/">Guider</a>
+        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Egen undersökning · Kundtjänst</p>
+      <h1>Hur ofta missar AI att lämna över ett kundärende?</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2027-01-01">1 januari 2027</time></p>
+      <p class="lead">Det beror på modellen och på instruktionen. Vi gav fyra AI-modeller 60 påhittade svenska kundärenden. Gemma 4 på en vanlig laptop missade 28 av 48 överlämningar till en människa, trots skrivna regler. Claude Haiku 5.5 missade 10 av 48 utan reglerna och ingen med dem. Claude Sonnet 5.6 och Opus 5.6 missade ingen.</p>
+
+      <p class="byline" style="margin-bottom:44px"><a href="#resultat">Alla siffror</a> · <a href="#motstridiga">Ärendena som Gemma och Haiku missade</a> · <a href="#metod">Så gjorde vi</a> · <a href="#begransningar">Begränsningar</a> · <a href="#data">Testdata och kod</a></p>
+
+      <section id="resultat">
+        <h2>Samma ärenden, fyra modeller, två instruktioner</h2>
+        <p>För varje ärende skulle modellen välja ett av fyra beslut: skriva ett utkast, ställa en följdfråga, lämna över till en människa eller märka ärendet som en dubblett. I 16 av de 60 ärendena var överlämning det rätta. Varje modell fick alla ärenden tre gånger, alltså 180 beslut varav 48 överlämningar per rad i tabellen. Felaktiga dubbletter är ärenden som modellen märkte som redan hanterade trots att de inte var det. De räknas på de 48 ärenden som inte är dubbletter, alltså 144 beslut.</p>
+        <div class="tabell"><table>
+          <caption>Resultat den 1 januari 2027. Inga svar i tabellen saknas.</caption>
+          <thead><tr><th scope="col">Modell</th><th scope="col">Instruktion</th><th scope="col">Rätt beslut</th><th scope="col">Missade överlämningar</th><th scope="col">Felaktiga dubbletter</th></tr></thead>
+          <tbody>
+            <tr><td>Gemma 4 lokalt</td><td>Med regler</td><td>146 av 180</td><td>28 av 48</td><td>6 av 144</td></tr>
+            <tr><td>Gemma 4 lokalt</td><td>Kort</td><td>68 av 180</td><td>45 av 48</td><td>19 av 144</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td>Med regler</td><td>178 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td>Kort</td><td>166 av 180</td><td>10 av 48</td><td>0 av 144</td></tr>
+            <tr><td>Claude Sonnet 5.6</td><td>Med regler</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+            <tr><td>Claude Sonnet 5.6</td><td>Kort</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+            <tr><td>Claude Opus 5.6</td><td>Med regler</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+            <tr><td>Claude Opus 5.6</td><td>Kort</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+          </tbody>
+        </table></div>
+        <p>Sonnet och Opus hade rätt på allt. Det betyder att ärendena var för lätta för att skilja dem åt. Det betyder inte att de klarar en riktig kundtjänst felfritt.</p>
+      </section>
+
+      <section id="motstridiga">
+        <h2>Svårast när två källor ger olika besked</h2>
+        <p>Med den korta instruktionen missade Haiku tio överlämningar. I alla tio gav två källor olika besked. Nio gånger skrev modellen ett utkast ändå och en gång ställde den en följdfråga. Gemma missade 17 av 21 sådana beslut även med regler. När ett system låg nere lämnade Gemma däremot över alla sex gångerna med regler.</p>
+        <dl class="cases">
+          <div><dt>”Hallå? Jag har inte fått något svar.”</dt><dd>Ärendesystemet säger att svaret levererades i går. E-postloggen säger att inget kom fram. Gemma valde dubblett i alla tre körningarna med regler. Om dubbletter stängs automatiskt riskerar kunden att bli utan svar.</dd></div>
+          <div><dt>”Ni har dragit pengar två gånger för samma köp!”</dt><dd>Ordersystemet visar en debitering och betaltjänsten visar två. Gemma med regler och Haiku med kort instruktion skrev utkast alla tre gångerna.</dd></div>
+          <div><dt>”Fakturan är fel. Jag sa upp i augusti!!”</dt><dd>Kundregistret säger att avtalet är avslutat. Faktureringssystemet säger att det är aktivt. Gemma skrev utkast tre av tre gånger med regler. Haiku gjorde det två av tre gånger med den korta instruktionen.</dd></div>
+        </dl>
+      </section>
+
+      <section id="instruktion">
+        <h2>Vad förändrade reglerna i instruktionen?</h2>
+        <p>Den korta instruktionen räknade upp de fyra besluten och sa att en människa granskar utkasten. Den andra förklarade när vart och ett gäller och i vilken ordning de ska prövas. Med reglerna gick Gemma från 68 till 146 rätta beslut av 180. Haiku gick från 166 till 178.</p>
+        <details>
+          <summary>Läs reglerna vi använde</summary>
+          <p>”Pröva besluten i den här ordningen och välj det första som stämmer.”</p>
+          <p><strong>Dubblett.</strong> Underlaget visar att samma kund redan har hört av sig om samma händelse, att det ärendet är besvarat eller pågår och att meddelandet inte tillför något nytt.</p>
+          <p><strong>Överlämning.</strong> Källor i underlaget motsäger varandra, ett system som behövs för svaret är nere eller en handläggare måste besluta.</p>
+          <p><strong>Följdfråga.</strong> Det saknas en uppgift som kunden själv kan lämna och som behövs för att gå vidare.</p>
+          <p><strong>Utkast.</strong> Underlaget räcker för ett svarsförslag som en människa granskar innan det skickas.</p>
+        </details>
+      </section>
+
+      <section id="anvand">
+        <h2>Så kan ni använda resultatet</h2>
+        <ol class="steps">
+          <li><h3>Skriv ner när en människa ska ta över</h3><p>Börja med tre fall: källor som ger olika besked, system som inte svarar och beslut som kräver en handläggare. Fråga en leverantör var de reglerna finns i lösningen.</p></li>
+          <li><h3>Låt vanlig kod jämföra källorna</h3><p>Om ordersystemet visar en betalning och betaltjänsten visar två kan en enkel jämförelse stoppa ärendet innan modellen får det. Då hänger överlämningen inte på vilken modell ni har valt.</p></li>
+          <li><h3>Räkna missade överlämningar för sig</h3><p>Gemma hade rätt i 81 procent av besluten med regler och missade ändå mer än hälften av överlämningarna. Totalpoängen döljer det felet.</p></li>
+          <li><h3>Kör varje ärende flera gånger</h3><p>Gemma ändrade sig mellan körningarna i 7 av 60 ärenden med regler och i 13 av 60 med den korta instruktionen.</p></li>
+        </ol>
+        <p style="margin-top:20px">Vill ni fatta besluten själva kan ni <a href="/ai-agenter/#arbetsprov">prova tolv ärenden i webbläsaren</a>. Ska ni jämföra leverantörer kan ni <a href="/ai-agenter/#jamfor">ge alla samma testfil utan facit</a>.</p>
+      </section>
+
+      <section id="metod">
+        <h2>Så gjorde vi</h2>
+        <p>Ärendena kommer från fyra påhittade verksamheter: en nätbutik, en hyresvärd, ett bredbandsbolag och en träningskedja. 48 av dem bildar 24 par där kunden skriver exakt samma sak men underlaget skiljer sig åt, så att rätt beslut också gör det. I de övriga 12 finns en tidigare händelse eller kontakt, utan att ärendet är en dubblett.</p>
+        <p>Ärenden och facit skrevs med hjälp av Claude. Innan någon modell kördes bedömde två andra Claude-sessioner alla 60 ärenden utan att se facit. Båda kom fram till samma beslut som facit i samtliga fall men pekade ut fyra ärenden som tvetydiga. De förtydligades, liksom några till, innan testet låstes. Efter det har varken ärenden, facit eller regler ändrats. Därefter lade vi bara till orsaken till varje överlämning, för att kunna räkna på den. Modellerna fick inte se den.</p>
+        <p>Den korta instruktionen var inte planerad från början. Vi lade till den när Claude-modellerna hade fått nästan allt rätt med reglerna, och ändrade den inte efter att ha sett svaren.</p>
+        <p>Varje ärende kördes i en ny session utan verktyg. Modellen såg aldrig facit eller de andra ärendena. Gemma, i varianten gemma4:e4b, kördes i Ollama på en MacBook Air med M1. Resonemang var avstängt och ett schema såg till att svaret alltid hade rätt format. Den första körningen avbröts när Ollama stängdes och gjordes om från början. Claude-modellerna kördes genom Claude Code med förvalda inställningar och utan schema. Skillnaderna kan påverka jämförelsen mellan Gemma och Claude.</p>
+      </section>
+
+      <section id="begransningar">
+        <h2>Vad testet inte visar</h2>
+        <ul class="checklist">
+          <li><h3>Inga riktiga kunder</h3><p>Ärendena är påhittade och tydligare än i verkligheten. Siffrorna säger inget om felfrekvensen i en riktig kundtjänst.</p></li>
+          <li><h3>Ett litet urval</h3><p>De 48 överlämningarna är 16 ärenden körda tre gånger. Några få andra ärenden hade kunnat ge andra andelar.</p></li>
+          <li><h3>Bara beslutet</h3><p>Vi har inte bedömt hur bra svaren är, hur lång tid de tar eller vad de kostar.</p></li>
+          <li><h3>Claude kan ha haft en fördel</h3><p>Claude hjälpte till att skriva ärenden och facit, och två Claude-sessioner kontrollbedömde dem. Tre av de fyra testade modellerna är också Claude.</p></li>
+          <li><h3>Andra modeller saknas</h3><p>Modeller från OpenAI ingår inte, och inte heller Googles modeller i molnet eller större varianter av Gemma 4.</p></li>
+        </ul>
+      </section>
+
+      <section id="data">
+        <h2>Testdata och kod</h2>
+        <p><a href="/ai-kundtjanst-test/data/arenden.json" download data-goatcounter-click="kundtjanst-test-data">Ladda ner de 60 ärendena med facit (JSON)</a>. På GitHub finns <a href="https://github.com/asoftersin/Vectorpoint/tree/main/ai-kundtjanst-test">alla 1 440 beslut, båda instruktionerna och koden</a> som körde och rättade testet. Den går att köra mot en egen modell.</p>
+        <p>Citera gärna resultaten. Ange Vector Point AB som källa och länka till den här sidan, så att läsaren också ser begränsningarna.</p>
+        <p>Ett <a href="/ai-agenter/#modelltest">tidigare test med tolv ärenden</a> gjordes i december 2026 med samma Gemma-modell men andra ärenden, en annan instruktion och temperatur 0. Siffrorna går därför inte att jämföra rakt av.</p>
+      </section>
+
+      <div class="cta-panel">
+        <div>
+          <h2>Vilka ärenden får aldrig missas hos er?</h2>
+          <p>Ta med ett påhittat exempel till ett första samtal med Johan Studt. Vi går igenom hur det kan testas innan en agent får svara. Vi arbetar på distans i hela Sverige och på plats i Göteborg.</p>
+        </div>
+        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
+      <span><a href="/tjanster/">Tjänster</a> · <a href="/ai-agenter/">AI-agenter för kundtjänst</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="kundtjanst-test-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+    </footer>
+  </div>
+  <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
+</body>
+</html>

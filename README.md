@@ -10,6 +10,7 @@ Använd [arbetsbladet för kartläggning](ai-konsult-goteborg/arbetsblad.txt) f�
 
 ## Svenska arbetsprov och verktyg
 
+- [Hur ofta missar AI att lämna över ett kundärende?](https://vectorpoint.se/ai-kundtjanst-test/) Fyra modeller bedömde 60 påhittade svenska kundärenden. [Testdata, alla beslut och kod](ai-kundtjanst-test/README.md).
 - [Testa en supportagent](ai-agenter/test/README.md) med tolv fiktiva kundärenden, facit och ett lokalt testprogram i Node.js. [Prova i webbläsaren](https://vectorpoint.se/ai-agenter/#arbetsprov).
 - [Granska en lokal körning av Gemma 4](https://vectorpoint.se/ai-agenter/#modelltest) på svenska supportärenden. [Sparade beslut](ai-agenter/test/gemma-svar.json) och [körbar kod](ai-agenter/test/kor-lokalt.mjs).
 - [Jämför tre möjliga AI-projekt](https://vectorpoint.se/ai-prototyp/#kalkyl) med granskning och efterarbete inräknat. [Källkod för kalkylen](ai-prototyp/jamfor.js).

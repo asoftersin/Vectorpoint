@@ -178,6 +178,19 @@ const checks = [
       ["butik.mjs", "skriptade.mjs", "agent.mjs", "korningar.json", "README.md"].every(f => existsSync(`ai-testning/test/${f}`)) &&
       existsSync("ai-testning/kubernetes/agent-i-pull-request.yaml");
   })()],
+  ["support study figures match the saved decisions", (() => {
+    const page = pages.get("ai-kundtjanst-test/");
+    const names = {"gemma4:e4b": "Gemma 4 lokalt", "claude-haiku-5-5": "Claude Haiku 5.5",
+      "claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6"};
+    const cell = ([part, whole]) => `<td>${part} av ${whole}</td>`;
+    const results = JSON.parse(execFileSync(process.execPath, ["ai-kundtjanst-test/rakna.mjs", "--json"], {encoding: "utf8"}));
+    const readme = readFileSync("ai-kundtjanst-test/README.md", "utf8");
+    return results.length === 8 && results.every(r => r.bortfall === 0 && r.korningar === 3 &&
+      page.includes(`<tr><td>${names[r.modell]}</td><td>${r.instruktion === "instruktion.txt" ? "Med regler" : "Kort"}</td>` +
+        cell(r.ratt) + cell(r.missadOverlamning) + cell(r.falskDubblett) + "</tr>") &&
+      readme.includes(`| ${r.modell} | ${r.instruktion === "instruktion.txt" ? "med regler" : "kort"} | ` +
+        [r.ratt, r.missadOverlamning, r.falskDubblett].map(v => v.join("/")).join(" | ") + " |"));
+  })()],
   ["IndexNow key file matches the script", (() => {
     const key = indexnow.match(/const key = "([0-9a-f]{32})"/)?.[1];
     return key && existsSync(`${key}.txt`) && readFileSync(`${key}.txt`, "utf8").trim() === key;

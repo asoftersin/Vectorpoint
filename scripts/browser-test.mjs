@@ -11,6 +11,12 @@ const check = (condition, message) => {
   assert.ok(condition, message);
   checks++;
 };
+// Headless Chrome sometimes drops a download that follows a click, so click again before failing.
+const download = async (page, link, attempts = 4) => {
+  const event = page.waitForEvent("download", { timeout: 5000 });
+  const [file] = await Promise.all([event.catch((error) => { if (attempts <= 1) throw error; }), link.click()]);
+  return file || download(page, link, attempts - 1);
+};
 
 try {
   const url = await new Promise((resolve, reject) => {
@@ -357,11 +363,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test"].includes(path))
       check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
@@ -378,6 +384,7 @@ try {
     const resources = {
       "ledning": ["pilotbeslut.txt"],
       "ai-agenter": ["leverantorstest.csv", "testfall.json", "testprotokoll.csv", "gemma-svar.json"],
+      "ai-kundtjanst-test": ["arenden.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
       "valja-ai-konsult": ["offertforfragan.txt"]
@@ -406,16 +413,12 @@ try {
       await fallback.setViewportSize({width: 320, height: 900});
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         "Open report fits narrow screens");
-      const file = fallback.waitForEvent("download");
-      await report.locator("a[download]").click();
-      const csv = await file;
+      const csv = await download(fallback, report.locator("a[download]"));
       check(!await csv.failure() && csv.suggestedFilename() === "resultat.csv", "Report data downloads without JS");
     }
     for (const name of resources[path] || []) {
-      const file = fallback.waitForEvent("download");
-      await fallback.locator('a[download][href$="' + name + '"]').click();
-      const download = await file;
-      check(!await download.failure() && download.suggestedFilename() === name, path + ": downloads " + name + " without JS");
+      const file = await download(fallback, fallback.locator('a[download][href$="' + name + '"]'));
+      check(!await file.failure() && file.suggestedFilename() === name, path + ": downloads " + name + " without JS");
     }
     check(await fallback.locator(".lab:visible").count() === 0, path + ": no inactive controls without JS");
   }
