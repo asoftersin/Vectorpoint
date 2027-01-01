@@ -84,6 +84,34 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
+                "@id": "https://vectorpoint.se/ai-konsult-goteborg/#service",
+                "url": "https://vectorpoint.se/tjanster/#goteborg",
+                "name": "AI-konsult i Göteborg",
+                "description": "Johan Studt kartlägger manuellt arbete på plats hos er i Göteborg och bygger automatisering i era befintliga system.",
+                "areaServed": "Göteborg",
+                "provider": {
+                  "@id": "https://vectorpoint.se/#organization"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "@id": "https://vectorpoint.se/ledning/#tjanst",
+                "url": "https://vectorpoint.se/tjanster/#forsta-projekt",
+                "name": "Val och utveckling av ett första AI-projekt",
+                "description": "Vi jämför tre arbetsuppgifter, bygger en avgränsad pilot till fast pris och mäter tidsvinsten efter granskning.",
+                "areaServed": "Sverige",
+                "provider": {
+                  "@id": "https://vectorpoint.se/#organization"
+                }
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
                 "@id": "https://vectorpoint.se/tjanster/#saker-ai",
                 "url": "https://vectorpoint.se/tjanster/#saker-ai",
                 "provider": { "@id": "https://vectorpoint.se/#organization" },
@@ -110,8 +138,9 @@
                 "@id": "https://vectorpoint.se/tjanster/#rag",
                 "url": "https://vectorpoint.se/tjanster/#rag",
                 "provider": { "@id": "https://vectorpoint.se/#organization" },
-                "name": "RAG, kunskapssök och flöden på egen data",
-                "description": "Sök och svar i interna dokument med källhänvisning, automatiserade rapporter och API-integrationer."
+                "name": "Intern AI-sökning i SharePoint och Microsoft 365",
+                "sameAs": "https://my.ai.se/tjanster/intern-ai-sokning-i-sharepoint-och-microsoft-365",
+                "description": "En intern söktjänst visar källor i SharePoint och tar hänsyn till varje användares läsrättigheter. Vi testar samma fråga med två olika konton."
               }
             },
             {
@@ -123,7 +152,7 @@
                 "sameAs": "https://my.ai.se/tjanster/ai-prototyp-till-fast-pris-for-foretag-i-sverige",
                 "provider": { "@id": "https://vectorpoint.se/#organization" },
                 "name": "Avgränsad AI-prototyp till fast pris",
-                "description": "Fast pris och avgränsad omfattning på er egen data före beslut om fortsatt utveckling."
+                "description": "Vi avtalar omfattning och fast pris före start. Kunden äger koden, testerna och dokumentationen och kan själv köra överlämningsprovet."
               }
             }
           ]
@@ -257,7 +286,7 @@
         <div class="hero__main">
           <p class="hero__eyebrow">Johan Studt · AI-konsult<span class="hero__eyebrow-more"> · 12+ år i mjukvaruutveckling och QA</span></p>
           <h1 class="hero__title" data-reveal><span class="hero__line">AI som fungerar i drift.</span> <span class="hero__line">Inte bara i en demo.</span></h1>
-          <p class="hero__lead" data-reveal>Vector Point AB bygger AI-agenter för support, sökning i interna dokument och säkra AI-miljöer för företag i hela Sverige.<span class="hero__lead-more"><br>Vi enas om vad som ska bli bättre innan vi bygger, och mäter det efteråt.</span></p>
+          <p class="hero__lead" data-reveal>Vector Point AB hjälper företag i hela Sverige att <a href="/ledning/">välja och bygga sitt första AI-projekt</a>.<span class="hero__lead-more"><br>Vi bygger AI-agenter för kundtjänst och intern sökning i SharePoint. Ni äger koden.</span></p>
           <form class="prompt" id="heroAsk" action="https://cal.com/johan-studt/15min" method="get" target="_blank" rel="noreferrer" data-reveal>
             <label class="prompt__label" for="heroAskInput"><span class="prompt__dot" aria-hidden="true"></span>Vad ska AI lösa hos er?</label>
             <div class="prompt__box">
@@ -317,7 +346,7 @@
       <div class="section__head">
         <p class="eyebrow" data-reveal>UPPDRAG</p>
         <h2 data-reveal="blur">Tre problem vi ofta löser.</h2>
-        <p class="section__sub" data-reveal>Anlita oss som <a href="/ai-konsult-goteborg/">AI-konsult i Göteborg</a>. Vi arbetar på plats i Göteborg och Kungsbacka och <a href="/tjanster/#distans">på distans i hela Sverige</a>. Se <a href="/tjanster/">alla tjänster</a> eller läs <a href="/valja-ai-konsult/">hur ni väljer AI-konsult</a>.</p>
+        <p class="section__sub" data-reveal>Som <a href="/ai-konsult-goteborg/">AI-konsult i Göteborg</a> kartlägger Johan manuellt arbete <a href="/ai-konsult-goteborg/#forsta-besoket">på plats hos er</a> i Göteborg eller Kungsbacka. Vi arbetar också <a href="/tjanster/#distans">på distans i hela Sverige</a>. Se exempel på <a href="/tjanster/#rapportering">automatiserad rapportering</a>, <a href="/tjanster/">alla tjänster</a> eller läs <a href="/valja-ai-konsult/">hur ni väljer AI-konsult</a>.</p>
       </div>
       <div class="grid grid--3">
         <article class="card" data-reveal="scale">
@@ -334,13 +363,13 @@
         </article>
         <article class="card" data-reveal="scale">
           <span class="card__num">03</span>
-          <h3>RAG, kunskap och flöden på er egen data</h3>
-          <p><a href="/saker-ai/">Intern AI-sökning i SharePoint</a> med källhänvisningar och olika läsbehörigheter, <a href="/tjanster/#rapportering">automatiserad rapportering</a> och integrationer mellan era system.</p>
+          <h3>Intern sökning i SharePoint</h3>
+          <p>Vi bygger en <a href="/saker-ai/">intern söktjänst med källhänvisningar</a>. Två kollegor ställer samma fråga men bara en får läsa projektbeslutet. <a href="/saker-ai/#rag-test">Se vilka svar och källor de ska få.</a></p>
           <a class="service__next" href="#work-report">Se en rapport byggas automatiskt <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </article>
       </div>
       <div class="services__cta" data-reveal>
-          <p>Känner ni igen ett av problemen? På 15 minuter får ni ett ärligt besked om AI är rätt verktyg.</p>
+          <p>Vilken uppgift ska ni börja med? <a href="/ledning/#valj">Jämför tre alternativ</a> och se hur ni räknar på tiden som går åt till granskning.</p>
           <a class="btn btn--primary" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="cta-uppdrag">Boka 15 min med Johan</a>
         </div>
       </section>
@@ -529,7 +558,7 @@
             <li>Mätetal som vi enas om före start, och en uppföljning mot dem</li>
             <li>Kod, tester och dokumentation som ni äger</li>
           </ul>
-          <p>Fast pris och omfattning bestäms före start. <a href="/ai-prototyp/">Se vad som ingår i en AI-prototyp till fast pris.</a> Osäkra på var ni ska börja? <a href="/ledning/">Välj ert första AI-projekt.</a> Vill ni först lära er använda AI i jobbet? Se vår <a href="/ai-workshop/">digitala AI-workshop</a>.</p>
+          <p>Fast pris och omfattning bestäms före start. <a href="/ai-prototyp/">Se vad som ingår i en AI-prototyp till fast pris.</a> <a href="/ai-prototyp/#overlamning">Prova att köra koden själva.</a> Osäkra på var ni ska börja? <a href="/ledning/">Välj ert första AI-projekt.</a> Vill ni först lära er använda AI i jobbet? Se vår <a href="/ai-workshop/">digitala AI-workshop</a>.</p>
         </div>
         <a class="btn btn--primary" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="cta-exempel">Prata om er prototyp · 15 min</a>
       </div>

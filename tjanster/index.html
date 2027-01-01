@@ -48,6 +48,34 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://vectorpoint.se/ai-konsult-goteborg/#service",
+              "url": "https://vectorpoint.se/tjanster/#goteborg",
+              "name": "AI-konsult i Göteborg",
+              "description": "Johan Studt kartlägger manuellt arbete på plats hos er i Göteborg och bygger automatisering i era befintliga system.",
+              "areaServed": "Göteborg",
+              "provider": {
+                "@id": "https://vectorpoint.se/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://vectorpoint.se/ledning/#tjanst",
+              "url": "https://vectorpoint.se/tjanster/#forsta-projekt",
+              "name": "Val och utveckling av ett första AI-projekt",
+              "description": "Vi jämför tre arbetsuppgifter, bygger en avgränsad pilot till fast pris och mäter tidsvinsten efter granskning.",
+              "areaServed": "Sverige",
+              "provider": {
+                "@id": "https://vectorpoint.se/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
               "@id": "https://vectorpoint.se/tjanster/#saker-ai",
               "url": "https://vectorpoint.se/tjanster/#saker-ai",
               "name": "Säker AI-miljö för hela organisationen",
@@ -75,10 +103,11 @@
               "@type": "Service",
               "@id": "https://vectorpoint.se/tjanster/#rag",
               "url": "https://vectorpoint.se/tjanster/#rag",
-              "name": "RAG, kunskapssök och flöden på egen data",
+              "name": "Intern AI-sökning i SharePoint och Microsoft 365",
+              "sameAs": "https://my.ai.se/tjanster/intern-ai-sokning-i-sharepoint-och-microsoft-365",
               "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
-              "description": "Retrieval-Augmented Generation (RAG) i interna dokument med källhänvisning samt API-integrationer för automatiska rapporter."
+              "description": "En intern söktjänst visar källor i SharePoint och tar hänsyn till varje användares läsrättigheter. Vi testar samma fråga med två olika konton."
             }
           },
           {
@@ -91,7 +120,7 @@
               "name": "Avgränsad AI-prototyp till fast pris",
               "provider": { "@type": "Organization", "@id": "https://vectorpoint.se/#organization", "name": "Vector Point AB", "url": "https://vectorpoint.se/" },
               "areaServed": ["Göteborg", "Kungsbacka", "Västra Götaland", "Halland", "Sverige"],
-              "description": "Första fungerande prototyp på kundens egen data med fast pris, fast omfattning och uppsatta mätetal före start."
+              "description": "Vi avtalar omfattning och fast pris före start. Kunden äger koden, testerna och dokumentationen och kan själv köra överlämningsprovet."
             }
           }
         ]
@@ -153,7 +182,7 @@
 
       <section id="utbud">
         <h2>Vad behöver ni hjälp med?</h2>
-        <p>Varje uppdrag börjar i ett verkligt arbetsflöde som tar onödig tid eller saknar styrning, inte i en specifik modell.</p>
+        <p>Har ni redan valt en uppgift? Börja med ett test av det som kan gå fel. Om ni fortfarande väljer mellan idéer finns ett räkneexempel under <a href="#forsta-projekt">Första AI-projektet</a>.</p>
         <div class="grid">
           <article class="card" id="saker-ai">
             <span class="num">01 · SÄKER AI-MILJÖ</span>
@@ -199,6 +228,18 @@
               <li>Ni äger kod, tester och dokumentation</li>
             </ul>
             <p><a href="/ai-prototyp/">AI-prototyp till fast pris</a> · <a href="/ai-prototyp/#overlamning">Prova att ta över koden</a></p>
+          </article>
+          <article class="card" id="forsta-projekt">
+            <span class="num">05 · FÖRSTA AI-PROJEKTET</span>
+            <h3>Välj och bygg en första AI-pilot</h3>
+            <p>Vi jämför tre uppgifter utifrån tidsåtgång, tillgång till data och vad ett fel skulle kosta. Ni får en avgränsad prototyp till fast pris när vi har kommit överens om omfattningen.</p>
+            <p><a href="/ledning/#valj">Jämför tre idéer</a> · <a href="/ledning/#pilot">Se hur en veckorapport utvärderas</a></p>
+          </article>
+          <article class="card" id="goteborg">
+            <span class="num">06 · PÅ PLATS I GÖTEBORG</span>
+            <h3>Automatisera manuellt arbete på kontoret</h3>
+            <p>Johan Studt kommer till ert kontor i Göteborg. Visa en vanlig order och en där leveransdatumen skiljer sig. Tillsammans avgör vi vilka steg vi kan automatisera och när en kollega behöver fatta beslut.</p>
+            <p><a href="/ai-konsult-goteborg/#forsta-besoket">Hämta arbetsbladet inför besöket</a> · <a href="/ai-konsult-goteborg/#exempel">Se orderexemplet</a></p>
           </article>
         </div>
       </section>
