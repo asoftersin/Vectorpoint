@@ -358,7 +358,7 @@ const checks = [
     const training = section("ai-utbildning/", "priser");
     const municipal = section("ai-utbildning-kommun/", "halvdag");
     const consultants = section("valja-ai-konsult/", "pris");
-    return [training, municipal, consultants].every(part => part && part.includes("16&nbsp;500") && !part.includes('href="http')) &&
+    return [training, municipal, consultants].every(part => part && part.includes("16&nbsp;500") && !/href="http(?!s:\/\/cal\.com\/johan-studt\/)/.test(part)) &&
       pages.get("ai-workshop/")?.includes("16&nbsp;500") && ["10&nbsp;000", "35&nbsp;000"].every(price => training.includes(price) && pages.get("ai-workshop/").includes(price)) &&
       ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/#boka"')) &&
       pages.get("ai-workshop/").includes('id="boka"');

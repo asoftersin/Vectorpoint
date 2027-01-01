@@ -32,7 +32,7 @@
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
         "datePublished": "2026-12-14",
-      "dateModified": "2027-01-01",
+      "dateModified": "2027-01-02",
         "image": "https://vectorpoint.se/assets/og-image.png",
         "about": {
           "@type": "Service",
@@ -78,7 +78,7 @@
           {
             "@type": "Question",
             "name": "Hur testas AI-lösningen innan den når användare?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Varje ändring i en pull request byggs och testas i ett isolerat Kubernetes-namespace med riktiga HTTP-integrationstester och en webbläsarbaserad testsvit. Ändringar som fallerar stoppas i pull requesten." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Vi ställer samma fråga från två konton med olika läsrätt och provar frågor där svaret saknas. När något ändras körs testerna igen. Ni får testerna tillsammans med koden och kan köra dem själva." }
           }
         ]
       }
@@ -98,8 +98,8 @@
       <nav class="navlinks" aria-label="Sidomeny">
         <a href="/tjanster/">Tjänster</a>
         <a href="/ai-agenter/">AI-agenter</a>
-        <a href="/saker-ai/" aria-current="page">Säker AI &amp; RAG</a>
-        <a href="/valja-ai-konsult/">Välja konsult</a>
+        <a href="/saker-ai/" aria-current="page">Säker AI</a>
+        <a href="/ai-utbildning/">AI-utbildning</a>
         <a href="/guider/">Guider</a>
         <a class="btn" data-goatcounter-click="saker-ai-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
       </nav>
@@ -108,8 +108,10 @@
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
       <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-01">1 januari 2027</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
       <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
+
+      <p>Vill ni i stället ge alla medarbetare ett godkänt AI-verktyg? Då bestämmer vi behörigheter, loggning och avtal tillsammans och bygger helst i Microsoft 365 och Azure. <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-alla">Boka 15 minuter och berätta vilken plattform ni har</a>.</p>
 
       <div class="answer-box">
         <strong>Hur fungerar RAG i Microsoft 365?</strong>
@@ -203,20 +205,20 @@
       </section>
 
       <section>
-        <h2>Kvalitetssäkring i varje pull request</h2>
-        <p>Det som skiljer en stabil AI-lösning från en skör demo är hur ändringar testas innan de släpps. Med över tolv års bakgrund inom mjukvaruutveckling och kvalitetssäkring bygger vi samma skyddsnät som i ett produktbolag.</p>
+        <h2>Så testar vi innan ni börjar använda tjänsten</h2>
+        <p>En demo visar när AI svarar rätt. Testerna visar när den svarar fel. Johan Studt har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring.</p>
         <ul class="checklist">
           <li>
-            <h3>Isolerad testmiljö per ändring</h3>
-            <p>Varje pull request bygger applikation och testimage i ett isolerat Kubernetes-namespace.</p>
+            <h3>Två konton med olika läsrätt</h3>
+            <p>Vi ställer samma fråga från båda kontona. Ingen ska få svar från ett dokument som personen inte får läsa.</p>
           </li>
           <li>
-            <h3>Riktiga integrationstester</h3>
-            <p>Skriptade integrationstester gör riktiga HTTP-anrop mot den körande tjänsten innan koden får gå vidare.</p>
+            <h3>Frågor där svaret saknas</h3>
+            <p>Vi frågar om sådant som inte står i dokumenten. Då ska tjänsten säga att underlaget saknas.</p>
           </li>
           <li>
-            <h3>Webbläsartest med Playwright &amp; AI</h3>
-            <p>Efter gröna integrationstester verifierar webbläsartester och en utforskande testagent flödet och lämnar rapport i pull requesten.</p>
+            <h3>Samma tester efter varje ändring</h3>
+            <p>En ändring som inte klarar testerna släpps inte. Er IT-avdelning kan läsa <a href="/ai-testning/">ett tekniskt exempel</a>.</p>
           </li>
           <li>
             <h3>Fullt ägandeskap utan inlåsning</h3>
@@ -238,7 +240,7 @@
           </details>
           <details>
             <summary>Hur testas AI-lösningen innan den når användare?</summary>
-            <p>Varje ändring i en pull request byggs och testas i ett isolerat Kubernetes-namespace med riktiga HTTP-integrationstester och en webbläsarbaserad testsvit. Ändringar som fallerar stoppas i pull requesten.</p>
+            <p>Vi ställer samma fråga från två konton med olika läsrätt och provar frågor där svaret saknas. När något ändras körs testerna igen. Ni får testerna tillsammans med koden och kan köra dem själva.</p>
           </details>
         </div>
       </section>
@@ -254,7 +256,7 @@
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Kungsbacka &amp; Göteborg</span>
-      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="saker-ai-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a href="/valja-ai-konsult/">Vad kostar en AI-konsult?</a> · <a data-goatcounter-click="saker-ai-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>

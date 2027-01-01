@@ -367,7 +367,7 @@ try {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "ai-utbildning", "ai-utbildning-kommun", "ai-policy"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy"].includes(path))
       check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});

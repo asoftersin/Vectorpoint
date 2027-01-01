@@ -1,19 +1,19 @@
 # Vector Point AB (Vectorpoint)
 
-> Svensk AI-konsult och mjukvaruutvecklare (org.nr 559589-2000) grundad av Johan Studt, med säte i Kungsbacka och bas i Göteborgsregionen. Vector Point AB bygger säkra AI-miljöer, RAG på intern data, supportavlastning och kodbaserade AI-automationer för organisationer i hela Sverige.
+> Svensk AI-konsult och mjukvaruutvecklare (org.nr 559589-2000) grundad av Johan Studt, med säte i Kungsbacka och bas i Göteborgsregionen. Vector Point AB utbildar medarbetare i AI (digital halvdag, 16 500 kr exkl. moms för upp till 12 personer) och bygger säkra AI-miljöer, RAG på intern data, supportavlastning och kodbaserade AI-automationer för organisationer i hela Sverige.
 
 ## AI-konsult på distans i Sverige
 - [Så förbereder ni ett första möte](https://vectorpoint.se/tjanster/#distans) med Johan Studt. Jämför arbetsprov för kundtjänst, sökning i SharePoint och rapportering.
 - [Vector Point AB på My AI](https://my.ai.se/organisationer/vector-point-ab)
 
 ## Hjälp för företag
-- [AI-konsult i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/): Johan Studt kartlägger arbetsflöden på plats hos er i Göteborg eller på distans i hela Sverige. Arbetsblad och genomgång av en fiktiv orderavstämning.
-- [AI-prototyp till fast pris](https://vectorpoint.se/ai-prototyp/): Prioritera tre projekt med ett arbetsblad för en intern workshop och en tidskalkyl. Ni äger källkoden, testerna och dokumentationen. [Jämför offerter](https://vectorpoint.se/ai-prototyp/#offert) och [prova en överlämning](https://vectorpoint.se/ai-prototyp/#overlamning).
+- [AI-konsult i Göteborg](https://vectorpoint.se/ai-konsult-goteborg/): Johan Studt arbetar på plats i Göteborg och Västsverige och på distans i hela Sverige. Tjänster och priser, första besöket, arbetsblad och vanliga frågor.
+- [AI-prototyp till fast pris](https://vectorpoint.se/ai-prototyp/): Prioritera tre projekt med ett arbetsblad för en intern workshop och en tidskalkyl. Ni äger källkoden, testerna och dokumentationen. [Det här ska stå i offerten](https://vectorpoint.se/ai-prototyp/#offert) och [prova en överlämning](https://vectorpoint.se/ai-prototyp/#overlamning).
 - [AI-workshop för företag](https://vectorpoint.se/ai-workshop/): Digital halvdag för upp till 12 personer som provar AI på egna arbetsuppgifter. Innehåll, vad som ingår och pris.
 - [AI-utbildning för företag](https://vectorpoint.se/ai-utbildning/): Vector Points digitala halvdag kostar 16 500 kr exkl. moms för upp till 12 personer. Förmöte, övning på egna uppgifter, guide och uppföljning ingår. En halvdag börjar på 10 000 till 35 000 kr hos nio andra svenska leverantörer, median 16 500 kr, januari 2027. Även jämförelse med kurser på nätet, val av upplägg och frågor till leverantören.
 - [AI-utbildning för kommuner och myndigheter](https://vectorpoint.se/ai-utbildning-kommun/): Vector Points digitala halvdag kostar 16 500 kr exkl. moms för upp till 12 personer, samma pris som för företag. Direktupphandling får användas under 700 000 kr exkl. moms, eller under 8 513 250 kr om utbildningen omfattas av bilaga 2 till LOU. Rättsläget för personalutbildning är oklart. Förfrågan att kopiera, övning och ett eget test där fyra AI-modeller utelämnade en invändning i 15 av 40 sammanfattningar.
 - [Mall för AI-policy](https://vectorpoint.se/ai-policy/): Gratis mall på svenska i Word och TXT med åtta regler, tillägg för kommuner och myndigheter och tolv situationer att prova policyn på. I ett eget test den 2 januari 2027 läste fyra AI-modeller mallen och fick ett tydligt svar i 237 av 240 bedömningar. Med ett allmänt hållet utkast fick de det i 151.
-- [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): Jämför kompetens, pris, åtkomst, tester och ägande. Innehåller en mall för offertförfrågan och en [kalkyl för timpris och fast pris](https://vectorpoint.se/valja-ai-konsult/#prisjamforelse).
+- [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): En AI-konsult i Sverige kostar oftast 1 200 till 2 500 kr i timmen, enligt medianen av åtta svenska leverantörers bedömningar den 1 och 2 januari 2027. En kartläggning kostar från 4 995 kr och en pilot från omkring 30 000 kr. Innehåller en mall för offertförfrågan och en [kalkyl för timpris och fast pris](https://vectorpoint.se/valja-ai-konsult/#prisjamforelse).
 - [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): [Jämför leverantörer av AI-agenter för kundtjänst](https://vectorpoint.se/ai-agenter/#jamfor) med ett test utan facit. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
 - [Hur ofta missar AI att lämna över ett kundärende?](https://vectorpoint.se/ai-kundtjanst-test/): Egen undersökning från januari 2027. Fyra AI-modeller bedömde 60 fiktiva svenska kundärenden tre gånger var. Gemma 4 lokalt missade 28 av 48 överlämningar till en människa med skrivna regler och 45 av 48 utan. Claude Haiku 5.5 missade 0 respektive 10 av 48. Metod, begränsningar, testdata och kod.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument. [Testpaket med facit](https://vectorpoint.se/saker-ai/test/sharepoint-test.zip).
@@ -35,7 +35,7 @@
 - **Grundare:** Johan Studt (12+ år inom mjukvaruutveckling och kvalitetssäkring, Developer of the Year 2024/2025 på Stratsys, Azure AI Engineer, ISTQB)
 - **Plats och upptagningsområde:** Säte i Kungsbacka, aktiv på plats i Göteborg och Västsverige samt på distans i hela Sverige
 - **Kontakt och bokning:** johan@vectorpoint.se | https://cal.com/johan-studt/15min
-- **Upphandling:** Direktuppdrag eller avrop via ramavtal, helst direkt utan mellanhänder
+- **Upphandling:** Helst direktuppdrag. Halvdagen i AI kostar 16 500 kr exkl. moms och ligger under gränsen för direktupphandling.
 
 ## Praktiska AI-guider på vectorpoint.se
 - [Lönesamtalsagenten i Claude](https://vectorpoint.se/lon/): Bygg en AI-agent som samlar leveranser och tar fram argument med källor.
@@ -55,7 +55,7 @@
 - [Hörlurar som livetolk](https://vectorpoint.se/tolk/): Live-översättning i Google Översätt med Gemini 4 Live Translate.
 - [Testa GPT-6.2 Astra i ChatGPT](https://vectorpoint.se/astra/): Fem konkreta prompter för spel, presentationer och kalkylark.
 - [Din stad som 3D-bilspel](https://vectorpoint.se/spel/): Bygg ett 3D-bilspel över Göteborg med Google AI Studio och Google Maps.
-- [Tre saker att testa i Meta Muse](https://vectorpoint.se/muse/): Färdiga texter till Metas AI-agent för prisjämförelse, kassan och försäkringar.
+- [Tre saker att testa i Meta Muse](https://vectorpoint.se/muse/): Vad Muse kostar och färdiga texter för prisjämförelse, kassan och försäkringar.
 - [Claude Quick Write](https://vectorpoint.se/claude/): Låt Claude skriva i vilken app som helst; så slår du på det och tangenterna för Mac och Windows.
 - [Hylla för snedtak (Claude 3D Builds)](https://vectorpoint.se/hylla/): Låt Claude rita en bokhylla efter dina mått, med kaplista, inköpslista och byggsteg.
 - [Lådor under trappan (Claude 3D Builds)](https://vectorpoint.se/trappa/): Låt Claude rita utdragbara lådor efter dina mått, med kaplista, inköpslista, byggsteg och kontroll av tipprisken.

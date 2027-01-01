@@ -34,3 +34,5 @@ Vilka kostnader kvarstår om vi avslutar efter prototypen? ____________
 Version, datum och granskare ________________________________________
 Kvarstående hinder, ansvarig och nytt provdatum _____________________
 Beslut efter testet   [ ] Avsluta   [ ] Rätta och prova igen   [ ] Begär separat offert för drift
+
+Vill ni ha svar från Vector Point AB? Mejla johan@vectorpoint.se. Ta bort den här raden innan ni skickar till fler.
