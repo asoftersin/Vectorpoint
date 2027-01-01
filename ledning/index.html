@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>För företagsledare: AI som gör nytta i verksamheten · Vectorpoint</title>
-  <meta name="description" content="Kom du hit från Instagram? Så hjälper Vector Point AB företag att gå från AI-nyfikna medarbetare till AI som är testad, styrd och i drift. Boka 15 minuter.">
+  <title>Kom igång med AI i företaget – välj och bygg ett första AI-projekt | Vector Point AB</title>
+  <meta name="description" content="Johan Studt på Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt, bygga en pilot till fast pris och mäta resultatet före införande.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="För företagsledare: AI som gör nytta i verksamheten · Vectorpoint">
-  <meta property="og:description" content="Från AI-nyfikna medarbetare till AI som är testad, styrd och i drift. Boka 15 minuter med Johan Studt.">
+  <meta property="og:title" content="Kom igång med AI i företaget – välj och bygg ett första AI-projekt | Vector Point AB">
+  <meta property="og:description" content="Johan Studt på Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt, bygga en pilot till fast pris och mäta resultatet före införande.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vectorpoint.se/ledning/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -29,8 +29,23 @@
         "@type": "WebPage",
         "@id": "https://vectorpoint.se/ledning/#webpage",
         "url": "https://vectorpoint.se/ledning/",
-        "name": "För företagsledare: AI som gör nytta i verksamheten · Vectorpoint",
+        "name": "Kom igång med AI i företaget – välj och bygg ett första AI-projekt | Vector Point AB",
         "inLanguage": "sv",
+        "description": "Johan Studt på Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt, bygga en pilot till fast pris och mäta resultatet före införande.",
+        "mainEntity": {
+          "@type": "Service",
+          "@id": "https://vectorpoint.se/ledning/#tjanst",
+          "name": "Val och utveckling av ett första AI-projekt",
+          "areaServed": "Sverige",
+          "description": "Johan Studt på Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt, bygga en pilot till fast pris och mäta resultatet före införande.",
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://vectorpoint.se/#organization",
+            "name": "Vector Point AB",
+            "url": "https://vectorpoint.se/",
+            "founder": { "@type": "Person", "@id": "https://vectorpoint.se/#founder", "name": "Johan Studt" }
+          }
+        },
         "about": { "@id": "https://vectorpoint.se/#organization" },
         "audience": { "@type": "BusinessAudience", "audienceType": "Företagsledare och ledningsgrupper" }
       }
@@ -41,12 +56,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
+  <link rel="stylesheet" href="/ledning/projektval.css">
+  <script defer src="/ledning/projektval.js"></script>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a href="/" data-goatcounter-click="ledning-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
       <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/ledning/" aria-current="page">För företagsledare</a>
         <a href="/tjanster/">Tjänster</a>
         <a href="/guider/">Guider</a>
         <a class="btn" data-goatcounter-click="ledning-boka-topp" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
@@ -55,14 +73,78 @@
 
     <main>
       <p class="eyebrow">För dig som leder ett företag</p>
-      <h1>Era medarbetare testar redan AI. Nästa steg är att det gör nytta i verksamheten.</h1>
-      <p class="lead">Kom du hit från <a href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer">@johanstudt</a> på Instagram? Där visar jag verktyg som en person kan använda i morgon. Med Vector Point AB hjälper jag företag att ta samma idéer hela vägen till lösningar som är testade, styrda och i drift.</p>
-
+      <h1>Kom igång med AI i företaget</h1>
+      <p class="lead"><a href="/#about">Johan Studt</a> på Vector Point AB hjälper företag i hela Sverige att välja och bygga sitt första AI-projekt. Vi jämför era idéer, väljer en uppgift som går att testa och bygger en körbar prototyp till fast pris. Tillsammans mäter vi om resultatet motiverar ett införande.</p>
       <div class="answer-box">
-        <strong>Så börjar det</strong>
-        <p>Ett samtal på 15 minuter om ett moment som tar onödig tid hos er. Ni får ett ärligt besked om AI är rätt verktyg, eller om en enkel regel eller ett verktyg ni redan har räcker.</p>
-        <p><a class="btn" data-goatcounter-click="ledning-boka-intro" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 minuter</a></p>
+        <strong>Vad behöver vi ta med till första samtalet?</strong>
+        <p>Välj ett återkommande arbetsmoment. Beskriv hur ofta ni gör det, hur lång tid det tar och ett tillfälle då det brukar bli fel. Använd ett påhittat exempel. Vi kan träffas digitalt i hela Sverige eller på plats i Göteborg och Västsverige.</p>
+        <p><a class="btn" data-goatcounter-click="ledning-boka-intro" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 minuter med Johan</a></p>
       </div>
+
+      <section id="valj">
+        <h2>Vilket AI-projekt ska vi välja först?</h2>
+        <p>Börja med en uppgift där ni får använda underlaget, kan bedöma rätt svar och hinner stoppa ett fel innan det påverkar en kund. Om en enkel regel löser uppgiften är det klokt att testa den först.</p>
+        <p><strong>Fiktivt exempel.</strong> Ett företag vill korta arbetstiden. Supportmejl kan frigöra 16 timmar i månaden men teamet saknar godkända testdata. Intern sökning kan frigöra 12 timmar men saknar granskare. Veckorapporten ger 9 timmar och går att kontrollera mot tidigare rapporter. Därför börjar teamet med rapporten.</p>
+        <div class="lab" id="projektval" hidden>
+          <h3>Prova att ändra förutsättningarna</h3>
+          <p class="context">Ange uppskattad tidsvinst efter granskning och rättningar. Välj ”Redo för test” först när alla villkor ovan är uppfyllda. Verktyget föreslår den testbara uppgift som sparar mest tid. Kostnader ingår inte i jämförelsen.</p>
+          <fieldset>
+            <legend>Supportmejl</legend>
+            <label>Timmar per månad<input type="number" step="0.1" value="16" required></label>
+            <label>Förutsättningar<select>
+              <option value="data" data-next="Ordna godkända exempel eller skapa fiktiva testdata.">Testdata saknas</option>
+              <option value="review" data-next="Utse någon som kan avgöra om resultatet är rätt.">Granskare saknas</option>
+              <option value="risk" data-next="Avgränsa försöket så att en människa kan stoppa fel i tid.">Fel kan få följder</option>
+              <option value="rule" data-next="Prova regeln först och jämför med dagens arbetssätt.">En regel räcker</option>
+              <option value="ready" data-next="">Redo för test</option>
+            </select></label>
+            <output></output>
+          </fieldset>
+          <fieldset>
+            <legend>Intern sökning</legend>
+            <label>Timmar per månad<input type="number" step="0.1" value="12" required></label>
+            <label>Förutsättningar<select>
+              <option value="review" data-next="Utse någon som kan avgöra om resultatet är rätt.">Granskare saknas</option>
+              <option value="data" data-next="Ordna godkända exempel eller skapa fiktiva testdata.">Testdata saknas</option>
+              <option value="risk" data-next="Avgränsa försöket så att en människa kan stoppa fel i tid.">Fel kan få följder</option>
+              <option value="rule" data-next="Prova regeln först och jämför med dagens arbetssätt.">En regel räcker</option>
+              <option value="ready" data-next="">Redo för test</option>
+            </select></label>
+            <output></output>
+          </fieldset>
+          <fieldset>
+            <legend>Veckorapport</legend>
+            <label>Timmar per månad<input type="number" step="0.1" value="9" required></label>
+            <label>Förutsättningar<select>
+              <option value="ready" data-next="">Redo för test</option>
+              <option value="data" data-next="Ordna godkända exempel eller skapa fiktiva testdata.">Testdata saknas</option>
+              <option value="review" data-next="Utse någon som kan avgöra om resultatet är rätt.">Granskare saknas</option>
+              <option value="risk" data-next="Avgränsa försöket så att en människa kan stoppa fel i tid.">Fel kan få följder</option>
+              <option value="rule" data-next="Prova regeln först och jämför med dagens arbetssätt.">En regel räcker</option>
+            </select></label>
+            <output></output>
+          </fieldset>
+          <p role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost">Återställ exemplet</button>
+        </div>
+        <p><a href="/ai-prototyp/#kalkyl">Räkna ut tidsvinsten för era egna uppgifter</a> eller <a href="/ai-prototyp/pilotbeslut.txt" download data-goatcounter-click="ledning-pilotbeslut">hämta arbetsbladet för ett 45-minuters beslutsmöte (TXT)</a>.</p>
+      </section>
+
+      <section id="pilot">
+        <h2>Från första idé till pilot och beslut om drift</h2>
+        <p>Så kan vi genomföra försöket med veckorapporten. Siffrorna är exempel på mål som ni kan anpassa före start.</p>
+        <ol class="steps">
+          <li><h3>Mät arbetet som det ser ut i dag</h3><p>Rapportansvarig tar fram fyra tidigare veckor med kontrollerade siffror. Om en rapport tar tre timmar kan målet vara högst 45 minuter inklusive granskning. För fyra rapporter motsvarar det nio frigjorda timmar.</p></li>
+          <li><h3>Bestäm vad vi ska bygga</h3><p>Vi väljer en indatafil och en rapportmall. Ett skript räknar summorna och AI föreslår en kommentar till avvikelserna. Ni får en <a href="/ai-prototyp/#offert">avgränsad offert med fast pris</a> före utvecklingen.</p></li>
+          <li><h3>Testa på en ny vecka</h3><p>Johan bygger prototypen. Ni provar den på underlag som hölls utanför utvecklingen och mäter tiden för hela arbetet. Rapportansvarig kontrollerar kategorier och spårar varje påstående till en rad i filen. <a href="/tjanster/#rapportering">Se hur en korrekt totalsumma kan dölja ett fel på 121 kr</a>.</p></li>
+          <li><h3>Välj om ni ska gå vidare</h3><p>Om en kommentar saknar stöd stoppar ni utskicket. Om resultaten håller jämför ni värdet av tiden ni sparar med kostnaderna för drift, licenser och underhåll. Införande är ett separat beslut. Bestäm vem som granskar rapporten och när ni följer upp. Ni behåller <a href="/ai-prototyp/#overlamning">kod, tester och dokumentation</a> även om ni stannar här.</p></li>
+        </ol>
+      </section>
+
+      <section id="start">
+        <h2>Behöver vi en AI-workshop eller en prototyp?</h2>
+        <p>Vill ni lära er använda befintliga verktyg i vardagen? Välj en <a href="/ai-workshop/">digital AI-workshop</a>. Vill ni testa ett eget arbetsflöde med era data? Vi hjälper er att <a href="/ai-prototyp/#prioritera">prioritera idéerna</a> och kan sedan bygga en prototyp. Utbildningen kan bokas separat och är inget krav för att börja bygga.</p>
+      </section>
 
       <section>
         <h2>Vad kan vi göra hos er?</h2>
@@ -92,28 +174,6 @@
             <p><a href="/ai-prototyp/" data-goatcounter-click="ledning-prototyp">Om prototypen</a></p>
           </article>
         </div>
-      </section>
-
-      <section>
-        <h2>Så går det till</h2>
-        <ol class="steps">
-          <li>
-            <h3>15 minuters samtal</h3>
-            <p>Ni berättar om problemet. Jag säger rakt ut om AI är rätt verktyg.</p>
-          </li>
-          <li>
-            <h3>Mätetal och dataplan före kod</h3>
-            <p>Vi bestämmer vad som ska bli bättre, hur det mäts och vilka data och tjänster som får användas.</p>
-          </li>
-          <li>
-            <h3>Prototyp till fast pris</h3>
-            <p>Byggd på er data i er miljö, med automatiska tester på varje ändring.</p>
-          </li>
-          <li>
-            <h3>Överlämning</h3>
-            <p>Vi mäter utfallet mot målen. Ni äger koden och dokumentationen.</p>
-          </li>
-        </ol>
       </section>
 
       <section>

@@ -357,7 +357,7 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
       path + ": readable and bookable without JS");
@@ -376,6 +376,7 @@ try {
         path + ": all advice remains readable without JS");
     }
     const resources = {
+      "ledning": ["pilotbeslut.txt"],
       "ai-agenter": ["leverantorstest.csv", "testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
@@ -447,6 +448,26 @@ try {
       check(await choices.last().getAttribute("aria-pressed") === "true", path + ": next step");
     }
   }
+  await practice.goto(url + "ledning/");
+  const chooser = practice.locator("#projektval");
+  await chooser.waitFor();
+  const recommendation = () => chooser.locator("p[role=status]").innerText();
+  const supportChoice = chooser.locator("select").first();
+  const supportHours = chooser.locator("input").first();
+  check((await recommendation()).includes("Veckorapport"), "Choose a feasible pilot over unavailable data");
+  await supportChoice.selectOption("ready");
+  check((await recommendation()).includes("Supportmejl"), "Approved data changes recommendation");
+  await supportHours.fill("9");
+  check((await recommendation()).includes("lika stor"), "Equal gains are a tie");
+  await supportHours.fill("");
+  check((await recommendation()).includes("Kontrollera"), "Empty gains are invalid");
+  await supportHours.fill("40");
+  await supportChoice.selectOption("risk");
+  await chooser.locator("input").last().fill("0");
+  check((await recommendation()).includes("Avvakta"), "Risk and no time savings prevent recommendation");
+  await chooser.locator("button").click();
+  check((await recommendation()).includes("Veckorapport") && await supportHours.inputValue() === "16", "Restore pilot example");
+  check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Pilot choice fits mobile");
   await practice.goto(url + "tjanster/");
   const correct = practice.locator(".vp-receipt button");
   const totals = practice.locator(".vp-total");
