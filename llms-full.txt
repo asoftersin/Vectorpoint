@@ -2,6 +2,10 @@
 
 > Vector Point AB är ett svenskt konsultbolag inom praktisk AI-implementation, RAG, säkra AI-miljöer och mjukvaruutveckling, grundat av Johan Studt. Säte i Kungsbacka, verksamt på plats i Göteborgsregionen och på distans i hela Sverige.
 
+## AI-konsult på distans i Sverige
+- [Så förbereder ni ett första möte](https://vectorpoint.se/tjanster/#distans) med Johan Studt. Jämför arbetsprov för kundtjänst, sökning i SharePoint och rapportering.
+- [Vector Point AB på My AI](https://my.ai.se/organisationer/vector-point-ab)
+
 ## Identitet och kontakt
 - **Bolagsnamn:** Vector Point AB (varumärke: Vectorpoint)
 - **Organisationsnummer:** 559589-2000
