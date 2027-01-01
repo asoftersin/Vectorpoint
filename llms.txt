@@ -11,7 +11,7 @@
 - [AI-prototyp till fast pris](https://vectorpoint.se/ai-prototyp/): Prioritera tre projekt med ett arbetsblad för en intern workshop och en tidskalkyl. Exempel på vad som ingår i en pilot och hur kod, tester och dokumentation lämnas över.
 - [AI-workshop för företag](https://vectorpoint.se/ai-workshop/): Digital halvdag för upp till 12 personer som provar AI på egna arbetsuppgifter. Innehåll, vad som ingår och pris.
 - [Välja AI-konsult i Sverige](https://vectorpoint.se/valja-ai-konsult/): Jämför kompetens, pris, åtkomst, tester och ägande. Innehåller en mall för offertförfrågan.
-- [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): Från mejl till granskat svar. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
+- [AI-agenter för support och kundtjänst](https://vectorpoint.se/ai-agenter/): [Jämför leverantörer av AI-agenter för kundtjänst](https://vectorpoint.se/ai-agenter/#jamfor) med ett test utan facit. Tolv svenska testfall för överlämning till människa med körbar övning, källkod och testprotokoll.
 - [Testa RAG i SharePoint](https://vectorpoint.se/saker-ai/#rag-test): Fyra kontroller för källor, ändrad läsrätt och saknade svar med fiktiva dokument. [Testpaket med facit](https://vectorpoint.se/saker-ai/test/sharepoint-test.zip).
 - [AI-förordningen när ni inför en AI-agent](https://vectorpoint.se/ai-forordningen/): Vad som gäller för kundtjänst, intern sökning och rekrytering, med datum efter förordning (EU) 2026/1744 och länkar till lagtexten.
 - [AI-testning av pull requests](https://vectorpoint.se/ai-testning/): Skriptade Playwright-tester och en utforskande AI-agent mot samma ändring i Kubernetes, med körbart exempel, sparade körningar och YAML.

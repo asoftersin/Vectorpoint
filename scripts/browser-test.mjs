@@ -376,12 +376,17 @@ try {
         path + ": all advice remains readable without JS");
     }
     const resources = {
-      "ai-agenter": ["testfall.json", "testprotokoll.csv", "gemma-svar.json"],
+      "ai-agenter": ["leverantorstest.csv", "testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
     if (path === "ai-agenter") {
+      const examples = fallback.locator("#overlamning details");
+      for (const [i, expected] of [[1, "Svarsförslag"], [2, "Intern anteckning"]]) {
+        await examples.nth(i).locator("summary").click();
+        check(await examples.nth(i).getByText(expected, {exact: false}).first().isVisible(), "Support example opens without JS");
+      }
       await fallback.locator('#modelltest summary').click();
       check(await fallback.locator('#modelltest a[download]').isVisible(), "Model decisions accessible without JS");
     }

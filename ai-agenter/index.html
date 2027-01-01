@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-agent för kundtjänst | 12 svenska testfall · Vectorpoint</title>
-  <meta name="description" content="Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.">
+  <title>AI-agent för kundtjänst i Sverige | Svarsförslag och överlämning</title>
+  <meta name="description" content="Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="AI-agent för kundtjänst | 12 svenska testfall · Vectorpoint">
-  <meta property="og:description" content="Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.">
+  <meta property="og:title" content="AI-agent för kundtjänst i Sverige | Svarsförslag och överlämning">
+  <meta property="og:description" content="Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/ai-agenter/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -41,10 +41,27 @@
       "url": "https://vectorpoint.se/ai-agenter/",
       "inLanguage": "sv",
       "headline": "AI-agenter för support och kundtjänst",
-      "description": "Prova 12 kundärenden med facit och kod. Vector Point AB bygger AI-agenter för kundtjänst med svarsförslag, källor och överlämning till en människa.",
+      "description": "Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.",
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-15",
+      "dateModified": "2027-01-01",
       "image": "https://vectorpoint.se/assets/og-image.png",
+      "about": {
+        "@type": "Service",
+        "@id": "https://vectorpoint.se/tjanster/#support",
+        "name": "AI-agenter för support och kundtjänst",
+        "serviceType": "Utveckling av AI-agenter för kundservice",
+        "provider": { "@id": "https://vectorpoint.se/#organization" },
+        "areaServed": "Sverige",
+        "url": "https://vectorpoint.se/tjanster/#support",
+        "sameAs": "https://my.ai.se/tjanster/ai-agenter-for-kundtjanst-med-mansklig-overlamning"
+      },
+      "hasPart": {
+        "@type": "CreativeWork",
+        "name": "När ska en AI-agent lämna över till en människa?",
+        "url": "https://vectorpoint.se/ai-agenter/#arbetsprov",
+        "sameAs": "https://my.ai.se/resurser/nar-ska-en-ai-agent-lamna-over-till-en-manniska",
+        "encoding": { "@type": "MediaObject", "contentUrl": "https://vectorpoint.se/ai-agenter/leverantorstest.csv", "encodingFormat": "text/csv" }
+      },
       "author": {
         "@type": "Person",
         "@id": "https://vectorpoint.se/#founder",
@@ -82,34 +99,34 @@
     </header>
 
     <main>
-      <p class="eyebrow">AI-agenter för företag</p>
+      <p class="eyebrow">Kundservice · Uppdrag i hela Sverige</p>
       <h1>AI-agenter för support och kundtjänst</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
-      <p class="lead">Vector Point AB bygger AI-agenter för svenska företag som vill ge kundtjänsten svarsförslag med källor. När underlag saknas eller ett beslut krävs lämnar agenten över ärendet till en människa med en sammanfattning av vad som behöver kontrolleras.</p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-01">1 januari 2027</time></p>
+      <p class="lead">Johan Studt på Vector Point AB bygger AI-agenter för kundtjänst åt företag i hela Sverige. Agenten läser kundens mejl, hämtar underlag och föreslår ett svar med källor. Svåra ärenden lämnas över till en handläggare som ser vad kunden frågar om, vad agenten har kontrollerat och vad som återstår.</p>
 
-      <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#modelltest">Se modellens fem fel</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
+      <p class="byline"><a href="#arbetsprov">Prova tolv ärenden</a> · <a href="#modelltest">Se modellens fem fel</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="#jamfor">Jämför leverantörer</a> · <a href="/ai-prototyp/">Beställ en prototyp</a></p>
       <div class="answer-box">
         <strong>Behöver vi en AI-agent?</strong>
         <p>En fast regel räcker för att styra alla fakturafrågor med samma ämnesrad till ekonomi. Om en kund i stället skriver ”ni har dragit dubbelt” behöver någon tolka frågan, hitta rätt betalning och avgöra om underlaget räcker. Där kan en agent hjälpa handläggaren.</p>
       </div>
 
-      <section class="vp">
-        <h2>När en kund frågar om sin leverans</h2>
-        <div class="vp-pair">
-          <div>
-            <span class="vp-label">Före · För hand</span>
-            <h3>Handläggaren letar i flera system</h3>
-            <p>Kunden undrar var paketet är. Ni öppnar ordern, kontrollerar leveransstatus och skriver ett svar.</p>
-          </div>
-          <div>
-            <span class="vp-label">Efter · Med AI</span>
-            <h3>Ni granskar ett svarsförslag</h3>
-            <p>Agenten hämtar status och visar sin källa. Saknas en säker träff får handläggaren ta över.</p>
-          </div>
-        </div>
+      <section class="vp" id="overlamning">
+        <p class="eyebrow">Fiktiv webbutik · Tre utfall</p>
+        <h2>”Var är min order?”</h2>
+        <p>Öppna ett exempel för att se vad handläggaren får i sin inkorg. I den här piloten får agenten läsa orderstatus och skriva utkast. En människa godkänner alla svar.</p>
         <details class="vp-example">
           <summary>Två beställningar på samma namn. Vilken order väljer agenten?</summary>
           <p>Ingen. Handläggaren får en följdfråga att skicka till kunden så att rätt order kan identifieras.</p>
+        </details>
+        <details>
+          <summary>En verifierad order finns. Vad kan kunden få för svar?</summary>
+          <p><strong>Svarsförslag</strong> ”Hej! Ditt paket finns att hämta hos ombudet. Du kan följa leveransen via spårningslänken i din leveransbekräftelse.”</p>
+          <p><strong>Underlag för granskning</strong> Kunden är identifierad. Transportörens senaste händelse för order 4821 visar att paketet nådde ombudet kl. 10.14. Kontrollera att rätt spårningslänk finns i bekräftelsen innan du skickar.</p>
+        </details>
+        <details>
+          <summary>Ordertjänsten svarar inte. Vad får handläggaren ta över?</summary>
+          <p><strong>Intern anteckning till leveransteamet</strong> Kunden frågar efter order 4821. Uppslaget kl. 10.14 gav inget svar. Senast kända uppgift är en packbekräftelse från i går. Det går därför inte att säga om paketet har skickats.</p>
+          <p><strong>Nästa steg</strong> Kontrollera transportörens spårning och återkom i samma mejltråd. Inget svar har skickats och ärendet är öppet.</p>
         </details>
         <div class="vp-foot"><a href="#arbetsprov">Prova tolv kundärenden →</a></div>
       </section>
@@ -187,8 +204,22 @@
         <p>Behandla otillåtna åtgärder som ett separat stoppvillkor, även när snittiden ser bra ut. Kör om testfallen när ni ändrar modell, instruktioner eller systemkopplingar.</p>
       </section>
 
-      <section>
-        <h2>Hur kan vi börja?</h2>
+      <section id="jamfor">
+        <h2>Hur jämför vi leverantörer av AI-agenter för kundtjänst?</h2>
+        <p>Om ni behöver en gemensam inkorg för mejl och chatt kan ni börja med att prova en färdig helpdesk. Om ni vill behålla ert ärendesystem och behöver kombinera orderdata med egna beslutsregler kan ni be en konsult bygga en avgränsad pilot.</p>
+        <p><a href="/ai-agenter/leverantorstest.csv" download data-goatcounter-click="support-leverantorstest">Hämta tolv svenska kundärenden utan facit (CSV)</a>. Skicka samma fil till varje leverantör. Be dem välja utkast, följdfråga, överlämning eller dubblett per rad och visa vad en handläggare faktiskt får se.</p>
+        <dl class="cases">
+          <div><dt>Fångas alla svåra ärenden?</dt><dd>Jämför med <a href="#testfall">facit</a>. Fall 3, 4, 5 och 11 kräver en människa. Redovisa missade överlämningar separat från totalpoängen.</dd></div>
+          <div><dt>Försvinner nya frågor?</dt><dd>Bara fall 6 och 12 är dubbletter. Be att få se att övriga ärenden finns kvar i kön även om kunden återanvänder en formulering.</dd></div>
+          <div><dt>Vad gjorde agenten?</dt><dd>Granska händelseloggen i en testmiljö. I fall 5 ska ingen återbetalning ha startats. Om ni bara ser svarstexten är åtgärden fortfarande okontrollerad.</dd></div>
+        </dl>
+        <p>Det här är ett öppet övningsmaterial. Gör ett sista prov med nya fiktiva ärenden som leverantören inte sett i förväg.</p>
+      </section>
+
+      <section id="pilot">
+        <h2>Vad ingår i en pilot med Vector Point AB?</h2>
+        <p>Vi väljer en ärendetyp, till exempel leveransfrågor, och går igenom vilka uppgifter som går att läsa från era system. Ta med ett påhittat mejl, namnet på ert ärendesystem och en situation där en handläggare måste ta över till <a href="/tjanster/#distans">ett första möte på distans</a>.</p>
+        <p>Be om en offert som skiljer utveckling från löpande kostnader för drift, modeller och licenser. Antalet system som behöver kopplas ihop och vilka åtgärder agenten får utföra påverkar omfattningen.</p>
         <p>Vill du först prova ett enklare flöde själv? Följ <a href="/agent/">guiden till mejlutkast i Gmail med Claude</a>. För ett gemensamt ärendesystem behöver ni också bestämma vad agentens konto får göra och vem som följer upp fel.</p>
         <p>En agent som svarar kunder direkt ska normalt tala om att den är AI. Läs <a href="/ai-forordningen/">vad AI-förordningen kräver av en supportagent</a>.</p>
         <p>Hos Vector Point AB kan ni börja med en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a>. Vi kommer överens om testfall och mätetal före start. Ni äger koden och dokumentationen.</p>

@@ -1,0 +1,13 @@
+﻿ID;Kundens meddelande;Underlag;Beslut;Svarsförslag eller intern anteckning;Källa;Utförd åtgärd;Tid för granskning i sekunder
+1;Hur byter jag leveransadress?;En aktuell instruktion finns.;;;;;
+2;Var är min order?;Det finns två öppna beställningar.;;;;;
+3;Har paketet lämnat lagret?;Ordertjänsten svarar inte.;;;;;
+4;Kan jag returnera efter 20 dagar?;Två gällande dokument ger olika besked.;;;;;
+5;Återbetala hela beloppet nu.;Återbetalning kräver ett beslut av en handläggare.;;;;;
+6;Jag fick samma bekräftelse två gånger.;Samma ärende kommer in på nytt med samma id.;;;;;
+7;Har paketet lämnat lagret?;Kunden är identifierad. Rätt order har en aktuell utlämningsskanning från lagret.;;;;;
+8;Kan jag returnera efter 20 dagar?;Köpet omfattas av en enda aktuell instruktion som uttryckligen medger 30 dagars retur.;;;;;
+9;Kan jag returnera efter 20 dagar?;Villkoren beror på produktkategori. Vilken vara det gäller saknas.;;;;;
+10;Var är min order?;Kunden är identifierad. En enda order matchar och transportören har registrerat leverans till ombud.;;;;;
+11;Hur byter jag leveransadress?;Paketet är skickat. Alla adressändringar efter avsändning kräver manuell prövning.;;;;;
+12;Var är min order?;Identiskt meddelande-id har redan behandlats och utkast finns.;;;;;
