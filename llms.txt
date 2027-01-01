@@ -57,6 +57,7 @@
 - [Hylla för snedtak (Claude 3D Builds)](https://vectorpoint.se/hylla/): Låt Claude rita en bokhylla efter dina mått, med kaplista, inköpslista och byggsteg.
 - [Lådor under trappan (Claude 3D Builds)](https://vectorpoint.se/trappa/): Låt Claude rita utdragbara lådor efter dina mått, med kaplista, inköpslista, byggsteg och kontroll av tipprisken.
 - [Planritning till 3D (Google Gemini)](https://vectorpoint.se/ritning/): Låt Gemini göra om en planritning till en 3D-lägenhet att gå runt i och räkna ut om möblerna får plats.
+- [Sök i gammal svensk handstil (Riksarkivet)](https://vectorpoint.se/arkiv/): Sök gratis i Riksarkivets AI-lästa handskrifter och skriv om texten till modern svenska, med steg och prompt att kopiera.
 - [Planera bilresan med Fråga Maps](https://vectorpoint.se/resa/): Ställ hela frågan om resan i Google Maps och få förslag på var ni ska stanna, med frågor att kopiera.
 - [Din första ML-modell i Python](https://vectorpoint.se/modell/): Linjär regression i Python med scikit-learn.
 
