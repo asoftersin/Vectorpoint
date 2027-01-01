@@ -378,9 +378,15 @@ try {
     const resources = {
       "ai-agenter": ["leverantorstest.csv", "testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
-      "ai-prototyp": ["pilotbeslut.txt"],
+      "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
+    if (path === "ai-prototyp") {
+      await fallback.locator("#overlamning summary").click();
+      check(await fallback.locator("#overlamning code").count() === 2, "Both handover commands available");
+      await fallback.setViewportSize({width: 320, height: 900});
+      check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Open handover example fits mobile");
+    }
     if (path === "ai-agenter") {
       const examples = fallback.locator("#overlamning details");
       for (const [i, expected] of [[1, "Svarsförslag"], [2, "Intern anteckning"]]) {

@@ -1,0 +1,36 @@
+AI-prototyp till fast pris | Underlag för offert och överlämning
+Vector Point AB · https://vectorpoint.se/ai-prototyp/
+Fyll i första delen och ge samma underlag till alla leverantörer.
+Använd fiktiva exempel. Mallen är ett arbetsblad och innehåller inga priser.
+
+1  Beställaren beskriver ett enda arbetsmoment
+Uppgiften vi vill prova _____________________________________________
+Exempel på indata och önskat resultat _______________________________
+Undantag där en människa ska ta över ________________________________
+Åtgärder som aldrig får utföras _____________________________________
+Godkända datakällor och testmiljö ___________________________________
+Vad måste fungera för att vi ska godkänna prototypen? _______________
+
+2  Leverantören fyller i före beställning
+Fast pris i kronor exklusive moms för körbar prototyp ________________
+Eventuell separat förstudie eller skiss, pris _________________________
+Kostnad för modell, licenser och drift under testet __________________
+Förutsättningar för start och ansvarig för åtkomst __________________
+Datum för första körbara version och slutprov ________________________
+Detta ingår i priset, även rättningar och överlämning ________________
+Detta kräver nytt pris och godkännande _______________________________
+Vem äger projektets källkod, tester och dokumentation och från när? ___
+Vad kan vi ändra själva eller låta en annan leverantör ändra? _________
+Externa beroenden, konton, villkor och möjliga ersättare _____________
+Vilka kostnader kvarstår om vi avslutar efter prototypen? ____________
+
+3  Beställaren kontrollerar leveransen i egen testmiljö
+[ ] Hämta avtalad version av källkoden med eget konto.
+[ ] Följ instruktionerna i en ren miljö med egna inställningar.
+[ ] Kör ett vanligt fall och kontrollera resultatet mot facit.
+[ ] Kör ett avsiktligt fel och kontrollera att testet upptäcker det.
+[ ] Låt en annan utvecklare ändra ett testfall och köra om det.
+[ ] Anteckna vilka moment som krävde leverantörens hjälp.
+Version, datum och granskare ________________________________________
+Kvarstående hinder, ansvarig och nytt provdatum _____________________
+Beslut efter testet   [ ] Avsluta   [ ] Rätta och prova igen   [ ] Begär separat offert för drift

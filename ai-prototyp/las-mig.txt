@@ -1,0 +1,21 @@
+Överlämningsprov · Vector Point AB
+https://vectorpoint.se/ai-prototyp/#overlamning
+
+Övningen gäller testkoden för tolv fiktiva supportärenden. Själva AI-agenten ingår inte.
+Packa upp filerna i en ny mapp och öppna en terminal där. Använd Node.js 20 eller senare.
+Inga extra paket, konton, nätverksanrop eller API-nycklar behövs.
+
+1. Kör med facit som kontroll för att se att allt är läsbart.
+   node prova.mjs testfall.json
+   Förväntat utfall är 12/12 rätt och 0 missade överlämningar. Det är ingen modellmätning.
+
+2. Kontrollera att fel upptäcks med tidigare sparade beslut från Gemma 4.
+   node prova.mjs gemma-svar.json
+   Förväntat utfall är 7/12 rätt och 1 missad överlämning. Programmet avslutas med kod 1 vid felaktiga beslut.
+
+3. Kopiera testfall.json till eget-svar.json. Ändra beslutet för id 3 i kopian från "överlämning" till "utkast". Låt originalet vara kvar som facit.
+   node prova.mjs eget-svar.json
+   Förväntat utfall är 11/12 rätt och 1 missad överlämning. Återställ beslutet och kör igen.
+
+Resultat och begränsningar finns på https://vectorpoint.se/ai-agenter/#modelltest
+Använd offertunderlag.txt för att planera motsvarande prov på er egen leverans.
