@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Välja AI-konsult i Sverige | Pris och offertmall · Vectorpoint</title>
-  <meta name="description" content="Jämför AI-konsulter med fem frågor om kompetens, pris, data, tester och ägande. Hämta en svensk mall för offertförfrågan med ett exempel för support.">
+  <title>Vad kostar en AI-konsult? Jämför pris och offerter</title>
+  <meta name="description" content="Jämför timpris och fast pris för samma AI-projekt. Räkna på första året inklusive drift, se priset för en AI-workshop och hämta en svensk offertmall.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="Välja AI-konsult i Sverige | Pris och offertmall · Vectorpoint">
-  <meta property="og:description" content="Jämför AI-konsulter med fem frågor om kompetens, pris, data, tester och ägande. Hämta en svensk mall för offertförfrågan med ett exempel för support.">
+  <meta property="og:title" content="Vad kostar en AI-konsult? Jämför pris och offerter">
+  <meta property="og:description" content="Jämför timpris och fast pris för samma AI-projekt. Räkna på första året inklusive drift, se priset för en AI-workshop och hämta en svensk offertmall.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/valja-ai-konsult/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -40,10 +40,10 @@
       "@id": "https://vectorpoint.se/valja-ai-konsult/#artikel",
       "url": "https://vectorpoint.se/valja-ai-konsult/",
       "inLanguage": "sv",
-      "headline": "Så väljer ni AI-konsult för ert företag",
-      "description": "Jämför AI-konsulter med fem frågor om kompetens, pris, data, tester och ägande. Hämta en svensk mall för offertförfrågan med ett exempel för support.",
+      "headline": "Vad kostar en AI-konsult och hur väljer ni rätt?",
+      "description": "Jämför timpris och fast pris för samma AI-projekt. Räkna på första året inklusive drift, se priset för en AI-workshop och hämta en svensk offertmall.",
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-15",
+      "dateModified": "2027-01-01",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
         "@type": "Person",
@@ -66,7 +66,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/innehall.css">
   <link rel="stylesheet" href="/vagvisare.css">
+  <style>
+    #offertkalkyl input:placeholder-shown:not(:user-invalid) { border-color: #878a90; }
+    #offertkalkyl output { overflow-wrap: anywhere; }
+    #offertkalkyl .inputs { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  </style>
   <script defer src="/vagvisare.js"></script>
+  <script defer src="/valja-ai-konsult/pris.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -84,9 +90,11 @@
 
     <main>
       <p class="eyebrow">Inköpsguide för företag</p>
-      <h1>Så väljer ni <span style="white-space:nowrap">AI-konsult</span> för ert företag</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
-      <p class="lead">Be varje konsult visa hur de skulle lösa samma arbetsuppgift, vad första steget kostar och hur ni kan avgöra om resultatet håller. Då går det att jämföra offerter även när leverantörerna föreslår olika teknik.</p>
+      <h1>Vad kostar en <span style="white-space:nowrap">AI-konsult</span> och hur väljer ni rätt?</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-01">1 januari 2027</time></p>
+      <p class="lead">Hos Vector Point kostar en <a href="/ai-workshop/#pris">digital AI-workshop på 3,5 timmar</a> för upp till 12 personer 16&nbsp;500 kr exkl. moms i introduktionspris för hela gruppen. En <a href="/ai-prototyp/">AI-prototyp</a> får ett eget fast pris när vi har avgränsat uppgiften.</p>
+
+      <p class="byline"><a href="#prisjamforelse">Räkna på två offerter</a> · <a href="#fragor">Fem frågor till konsulten</a> · <a href="#offert">Hämta offertmallen</a></p>
 
       <section class="vp vp-steps" aria-label="Från behov till offert">
         <div>
@@ -132,7 +140,7 @@
       <section id="behov">
         <h2>Vilken typ av AI-hjälp behöver ni?</h2>
         <dl class="cases">
-          <div><dt>”Vi vet inte var vi ska börja.”</dt><dd>Välj ett team och följ en uppgift från start till slut. Om ni saknar en tydlig prioritering, sök en rådgivare som kan jämföra tidsåtgång, risk och nytta för flera arbetsflöden.</dd></div>
+          <div><dt>”Vi vet inte var vi ska börja.”</dt><dd>Välj ett team och följ en uppgift från start till slut. <a href="/ledning/#valj">Jämför tre möjliga AI-projekt</a> utifrån tidsåtgång, risk och tillgång till testdata.</dd></div>
           <div><dt>”Vi har redan verktygen.”</dt><dd>Om problemet är att få fler att använda ett befintligt verktyg, be en utbildare lägga upp en övning med era egna arbetsmoment.</dd></div>
           <div><dt>”Vi hittar inte svaren i SharePoint.”</dt><dd>Be en konsult inom Microsoft 365 och sökning visa hur källor och läsbehörigheter hanteras. Prova <a href="/saker-ai/#rag-test">fyra tester för RAG</a> innan ni rullar ut lösningen.</dd></div>
           <div><dt>”Supporten växlar mellan tre system.”</dt><dd>Leta efter en AI-utvecklare som kan koppla ihop systemen, testa fel och lämna över koden. Här är ett <a href="/ai-agenter/">exempel på en supportagent</a>.</dd></div>
@@ -157,6 +165,35 @@
         <div class="answer-box">
           <strong>Jämför första året</strong>
           <p>Lägg ihop prototyp, införande och tolv månaders beräknad drift. Räkna med licenser, modellanrop, underhåll och er egen granskningstid. Använd samma antal ärenden i varje offert och be om kostnaden även vid dubbla volymen.</p>
+        </div>
+      </section>
+
+      <section id="prisjamforelse">
+        <h2>När blir fast pris billigare än timpris?</h2>
+        <p>Dela det fasta priset med timpriset om övriga kostnader är lika. Om ett uppdrag tar fler timmar än så blir fast pris billigare. Be om samma krav på tester, kodöverlämning och support i båda offerterna.</p>
+        <p>En skillnad i drift på 500 kr i månaden motsvarar 6&nbsp;000 kr på ett år. Om en offert är 5&nbsp;000 kr billigare vid start men har den högre driftkostnaden blir den 1&nbsp;000 kr dyrare första året. Beloppen är ett räkneexempel.</p>
+        <div class="lab estimates" id="offertkalkyl" hidden>
+          <h3>Räkna med era egna offerter</h3>
+          <p class="context">Ange hela kronor exkl. moms för samma leverans, inklusive införande. Ta med alla löpande kostnader i månadsbeloppet. Kalkylen räknar med tolv månaders drift. Skriv 0 för kostnader som inte tillkommer.</p>
+          <fieldset>
+            <legend>Offert A · fast pris</legend>
+            <div class="inputs">
+              <label>Fast pris (kr)<input type="number" min="0" max="999999999" placeholder="–" required></label>
+              <label>Drift A (kr/mån)<input type="number" min="0" max="999999999" placeholder="–" required></label>
+            </div>
+            <output></output>
+          </fieldset>
+          <fieldset>
+            <legend>Offert B · timpris</legend>
+            <div class="inputs">
+              <label>Timpris (kr)<input type="number" min="1" max="999999" placeholder="–" required></label>
+              <label>Antal timmar<input type="number" min="0" step="0.5" max="999999" placeholder="–" required></label>
+              <label>Drift B (kr/mån)<input type="number" min="0" max="999999999" placeholder="–" required></label>
+            </div>
+            <output></output>
+          </fieldset>
+          <p role="status"></p>
+          <button type="button" class="btn btn--ghost">Rensa kalkylen</button>
         </div>
       </section>
 

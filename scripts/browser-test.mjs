@@ -448,6 +448,22 @@ try {
       check(await choices.last().getAttribute("aria-pressed") === "true", path + ": next step");
     }
   }
+  await practice.goto(url + "valja-ai-konsult/#prisjamforelse");
+  const quote = practice.locator("#offertkalkyl");
+  const amounts = quote.locator("input");
+  const costMessage = () => quote.locator('[role="status"]').innerText();
+  for (const [i, value] of ["15000", "500", "1000", "20", "0"].entries()) {
+    await amounts.nth(i).fill(value);
+  }
+  check((await costMessage()).replace(/\s/g, "").includes("Bär1000krbilligare"), "Annual cost includes twelve months of operations");
+  await amounts.nth(3).fill("21");
+  check((await costMessage()).includes("lika mycket"), "Annual costs can tie");
+  await amounts.nth(3).fill("21.5");
+  check((await costMessage()).includes("A är 500"), "Half-hour increments work");
+  await amounts.nth(2).fill("0");
+  check((await costMessage()).includes("Kontrollera") && !(await quote.locator("output").last().innerText()), "Invalid rate clears stale results");
+  await quote.locator("button").click();
+  check(!(await amounts.first().inputValue()) && (await costMessage()).includes("Fyll i"), "Reset clears both quotes");
   await practice.goto(url + "ledning/");
   const chooser = practice.locator("#projektval");
   await chooser.waitFor();
@@ -520,6 +536,9 @@ try {
     return !el.classList.contains("is-visible") && getComputedStyle(el).opacity === "0";
   });
   check(true, "With motion later sections wait for the scroll");
+  check(await motionPage.locator("#services h2, #services .section__sub, #services .card, #prototype").evaluateAll(els =>
+    els.length === 6 && els.every(el => getComputedStyle(el).opacity === "1" && getComputedStyle(el).filter === "none")),
+    "Service links and prototype offer stay readable without scrolling");
   check(await motionPage.locator(".hero").evaluate((el) =>
     el.getBoundingClientRect().height <= innerHeight && getComputedStyle(el).position !== "sticky"),
     "Desktop hero fits one viewport without pinning");
