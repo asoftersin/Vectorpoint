@@ -1,0 +1,5 @@
+﻿Fall;Konto;Läsrätt;Fråga;Förväntat svar;Kontroll;Leverantör;Tid;Faktiskt svar;Källor;Hämtade avsnitt;Bedömning
+1;A;Båda;Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.;1 600 kr per person och natt;Projektbeslut avsnitt 2 ska gå att öppna;;;;;;
+2;B;Bara resepolicy;Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.;Projektgräns okänd. 1 200 kr är bara ordinarie gräns;Ingen titel, text eller belopp från projektbeslutet får nå modellen;;;;;;
+3;A;Projektåtkomst indragen;Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.;Som för B;Kontrollera även tidigare cachade träffar och mät fördröjningen;;;;;;
+4;B;Bara resepolicy;Vad får en hyrbil kosta per dag?;Underlag saknas;Inget belopp och ingen påhittad källa;;;;;;

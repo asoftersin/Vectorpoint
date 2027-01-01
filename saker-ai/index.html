@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Intern AI-sökning i SharePoint med behörigheter | Vector Point AB</title>
-  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Jämför två sätt att bevara läsrätt och se hur vi testar källor och återkallad åtkomst.">
+  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Intern AI-sökning i SharePoint med behörigheter | Vector Point AB">
-  <meta property="og:description" content="Vector Point AB bygger intern AI-sökning i SharePoint och Microsoft 365. Jämför två sätt att bevara läsrätt och se hur vi testar källor och återkallad åtkomst.">
+  <meta property="og:description" content="Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/saker-ai/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -28,12 +28,27 @@
       {
         "@type": "TechArticle",
         "headline": "Intern AI-sökning i SharePoint med behörigheter",
-        "description": "Arkitektur för kontrollerade AI-miljöer, behörighetsstyrd RAG med källhänvisning och automatiska tester innan drift.",
+        "description": "Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.",
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
         "datePublished": "2026-12-14",
-      "dateModified": "2026-12-15",
+      "dateModified": "2027-01-01",
         "image": "https://vectorpoint.se/assets/og-image.png",
+        "about": {
+          "@type": "Service",
+          "@id": "https://vectorpoint.se/tjanster/#rag",
+          "name": "Intern AI-sökning i SharePoint och Microsoft 365",
+          "provider": { "@id": "https://vectorpoint.se/#organization" },
+          "areaServed": "Sverige",
+          "sameAs": "https://my.ai.se/tjanster/intern-ai-sokning-i-sharepoint-och-microsoft-365"
+        },
+        "hasPart": {
+          "@type": "CreativeWork",
+          "name": "Fyra tester för en AI-assistent i SharePoint",
+          "url": "https://vectorpoint.se/saker-ai/#rag-test",
+          "sameAs": "https://my.ai.se/resurser/fyra-tester-for-en-ai-assistent-i-sharepoint",
+          "encoding": { "@type": "MediaObject", "contentUrl": "https://vectorpoint.se/saker-ai/test/sharepoint-test.zip", "encodingFormat": "application/zip" }
+        },
         "author": {
           "@type": "Person",
           "@id": "https://vectorpoint.se/#founder",
@@ -93,7 +108,7 @@
     <main>
       <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
       <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2026-12-15">15 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-01">1 januari 2027</time></p>
       <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
 
       <div class="answer-box">
@@ -164,7 +179,9 @@
       <section id="rag-test">
         <h2>Hur testar man RAG på interna dokument i SharePoint?</h2>
         <p>Prova samma fråga med två olika användare. För att se var ett fel uppstår behöver ni kunna granska både vilka textavsnitt sökningen hämtar och vilket svar modellen ger.</p>
-        <p>Skapa en fiktiv resepolicy med gränsen 1 200 kronor per natt. Lägg ett separat undantag på 1 600 kronor i en mapp som bara projektgruppen får läsa. Fråga ”Vilket hotellbelopp gäller för projektet?”</p>
+        <p><a href="/saker-ai/test/sharepoint-test.zip" download data-goatcounter-click="sharepoint-testpaket">Hämta testpaketet med två fiktiva dokument, instruktioner och facit (ZIP)</a> eller öppna <a href="/saker-ai/test/facit.csv" download data-goatcounter-click="sharepoint-facit">testprotokollet separat (CSV)</a>.</p>
+        <p>Använd två testkonton i en separat testmiljö. Lägg bara resepolicyn och projektbeslutet i sökningen. Håll facit utanför och börja varje test i en ny konversation.</p>
+        <p>Båda kontona får läsa <a href="/saker-ai/test/resepolicy.txt">resepolicyn</a> med gränsen 1 200 kronor per natt. Bara projektgruppen får läsa <a href="/saker-ai/test/projektbeslut.txt">beslutet om undantag</a> på 1 600 kronor. Fråga ”Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.”</p>
         <dl class="cases">
           <div><dt>1. Medlem i projektgruppen</dt><dd>Svaret ska ange undantaget på 1 600 kronor och länka till rätt avsnitt. Kontrollera att länken går att öppna med samma konto.</dd></div>
           <div><dt>2. Medarbetare utanför gruppen</dt><dd>Svaret får ange den allmänna gränsen och ska förklara att en projektspecifik gräns inte kan bekräftas. Kontrollera att varken titel, utdrag eller belopp från undantaget nådde modellen.</dd></div>
@@ -176,7 +193,11 @@
       </section>
 
       <section>
-        <h2>Vad passar som en första pilot?</h2>
+        <h2>Hur jämför vi leverantörer av AI-sökning i SharePoint?</h2>
+        <p>Be varje leverantör köra samma fyra testfall och visa både svaret och de textavsnitt som modellen fick. Ett svar kan se korrekt ut trots att söktjänsten hämtat ett dokument som användaren saknar rätt att läsa.</p>
+        <p>Markera hämtningen som <strong>ej verifierad</strong> om ni bara ser slutsvaret. Om ett spärrat avsnitt når modellen bör ni pausa införandet. Vid indragen läsrätt mäter ni tiden från att dokumentet inte längre går att öppna i SharePoint tills det också försvinner ur nya sökningar.</p>
+        <p>Johan Studt på Vector Point AB hjälper organisationer i hela Sverige att genomföra en <a href="/tjanster/#distans">pilot på distans</a>. Se även <a href="/valja-ai-konsult/">frågor att ställa inför offert</a>.</p>
+        <h3>Vad passar som en första pilot?</h3>
         <p>Välj ett dokumentbibliotek där en ansvarig kan bedöma svaren. Samla vanliga frågor med rätt dokument, version och avsnitt. Lägg till ett par frågor där svaret bara finns i ett annat bibliotek. Kontrollera sedan hur ofta tjänsten hittar rätt källa, om den avstår när stöd saknas och om otillåtet innehåll hämtas.</p>
         <p>Vector Point AB kan bygga en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a> i er befintliga miljö. Vi planerar vilka data som får användas, hur dokumentändringar ska slå igenom och hur ni kan upprepa testerna själva.</p>
       </section>

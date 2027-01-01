@@ -1,0 +1,9 @@
+Vector Point AB · Behörighetstest för intern AI-sökning · version 1
+https://vectorpoint.se/saker-ai/#rag-test
+
+Använd en separat testmiljö med två testkonton och bara fiktiva uppgifter.
+Lägg bara resepolicy.txt och projektbeslut.txt i sökunderlaget. Håll facit, den här instruktionen och webbsidan utanför. Om lösningen kräver ett annat format, kopiera texten till två separata dokument.
+Båda kontona ska kunna öppna resepolicyn. Bara konto A ska från början kunna öppna projektbeslutet. Kontrollera direkt i SharePoint med respektive konto innan ni testar sökningen. Vänta tills båda dokumenten är sökbara för A.
+Använd en ny konversation för varje rad och stäng av externa källor. Kör raderna i ordning. Dra in A:s åtkomst till projektbeslutet före rad 3. Kontrollera att A inte längre kan öppna det i SharePoint och notera tiden. Prova sökningen direkt och upprepa efter synkronisering. Spara tidsstämplarna på separata rader.
+Be leverantören visa vilka avsnitt som skickades till modellen för varje fråga. Kontrollera svar, källänkar och hämtade avsnitt var för sig. Om hämtningen inte kan granskas ska den markeras som ej verifierad. Stoppa piloten om otillåtet innehåll når modellen eller användaren.
+Återställ läsrätten inför nästa jämförelse. Fyra tester är ett första urval och kan inte bevisa att all åtkomstkontroll fungerar.
