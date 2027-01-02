@@ -238,7 +238,7 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "valja-ai-konsult", "ai-konsult-goteborg"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "valja-ai-konsult", "ai-konsult-goteborg"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
@@ -406,11 +406,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href").then((href) => /^https:\/\/cal\.com\/johan-studt\/15min\?title=./.test(href)),
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai"].includes(path))
       check(await fallback.locator('.navlinks [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
@@ -439,6 +439,9 @@ try {
       "ai-forordningen-utbildningskrav": ["utbildningslogg.xlsx"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
+    if (path === "vad-kostar-ai") {
+      check(!await fallback.locator("#kostnadskalkyl .inputs").isVisible() && await fallback.locator("#kostnadskalkyl").getByText("25 920 kr").isVisible(), "Licence costs are readable without JS and show no dead fields");
+    }
     if (path === "ai-prototyp") {
       await fallback.locator("#overlamning summary").click();
       check(await fallback.locator("#overlamning code").count() === 2, "Both handover commands available");
@@ -470,7 +473,7 @@ try {
       const file = await download(fallback, fallback.locator('a[download][href$="' + name + '"]'));
       check(!await file.failure() && file.suggestedFilename() === name, path + ": downloads " + name + " without JS");
     }
-    check(await fallback.locator(".lab:visible").count() === 0, path + ": no inactive controls without JS");
+    check(await fallback.locator(".lab :is(input, select, textarea, button):visible").count() === 0, path + ": no inactive controls without JS");
   }
   await noJs.close();
   });
@@ -518,6 +521,26 @@ try {
   check((await costMessage()).includes("Kontrollera") && !(await quote.locator("output").last().innerText()), "Invalid rate clears stale results");
   await quote.locator("button").click();
   check(!(await amounts.first().inputValue()) && (await costMessage()).includes("Fyll i"), "Reset clears both quotes");
+  await practice.goto(url + "vad-kostar-ai/#rakna");
+  const licences = practice.locator("#kostnadskalkyl");
+  const [seats, hourCost] = [licences.locator("input").first(), licences.locator("input").last()];
+  const licence = async (row) => (await licences.locator("tbody tr").nth(row).innerText()).replace(/\s/g, "");
+  check((await licence(0)).includes("2160kr") && (await licence(0)).includes("25920kr") && (await licence(0)).includes("22min"), "Licence costs are right from the start");
+  await seats.fill("201");
+  check((await licence(0)).includes("högst200") && (await licence(1)).includes("högst150") && (await licence(3)).includes("40341kr"), "Licence limits replace sums for larger groups");
+  await seats.fill("301");
+  check((await licence(2)).includes("högst300") && (await licence(4)).includes("86327kr"), "Only the large-organisation licence fits above 300 people");
+  await seats.fill("1");
+  check((await licence(1)).includes("minst2") && (await licences.locator("caption").innerText()).includes("1 person"), "Claude Team needs two people");
+  await hourCost.fill("250");
+  check((await licence(0)).includes("44min"), "Time to save follows the hourly cost");
+  await hourCost.fill("0");
+  check((await licence(0)).includes("180kr") && !(await licence(0)).includes("min") && (await licences.locator("[role=status]").innerText()).includes("timkostnad"), "Invalid hourly cost keeps the licence cost");
+  await hourCost.fill("500");
+  for (const value of ["0", "", "2.5"]) {
+    await seats.fill(value);
+    check((await licences.locator("[role=status]").innerText()).includes("Ange") && !/\d\s?kr/.test(await licences.locator("tbody").innerText()), "Invalid number of people clears the sums: " + (value || "empty"));
+  }
   await practice.goto(url + "ledning/");
   const chooser = practice.locator("#projektval");
   await chooser.waitFor();

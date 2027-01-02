@@ -32,6 +32,8 @@ const requiredFiles = [
   "ai-agenter/testprotokoll.csv",
   "valja-ai-konsult/index.html",
   "valja-ai-konsult/offertforfragan.txt",
+  "vad-kostar-ai/index.html",
+  "vad-kostar-ai/rakna.js",
   "404.html",
 ];
 
@@ -410,6 +412,25 @@ const checks = [
       pages.get("ai-workshop/")?.includes("16&nbsp;500") && ["10&nbsp;000", "35&nbsp;000"].every(price => training.includes(price) && pages.get("ai-workshop/").includes(price)) &&
       ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/"')) &&
       pages.get("ai-workshop/").includes('id="boka"');
+  })()],
+  ["AI licence prices, sums and savings agree on the page and wherever they are repeated", (() => {
+    const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/\s+/g, " ");
+    const page = pages.get("vad-kostar-ai/");
+    if (!page) return false;
+    const text = clean(page.slice(page.indexOf("<main>"), page.indexOf("</main>")));
+    const kr = (value, decimals = 0) => value.toFixed(decimals).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
+    const [basic, standard, premium, addon, large] = [66.91, 133.82, 210.29, 200.70, 286.80];
+    const [standardCopilot, premiumCopilot, claude] = [224.63, 305.87, 18 * 11.2275];
+    const rows = [...page.matchAll(/<tr role="row" data-pris="([\d.]+)"[^>]*>([^]*?)<\/tr>/g)].map(([, price, cells]) => [Number(price), clean(cells)]);
+    const expected = [180, claude, standardCopilot - standard, addon, large];
+    return rows.length === 5 && rows.every(([price, cells], i) => Math.abs(price - expected[i]) < .005 &&
+        cells.includes(kr(price * 12)) && cells.includes(kr(price * 144)) && cells.includes(Math.ceil(price / 500 * 60) + " min")) &&
+      [[basic, standardCopilot], [standard, standardCopilot], [premium, premiumCopilot]].every(([now, bundle]) =>
+        [now, now + addon, bundle, now + addon - bundle].every(value => text.includes(kr(value, 2)))) &&
+      text.includes(kr((standard + addon - standardCopilot) * 144)) &&
+      [llms, llmsFull].every(file => ["200,70 kr", "286,80 kr", "90,81 kr", "180 kr", "18 euro"].every(price => file.includes(price))) &&
+      pages.get("chatgpt-utbildning/").includes("220 kronor per person och månad, eller 180 kronor") &&
+      pages.get("claude-utbildning/").includes("18 euro per person och månad");
   })()],
   ["municipal summary test matches the raw answers", (() => {
     const page = pages.get("ai-utbildning-kommun/");

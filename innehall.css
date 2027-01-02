@@ -109,6 +109,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 .estimates fieldset { position: relative; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .estimates legend { margin-bottom: 14px; }
 .estimates .inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.estimates .inputs[hidden] { display: none; }
 .estimates label { display: flex; flex-direction: column; justify-content: space-between; font-size: .85rem; line-height: 1.4; color: var(--dim); }
 .estimates input { display: block; width: 100%; font: 500 1rem var(--sans); padding: 10px; min-height: 46px; border-radius: 6px; border: 1px solid #878a90; margin-top: 6px; }
 .estimates input:invalid { border-color: #a53520; }
@@ -138,6 +139,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 .dokument p + p { margin-top: 10px; }
 .dokument ol { padding-left: 22px; color: var(--dim); font-size: .95rem; }
 .dokument li + li { margin-top: 4px; }
+.estimates .tabell { margin: 20px 0 0; border: 0; border-radius: 0; }
 .tabell + p, .dokument + p { margin-top: 16px; }
 /* Hela ord i tabellerna. Smala skärmar rullar tabellen i sidled. */
 .tabell th, .tabell td { overflow-wrap: break-word; }
@@ -185,6 +187,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .tabell--kort td::before { content: attr(data-rubrik); color: var(--muted); }
   .tabell--kort td:first-child { display: block; font-weight: 600; padding-bottom: 6px; }
   .tabell--kort td:first-child::before { content: none; }
+  .tabell--kort td:first-child:has(> strong + br) { font-weight: 400; }
+  .estimates .tabell--kort caption, .estimates .tabell--kort tr { padding-inline: 0; }
 }
 /* En lång tabell i en details delar ram med den, och i mobilen tar varje rad två rader i stället för ett kort. */
 details > .tabell:last-child { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
