@@ -238,7 +238,7 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp", "ledning"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
@@ -577,9 +577,10 @@ try {
   const recommendation = () => chooser.locator("p[role=status]").innerText();
   const supportChoice = chooser.locator("select").first();
   const supportHours = chooser.locator("input").first();
-  check((await recommendation()).includes("Veckorapport"), "Choose a feasible pilot over unavailable data");
+  check((await recommendation()).includes("veckorapport"), "Choose a feasible pilot over unavailable data");
   await supportChoice.selectOption("ready");
-  check((await recommendation()).includes("Supportmejl"), "Approved data changes recommendation");
+  check((await recommendation()).includes("supportmejl"), "Approved data changes recommendation");
+  check((await chooser.locator("output").allInnerTexts()).join("|") === "Möjligt att testa. Sparar mest tid just nu.|Utse någon som kan avgöra om resultatet är rätt.|Möjligt att testa.", "The chosen row says so next to the field that was changed");
   await supportHours.fill("9");
   check((await recommendation()).includes("lika stor"), "Equal gains are a tie");
   await supportHours.fill("");
@@ -589,8 +590,9 @@ try {
   await chooser.locator("input").last().fill("0");
   check((await recommendation()).includes("Avvakta"), "Risk and no time savings prevent recommendation");
   await chooser.locator("button").click();
-  check((await recommendation()).includes("Veckorapport") && await supportHours.inputValue() === "16", "Restore pilot example");
+  check((await recommendation()).includes("veckorapport") && await supportHours.inputValue() === "16", "Restore pilot example");
   check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Pilot choice fits mobile");
+  check(await practice.locator("#vanligt .stapel li").evaluateAll((rows) => rows.length === 7 && rows.every((row) => Math.round(parseFloat(row.querySelector("i").style.getPropertyValue("--andel"))) === parseInt(row.querySelector("b").textContent))), "The bars for what companies use AI for match their figures");
   await practice.goto(url + "tjanster/");
   const correct = practice.locator(".vp-receipt button");
   const totals = practice.locator(".vp-total");

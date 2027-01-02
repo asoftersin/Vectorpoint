@@ -8,6 +8,21 @@ Använd [arbetsbladet för kartläggning](ai-konsult-goteborg/arbetsblad.txt) f�
 
 [Arbetsblad för en intern workshop på 45 minuter](ai-prototyp/pilotbeslut.txt) hjälper er välja mellan tre projekt. Jämför tillgång till testdata, tid för granskning och vilka fel som ska stoppa en pilot. [Se ett exempel på ett beslut](https://vectorpoint.se/ai-prototyp/#prioritera).
 
+[Kom igång med ert första AI-projekt](https://vectorpoint.se/ledning/). Här finns SCB:s siffror för vad svenska företag använder AI till, fem exempel på första projekt och ett verktyg för att jämföra idéer.
+
+## Vad kostar det?
+
+En första AI-prototyp kostar från 49 000 kr exkl. moms hos Vector Point. Priset är fast före start och ni äger kod, tester och dokumentation.
+
+- [Vad kostar en AI-prototyp i Sverige?](https://vectorpoint.se/ai-prototyp/#pris)
+- [Vad kostar en AI-agent för kundtjänst?](https://vectorpoint.se/vad-kostar-ai-agent/) Med uppmätt kostnad per ärende för tre Claude-modeller. [Metod, data och kod](vad-kostar-ai-agent/README.md).
+- [Vad kostar AI för företag?](https://vectorpoint.se/vad-kostar-ai/)
+- [AI-utbildning för företag](https://vectorpoint.se/ai-utbildning/) i ChatGPT, Copilot och Claude.
+
+## Egen undersökning
+
+[Vad säger 60 svenska kommuners AI-regler?](https://vectorpoint.se/kommuners-ai-policy/) Två AI-modeller läste 69 styrdokument åt oss den 2 januari 2027. I 27 av 60 kommuner säger reglerna att medarbetaren ska få utbildning eller rätt kunskap om AI. [Metod, kodbok och data](kommuners-ai-policy/README.md).
+
 ## Svenska arbetsprov och verktyg
 
 - [Hur ofta missar AI att lämna över ett kundärende?](https://vectorpoint.se/ai-kundtjanst-test/) Fyra modeller bedömde 60 påhittade svenska kundärenden. [Testdata, alla beslut och kod](ai-kundtjanst-test/README.md).

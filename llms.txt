@@ -31,7 +31,7 @@
 ## Kärnsidor
 - [Startsida](https://vectorpoint.se/): Erbjudande, tre kärnuppdrag, arbetssätt, exempel, grundarens bakgrund, FAQ och direkt bokning.
 - [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och val mellan standardverktyg, regler och automatisering i kod.
-- [Kom igång med AI i företaget](https://vectorpoint.se/ledning/). Johan Studt hjälper företag i hela Sverige att välja och bygga ett första AI-projekt. Jämför tre idéer och följ en veckorapport från mätbart mål till beslut om drift.
+- [Kom igång med AI i företaget](https://vectorpoint.se/ledning/). Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt och bygger det. Prototyp till fast pris från 49 000 kr exkl. moms, kunden äger koden. Med SCB:s siffror för vad svenska företag använder AI till 2026, fem exempel på första projekt och ett verktyg för att jämföra idéer.
 - [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - [Säker AI och RAG](https://vectorpoint.se/saker-ai/): Intern AI-sökning i SharePoint med källhänvisningar och olika läsrätt. Jämför delegerad Microsoft Search med ett separat index och se hur indragen åtkomst testas.
 - [Korta filmer om AI på svenska](https://vectorpoint.se/filmer/): Johan Studt provar AI på riktiga uppgifter och visar vad som fungerar och vad som går fel. Varje film har en beskrivning i text, och många har en guide med prompter. [På jobbet](https://vectorpoint.se/filmer/#jobb), [bygg själv](https://vectorpoint.se/filmer/#bygg) och [förstå AI](https://vectorpoint.se/filmer/#forsta).
