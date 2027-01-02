@@ -801,6 +801,11 @@ try {
       check(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": the guide fits a 320 px phone");
       check((await book.boundingBox()).height >= 44, path + ": the booking link in the offer is easy to tap");
     }
+    await guide.setViewportSize({ width: 390, height: 844 });
+    for (const path of "arkiv bilder claude harness hylla lokal mote muse ritning tolk trappa".split(" ")) {
+      await guide.goto(url + path + "/", { waitUntil: "domcontentloaded" });
+      check(await onFirstScreen(guide, ".steps > li:first-child h2"), path + ": the first step is visible below the question about work");
+    }
     await guide.goto(url + "hylla/", { waitUntil: "load" });
     await guide.locator('[data-goatcounter-click="hylla-kopiera-2"]').click();
     await guide.locator('[data-goatcounter-click="hylla-kopiera-2"]').click();
