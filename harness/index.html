@@ -142,7 +142,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -159,6 +169,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-20">20 december 2026</time></p>
       <p class="lead">En kodagent har två delar. <strong>Modellen</strong> är hjärnan, och den kör vi i Ollama. <strong>Harnessen</strong> är kroppen som låter modellen läsa filer och köra kommandon, och där tar vi Claude Code. Här är alla rader från videon.</p>
       <p class="note">Gör det på datorn, i terminalen. Jag körde Gemma 4 (gemma4:e4b) på en Mac med 16 GB minne, där tog modellen ungefär 9,5 GB. En liten modell är långsammare än molnet, så ge den några minuter.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="harness-jobb-topp"><b>Vill ni köra AI lokalt på jobbet, utan att data lämnar huset?</b> <span>Se vad vi kan bygga åt er, från 49&nbsp;000&nbsp;kr exkl. moms</span></a></p>
 
 
       <ol class="steps">
@@ -198,7 +209,7 @@
 
 assert med_moms(100) == 125
 assert med_moms(80) == 100
-print("Testet är godkänt")</pre><button type="button" data-goatcounter-click="harness-kopiera-6">Kopiera</button></div>
+print("Testet är godkänt")</pre><button type="button" data-goatcounter-click="harness-kopiera-6" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -212,11 +223,14 @@ print("Testet är godkänt")</pre><button type="button" data-goatcounter-click="
       <div class="safe"><strong>En sak till.</strong> En kodagent skriver filer och kör kommandon på din dator. Starta den i en egen mapp, och läs vad den vill göra innan du godkänner.</div>
 
 
-      <section class="jobb">
+      <section class="jobb" id="jobbet">
         <h3>Vill ni köra AI lokalt på jobbet, utan att data lämnar huset?</h3>
-        <p>Boka ett samtal om uppgiften ni vill prova. Den första prototypen bygger vi till fast pris, och ni äger koden, testerna och dokumentationen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger prototypen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-prototyp/" data-goatcounter-click="harness-prototyp">Se vad som ingår</a> <a href="https://cal.com/johan-studt/15min?title=AI-prototyp%20till%20fast%20pris" target="_blank" rel="noreferrer" data-goatcounter-click="harness-boka">Boka 15 min</a></p>
+        <p>Vi kan bygga en prototyp som körs på era egna datorer. Vi börjar med en uppgift och testar om en lokal modell räcker.</p>
+        <p class="jobb__pris">Från 49&nbsp;000&nbsp;kr exkl. moms. Fast pris före start, och ni äger koden.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger och testar med er. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20Din%20egen%20kodagent" target="_blank" rel="noreferrer" data-goatcounter-click="harness-boka">Boka 15 min gratis</a> <a href="/ai-prototyp/" data-goatcounter-click="harness-prototyp">Se vad som ingår</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om AI passar för uppgiften.</p>
+        <p class="jobb__mer">Vill ni hellre lära er själva? <a href="/ai-workshop/" data-goatcounter-click="harness-halvdag">Digital halvdag för upp till 12 personer</a>, 16&nbsp;500 kr exkl. moms.</p>
       </section>
 
       <section class="cta">
@@ -250,6 +264,7 @@ print("Testet är godkänt")</pre><button type="button" data-goatcounter-click="
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

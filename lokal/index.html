@@ -161,7 +161,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -178,6 +188,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-12">12 december 2026</time>, uppdaterad <time datetime="2026-12-14">14 december 2026</time></p>
       <p class="lead">Allt från serien i tre delar: installera, välj modell efter ditt minne och låt AI:n göra en hel hög kvitton till en tabell. När modellen är nedladdad fungerar den utan internet.</p>
       <p class="note">Gör det på datorn, Mac eller Windows. Det är gratis och du behöver inget konto. Jag har testat på en MacBook Air M1 med 16 GB minne, men inte på Windows.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="lokal-jobb-topp"><b>Vill ni läsa dokument med AI på jobbet utan att de lämnar era datorer?</b> <span>Se vad vi kan bygga åt er, från 49&nbsp;000&nbsp;kr exkl. moms</span></a></p>
 
       <ol class="steps">
         <li>
@@ -258,7 +269,7 @@ print(f"\nKlart. Totalt {total} kr. Sparat i kvitton.csv")</pre><button type="bu
         <li>
           <h2>Kör skriptet</h2>
           <p>Du behöver Python, som finns gratis på <strong>python.org</strong>. Se till att Ollama är igång. Öppna <span class="path">Terminal</span>, skriv <strong>cd</strong> och ett mellanslag, dra in mappen kvittohjälpen i fönstret och tryck på Enter. Kör sedan raden här under. På Windows heter kommandot oftast <strong>python</strong> i stället för python3.</p>
-          <div class="copy"><pre>python3 sortera.py</pre><button type="button" data-goatcounter-click="lokal-kopiera-5">Kopiera</button></div>
+          <div class="copy"><pre>python3 sortera.py</pre><button type="button" data-goatcounter-click="lokal-kopiera-5" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -284,11 +295,14 @@ print(f"\nKlart. Totalt {total} kr. Sparat i kvitton.csv")</pre><button type="bu
 
       <p class="small">Läs också hur du kan <a href="/modell/">bygga din första ML-modell i Python</a> eller <a href="/appar/">installera det Claude bygger som en app</a>.</p>
 
-      <section class="jobb">
+      <section class="jobb" id="jobbet">
         <h3>Vill ni läsa dokument med AI på jobbet utan att de lämnar era datorer?</h3>
-        <p>Boka ett samtal om uppgiften ni vill prova. Den första prototypen bygger vi till fast pris, och ni äger koden, testerna och dokumentationen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger prototypen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-prototyp/" data-goatcounter-click="lokal-prototyp">Se vad som ingår</a> <a href="https://cal.com/johan-studt/15min?title=AI-prototyp%20till%20fast%20pris" target="_blank" rel="noreferrer" data-goatcounter-click="lokal-boka">Boka 15 min</a></p>
+        <p>Vi kan bygga en prototyp som körs hos er, och testa på era egna dokument hur ofta den läser rätt.</p>
+        <p class="jobb__pris">Från 49&nbsp;000&nbsp;kr exkl. moms. Fast pris före start, och ni äger koden.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger och testar med er. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20K%C3%B6r%20AI%20p%C3%A5%20din%20egen%20dator" target="_blank" rel="noreferrer" data-goatcounter-click="lokal-boka">Boka 15 min gratis</a> <a href="/ai-prototyp/" data-goatcounter-click="lokal-prototyp">Se vad som ingår</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om AI passar för uppgiften.</p>
+        <p class="jobb__mer">Vill ni hellre lära er själva? <a href="/ai-workshop/" data-goatcounter-click="lokal-halvdag">Digital halvdag för upp till 12 personer</a>, 16&nbsp;500 kr exkl. moms.</p>
       </section>
 
       <section class="cta">
@@ -322,6 +336,7 @@ print(f"\nKlart. Totalt {total} kr. Sparat i kvitton.csv")</pre><button type="bu
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

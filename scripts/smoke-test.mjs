@@ -22,6 +22,7 @@ const requiredFiles = [
   "innehall.css",
   "kopiera.js",
   "bokarad.js",
+  "jobb.js",
   "assets/johan-portrait-168.jpg",
   "ai-prototyp/index.html",
   "ai-prototyp/jamfor.js",
@@ -192,9 +193,21 @@ const checks = [
   ["every film guide shows the offer before the follow button", (() => {
     const guides = [...pages].filter(([, s]) => s.includes("-folj-ig"));
     return guides.length >= 25 && guides.every(([path, s]) => {
-      const card = s.match(/<section class="jobb">([\s\S]*?)<\/section>/)?.[1] || "";
+      const card = s.match(/<section class="jobb"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
       return s.indexOf('class="jobb"') < s.indexOf("-folj-ig") && card.includes(`-boka"`) &&
         (card.includes('href="/ai-workshop/"') && card.includes("16&nbsp;500 kr exkl. moms") || card.includes('href="/ai-prototyp/"'));
+    });
+  })()],
+  ["the most visited guides ask about the reader's own work at the top, in the offer and after copying", (() => {
+    const price = (s) => s.replaceAll("&nbsp;", " ");
+    return "arkiv bilder claude harness hylla lokal mote muse ritning tolk trappa".split(" ").every((slug) => {
+      const s = pages.get(slug + "/");
+      const [, question, answer] = s.match(new RegExp(`<p class="jobbrad"><a href="#jobbet" data-goatcounter-click="${slug}-jobb-topp"><b>([^<]+)</b> <span>([^<]+)</span>`)) || [];
+      const card = s.match(/<section class="jobb" id="jobbet">([\s\S]*?)<\/section>/)?.[1] || "";
+      const amount = price(answer || "").match(/\d\d \d{3} kr exkl\. moms/)?.[0];
+      return amount && s.indexOf('class="jobbrad"') < s.indexOf('class="steps"') && card.includes(`<h3>${question}</h3>`) &&
+        price(card).includes(amount) && s.includes("data-jobb>") === s.includes('<script src="/jobb.js" defer>') &&
+        decodeURIComponent(card.match(/15min\?title=([^"]+)"/)?.[1] || "").startsWith("AI på jobbet, från guiden ");
     });
   })()],
   ["article dates in schema are visible on the page", subpageChecks.every(({schemas, content}) =>

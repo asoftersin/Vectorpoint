@@ -143,7 +143,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -160,6 +170,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-18">18 december 2026</time> · Uppdaterad <time datetime="2027-01-01">1 januari 2027</time></p>
       <p class="lead">Quick Write kom 17 december. Du håller in två tangenter och säger vad du vill ha skrivet. Claude skriver texten precis där markören står, i mejlet, i chatten eller i dokumentet.</p>
       <p class="note">Gör det på datorn. Det är gratis i Claudes datorapp på Free, Pro, Max och Ultra (inte Team och Enterprise än), och fortfarande beta. Kräver macOS 14 eller senare, Windows eller Linux.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="claude-jobb-topp"><b>Skriver ni samma sorts mejl om och om igen på jobbet?</b> <span>Se halvdagen för upp till 12 personer, 16&nbsp;500&nbsp;kr exkl. moms</span></a></p>
 
 
       <ol class="steps">
@@ -177,7 +188,7 @@
         <li>
           <h2>Säg vad den ska skriva</h2>
           <p>Ställ markören i ett mejl. Håll in <strong>höger Command + höger Option</strong> (Windows: höger Ctrl + höger Shift) och säg vad du vill ha, till exempel:</p>
-          <div class="copy"><pre>Svara att torsdag funkar, men kan vi ta två?</pre><button type="button" data-goatcounter-click="claude-kopiera-3">Kopiera</button></div>
+          <div class="copy"><pre>Svara att torsdag funkar, men kan vi ta två?</pre><button type="button" data-goatcounter-click="claude-kopiera-3" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -203,11 +214,13 @@
 
       <p class="safe"><strong>Vad händer när hela supportteamet ska skriva svar?</strong> Prova att ställa samma fråga från två konton. Om bara en av er får läsa ett internt dokument ska det också märkas i svaren och källorna. <a href="/saker-ai/#rag-test">Testa behörigheter i SharePoint</a> och se <a href="/ai-agenter/#overlamning">när en handläggare behöver ta över</a>.</p>
 
-      <section class="jobb">
-        <h3>Vill ni få AI att spara tid på hela arbetsplatsen?</h3>
-        <p>Digital halvdag för upp till 12 personer. Ni övar på era egna arbetsuppgifter. 16&nbsp;500 kr exkl. moms för hela gruppen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-workshop/" data-goatcounter-click="claude-halvdag">Se halvdagen</a> <a href="/claude-utbildning/" data-goatcounter-click="claude-claude-utbildning">Claude-utbildning för företag</a> <a href="https://cal.com/johan-studt/15min?title=AI-utbildning%20f%C3%B6r%20personalen" target="_blank" rel="noreferrer" data-goatcounter-click="claude-boka">Boka 15 min</a></p>
+      <section class="jobb" id="jobbet">
+        <h3>Skriver ni samma sorts mejl om och om igen på jobbet?</h3>
+        <p>På en digital halvdag övar upp till 12 av er på era egna mejl och dokument.</p>
+        <p class="jobb__pris">16&nbsp;500 kr exkl. moms för hela gruppen. Introduktionspris.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20Claude%20skriver%20dina%20mejl" target="_blank" rel="noreferrer" data-goatcounter-click="claude-boka">Boka 15 min gratis</a> <a href="/ai-workshop/" data-goatcounter-click="claude-halvdag">Se halvdagen</a> <a href="/claude-utbildning/" data-goatcounter-click="claude-claude-utbildning">Claude-utbildning för företag</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om halvdagen passar er.</p>
       </section>
 
       <section class="cta">
@@ -241,6 +254,7 @@
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

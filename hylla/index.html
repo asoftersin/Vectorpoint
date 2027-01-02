@@ -142,7 +142,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -159,6 +169,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-24">24 december 2026</time></p>
       <p class="lead">Claude kan rita en möbel efter dina mått och ge dig kaplista, inköpslista och byggsteg. Här är prompten från videon och hur du gör den till din egen.</p>
       <p class="note">3D Builds är i beta och kräver Claude Pro, Max eller Ultra. Knapparna är på engelska, men du kan skriva på svenska. Byt ut det som står inom [hakparenteser] mot dina egna mått.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="hylla-jobb-topp"><b>Räknar ni material efter kundens mått?</b> <span>Se vad vi kan bygga åt er, från 49&nbsp;000&nbsp;kr exkl. moms</span></a></p>
 
 
       <ol class="steps">
@@ -170,7 +181,7 @@
         <li>
           <h2>Klistra in prompten</h2>
           <p>Öppna en ny chatt på <span class="path">claude.ai</span> och klistra in. Byt måtten, virket och verktygen till dina:</p>
-          <div class="copy"><pre>Använd 3D Builds. Rita en bokhylla som passar exakt under mitt snedtak. Väggen är [160] cm bred. Taket är [180] cm högt till vänster och sluttar rakt ner till [80] cm till höger. Hyllan ska vara [30] cm djup och byggas av [18 mm limfog i furu] från byggvaruhuset. Lämna 1 cm luft mot taket. Sätt stående stöd där hyllplanen annars blir för långa. Jag har [cirkelsåg, sticksåg och skruvdragare]. Ge mig en kaplista med mått i centimeter, en inköpslista och byggsteg på svenska. Testa sen om det längsta hyllplanet håller när det är fullt med böcker.</pre><button type="button" data-goatcounter-click="hylla-kopiera-2">Kopiera</button></div>
+          <div class="copy"><pre>Använd 3D Builds. Rita en bokhylla som passar exakt under mitt snedtak. Väggen är [160] cm bred. Taket är [180] cm högt till vänster och sluttar rakt ner till [80] cm till höger. Hyllan ska vara [30] cm djup och byggas av [18 mm limfog i furu] från byggvaruhuset. Lämna 1 cm luft mot taket. Sätt stående stöd där hyllplanen annars blir för långa. Jag har [cirkelsåg, sticksåg och skruvdragare]. Ge mig en kaplista med mått i centimeter, en inköpslista och byggsteg på svenska. Testa sen om det längsta hyllplanet håller när det är fullt med böcker.</pre><button type="button" data-goatcounter-click="hylla-kopiera-2" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -188,11 +199,14 @@
       <div class="safe"><strong>Innan du sågar.</strong> Jag har inte byggt hyllan, det är en 3D-modell. Belastningstestet är en uppskattning av ett hyllplan i taget och testar inte om hyllan kan tippa. Mät själv, låt någon kunnig titta på ritningen och fäst alltid hyllan i väggen.</div>
 
 
-      <section class="jobb">
-        <h3>Vill ni ha hjälp att använda AI på er arbetsplats?</h3>
-        <p>Digital halvdag för upp till 12 personer. Ni övar på era egna arbetsuppgifter. 16&nbsp;500 kr exkl. moms för hela gruppen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-workshop/" data-goatcounter-click="hylla-halvdag">Se halvdagen</a> <a href="/claude-utbildning/" data-goatcounter-click="hylla-claude-utbildning">Claude-utbildning för företag</a> <a href="https://cal.com/johan-studt/15min?title=AI-utbildning%20f%C3%B6r%20personalen" target="_blank" rel="noreferrer" data-goatcounter-click="hylla-boka">Boka 15 min</a></p>
+      <section class="jobb" id="jobbet">
+        <h3>Räknar ni material efter kundens mått?</h3>
+        <p>Vi kan bygga en prototyp som gör ett första förslag till materiallista och offert. Ni kontrollerar innan något skickas.</p>
+        <p class="jobb__pris">Från 49&nbsp;000&nbsp;kr exkl. moms. Fast pris före start, och ni äger koden.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger och testar med er. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20Hylla%20f%C3%B6r%20snedtak" target="_blank" rel="noreferrer" data-goatcounter-click="hylla-boka">Boka 15 min gratis</a> <a href="/ai-prototyp/" data-goatcounter-click="hylla-prototyp">Se vad som ingår</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om AI passar för uppgiften.</p>
+        <p class="jobb__mer">Vill ni hellre lära er själva? <a href="/ai-workshop/" data-goatcounter-click="hylla-halvdag">Digital halvdag för upp till 12 personer</a>, 16&nbsp;500 kr exkl. moms.</p>
       </section>
 
       <section class="cta">
@@ -226,6 +240,7 @@
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

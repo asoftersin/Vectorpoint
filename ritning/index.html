@@ -142,7 +142,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -159,6 +169,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-30">30 december 2026</time></p>
       <p class="lead">Gemini kan bygga en lägenhet i 3D från en bild på planritningen, och räkna ut om möblerna får plats. Här är båda prompterna från videon.</p>
       <p class="note">Gör det på en dator, för du går runt med piltangenterna. Jag använde ett gratiskonto i Gemini. Gratisversionen har en gräns för hur mycket du kan göra per dag. Filen behöver internet när du öppnar den.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="ritning-jobb-topp"><b>Räknar ni på ritningar på jobbet?</b> <span>Se vad vi kan bygga åt er, från 49&nbsp;000&nbsp;kr exkl. moms</span></a></p>
 
 
       <ol class="steps">
@@ -178,7 +189,7 @@ Möblera varje rum så att det ser ut som ett riktigt hem, med trägolv, varmt l
 
 Jag ska kunna gå med piltangenterna och titta runt med musen, utan att gå genom väggarna. Lägg till en knapp som visar hela lägenheten uppifrån, utan tak.
 
-Gör allt i en enda fil som jag kan öppna direkt.</pre><button type="button" data-goatcounter-click="ritning-kopiera-2">Kopiera</button></div>
+Gör allt i en enda fil som jag kan öppna direkt.</pre><button type="button" data-goatcounter-click="ritning-kopiera-2" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -202,11 +213,14 @@ Gör allt i en enda fil som jag kan öppna direkt.</pre><button type="button" da
       <div class="safe"><strong>Mät själv innan du beställer.</strong> Rummen fick rätt mått i mitt test, men fönstren hamnade 10–20 centimeter fel och öppningarna mellan rummen upp till en halvmeter fel. Använd 3D-vyn för att få en känsla, och måttbandet för att bestämma dig. Planritningen i videon är påhittad.</div>
       <p class="small">Läs också: <a href="/trappa/">Lådor under trappan</a>, där Claude ritar förvaring efter dina mått.</p>
 
-      <section class="jobb">
-        <h3>Vill ni ha hjälp att använda AI på er arbetsplats?</h3>
-        <p>Digital halvdag för upp till 12 personer. Ni övar på era egna arbetsuppgifter. 16&nbsp;500 kr exkl. moms för hela gruppen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-workshop/" data-goatcounter-click="ritning-halvdag">Se halvdagen</a> <a href="https://cal.com/johan-studt/15min?title=AI-utbildning%20f%C3%B6r%20personalen" target="_blank" rel="noreferrer" data-goatcounter-click="ritning-boka">Boka 15 min</a></p>
+      <section class="jobb" id="jobbet">
+        <h3>Räknar ni på ritningar på jobbet?</h3>
+        <p>Vi kan bygga en prototyp som läser mått ur ritningarna och föreslår mängder. Vi testar den på ritningar där ni redan vet svaret.</p>
+        <p class="jobb__pris">Från 49&nbsp;000&nbsp;kr exkl. moms. Fast pris före start, och ni äger koden.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger och testar med er. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20Planritning%20till%203D" target="_blank" rel="noreferrer" data-goatcounter-click="ritning-boka">Boka 15 min gratis</a> <a href="/ai-prototyp/" data-goatcounter-click="ritning-prototyp">Se vad som ingår</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om AI passar för uppgiften.</p>
+        <p class="jobb__mer">Vill ni hellre lära er själva? <a href="/ai-workshop/" data-goatcounter-click="ritning-halvdag">Digital halvdag för upp till 12 personer</a>, 16&nbsp;500 kr exkl. moms.</p>
       </section>
 
       <section class="cta">
@@ -240,6 +254,7 @@ Gör allt i en enda fil som jag kan öppna direkt.</pre><button type="button" da
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

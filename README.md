@@ -118,6 +118,12 @@ embedded calendar emitted `bookingSuccessful`; other CTA events do not mean
 confirmed bookings or sent emails. Cal.com remains the source of truth for
 meetings. Never include visitor text in analytics event names.
 
+Eleven guides show a question about the reader's own work above the steps
+(`<slug>-jobb-topp`) and under the copied prompt (`<slug>-jobb-kopierat`, added
+by `jobb.js`). Both lead to the offer card, where `<slug>-boka` opens Cal.com
+with the guide's name as the meeting title. The guides link out to Cal.com, so
+`bokning-klar` is never counted there; the title shows where a booking came from.
+
 ## Design and assets
 
 The opening and main page share a warm paper canvas, dark ink and one brand-blue

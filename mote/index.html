@@ -157,7 +157,17 @@
     .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
     .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
     .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -20px 0 36px; }
+    .jobbrad a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { color: #075bbd; text-underline-offset: 3px; }
     .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
@@ -174,6 +184,7 @@
       <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-11-28">28 november 2026</time></p>
       <p class="lead">Agenten från reelen: varje morgon går den igenom kalendern och mejlen och säger vad du behöver veta inför varje möte. Den läser bara.</p>
       <p class="note">Gör det på datorn i Claude. Funkar med Outlook och Teams (Microsoft 365) eller Gmail och Google Kalender. Schemalagda uppgifter kräver ett betalt Claude-konto.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="mote-jobb-topp"><b>Vill fler på jobbet förbereda möten med AI?</b> <span>Se halvdagen för upp till 12 personer, 16&nbsp;500&nbsp;kr exkl. moms</span></a></p>
 
       <ol class="steps">
         <li>
@@ -197,7 +208,7 @@
 5. Om du inte hittar några mejl med deltagarna, skriv det. Gissa aldrig.
 6. Skicka ingenting och ändra ingenting i kalendern. Du läser bara.
 
-Börja med det möte som kräver mest förberedelse.</pre><button type="button" data-goatcounter-click="mote-kopiera-2">Kopiera</button></div>
+Börja med det möte som kräver mest förberedelse.</pre><button type="button" data-goatcounter-click="mote-kopiera-2" data-jobb>Kopiera</button></div>
         </li>
 
         <li>
@@ -217,11 +228,13 @@ Börja med det möte som kräver mest förberedelse.</pre><button type="button" 
 
       <p class="small">Läs också hur du kan <a href="/agent/">följa upp obesvarade mejl i Gmail</a> eller <a href="/lon/">förbereda lönesamtalet med en agent</a>.</p>
 
-      <section class="jobb">
-        <h3>Vill ni lära er använda AI i era egna uppgifter?</h3>
-        <p>Digital halvdag för upp till 12 personer. Ni övar på era egna arbetsuppgifter. 16&nbsp;500 kr exkl. moms för hela gruppen.</p>
-        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen.</p>
-        <p class="jobb__val"><a class="btn" href="/ai-workshop/" data-goatcounter-click="mote-halvdag">Se halvdagen</a> <a href="/claude-utbildning/" data-goatcounter-click="mote-claude-utbildning">Claude-utbildning för företag</a> <a href="https://cal.com/johan-studt/15min?title=AI-utbildning%20f%C3%B6r%20personalen" target="_blank" rel="noreferrer" data-goatcounter-click="mote-boka">Boka 15 min</a></p>
+      <section class="jobb" id="jobbet">
+        <h3>Vill fler på jobbet förbereda möten med AI?</h3>
+        <p>På en digital halvdag övar upp till 12 av er på era egna uppgifter, med regler för vad AI:n får läsa.</p>
+        <p class="jobb__pris">16&nbsp;500 kr exkl. moms för hela gruppen. Introduktionspris.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen. Han har över 12 år i mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20M%C3%B6tesagenten" target="_blank" rel="noreferrer" data-goatcounter-click="mote-boka">Boka 15 min gratis</a> <a href="/ai-workshop/" data-goatcounter-click="mote-halvdag">Se halvdagen</a> <a href="/claude-utbildning/" data-goatcounter-click="mote-claude-utbildning">Claude-utbildning för företag</a></p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om halvdagen passar er.</p>
       </section>
 
       <section class="cta">
@@ -255,6 +268,7 @@ Börja med det möte som kräver mest förberedelse.</pre><button type="button" 
       document.body.removeChild(ta);
     }
   </script>
+  <script src="/jobb.js" defer></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

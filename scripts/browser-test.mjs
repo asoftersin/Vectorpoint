@@ -801,6 +801,13 @@ try {
       check(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": the guide fits a 320 px phone");
       check((await book.boundingBox()).height >= 44, path + ": the booking link in the offer is easy to tap");
     }
+    await guide.goto(url + "hylla/", { waitUntil: "load" });
+    await guide.locator('[data-goatcounter-click="hylla-kopiera-2"]').click();
+    await guide.locator('[data-goatcounter-click="hylla-kopiera-2"]').click();
+    const after = guide.locator('.jobb-efter a[data-goatcounter-click="hylla-jobb-kopierat"]');
+    check(await after.count() === 1 && await after.isVisible(), "hylla: copying the prompt shows the question once");
+    await after.click();
+    check(await onFirstScreen(guide, ".jobb h3"), "hylla: the question leads to the offer");
     await narrow.close();
     const noJs = await newContext({ javaScriptEnabled: false });
     const page = await noJs.newPage();
