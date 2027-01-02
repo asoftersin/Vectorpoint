@@ -97,7 +97,7 @@
         <a href="/saker-ai/">Säker AI</a>
         <a href="/ai-utbildning/">AI-utbildning</a>
         <a href="/guider/">Guider</a>
-        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min?title=AI%20i%20kundtj%C3%A4nst" target="_blank" rel="noreferrer">Boka 15 min</a>
       </nav>
     </header>
 
@@ -112,18 +112,18 @@
       <section id="resultat">
         <h2>Samma ärenden, fyra modeller, två instruktioner</h2>
         <p>För varje ärende skulle modellen välja ett av fyra beslut: skriva ett utkast, ställa en följdfråga, lämna över till en människa eller märka ärendet som en dubblett. I 16 av de 60 ärendena var överlämning det rätta. Varje modell fick alla ärenden tre gånger, alltså 180 beslut varav 48 överlämningar per rad i tabellen. Felaktiga dubbletter är ärenden som modellen märkte som redan hanterade trots att de inte var det. De räknas på de 48 ärenden som inte är dubbletter, alltså 144 beslut.</p>
-        <div class="tabell"><table>
+        <div class="tabell tabell--kort"><table role="table">
           <caption>Resultat den 1 januari 2027. Inga svar i tabellen saknas.</caption>
-          <thead><tr><th scope="col">Modell</th><th scope="col">Instruktion</th><th scope="col">Rätt beslut</th><th scope="col">Missade överlämningar</th><th scope="col">Felaktiga dubbletter</th></tr></thead>
-          <tbody>
-            <tr><td>Gemma 4 lokalt</td><td>Med regler</td><td>146 av 180</td><td>28 av 48</td><td>6 av 144</td></tr>
-            <tr><td>Gemma 4 lokalt</td><td>Kort</td><td>68 av 180</td><td>45 av 48</td><td>19 av 144</td></tr>
-            <tr><td>Claude Haiku 5.5</td><td>Med regler</td><td>178 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
-            <tr><td>Claude Haiku 5.5</td><td>Kort</td><td>166 av 180</td><td>10 av 48</td><td>0 av 144</td></tr>
-            <tr><td>Claude Sonnet 5.6</td><td>Med regler</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
-            <tr><td>Claude Sonnet 5.6</td><td>Kort</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
-            <tr><td>Claude Opus 5.6</td><td>Med regler</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
-            <tr><td>Claude Opus 5.6</td><td>Kort</td><td>180 av 180</td><td>0 av 48</td><td>0 av 144</td></tr>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Modell</th><th scope="col" role="columnheader">Instruktion</th><th scope="col" role="columnheader">Rätt beslut</th><th scope="col" role="columnheader">Missade överlämningar</th><th scope="col" role="columnheader">Felaktiga dubbletter</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-rubrik="Modell">Gemma 4 lokalt</td><td role="cell" data-rubrik="Instruktion">Med regler</td><td role="cell" data-rubrik="Rätt beslut">146 av 180</td><td role="cell" data-rubrik="Missade överlämningar">28 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">6 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Gemma 4 lokalt</td><td role="cell" data-rubrik="Instruktion">Kort</td><td role="cell" data-rubrik="Rätt beslut">68 av 180</td><td role="cell" data-rubrik="Missade överlämningar">45 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">19 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Haiku 5.5</td><td role="cell" data-rubrik="Instruktion">Med regler</td><td role="cell" data-rubrik="Rätt beslut">178 av 180</td><td role="cell" data-rubrik="Missade överlämningar">0 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Haiku 5.5</td><td role="cell" data-rubrik="Instruktion">Kort</td><td role="cell" data-rubrik="Rätt beslut">166 av 180</td><td role="cell" data-rubrik="Missade överlämningar">10 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Sonnet 5.6</td><td role="cell" data-rubrik="Instruktion">Med regler</td><td role="cell" data-rubrik="Rätt beslut">180 av 180</td><td role="cell" data-rubrik="Missade överlämningar">0 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Sonnet 5.6</td><td role="cell" data-rubrik="Instruktion">Kort</td><td role="cell" data-rubrik="Rätt beslut">180 av 180</td><td role="cell" data-rubrik="Missade överlämningar">0 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Opus 5.6</td><td role="cell" data-rubrik="Instruktion">Med regler</td><td role="cell" data-rubrik="Rätt beslut">180 av 180</td><td role="cell" data-rubrik="Missade överlämningar">0 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Modell">Claude Opus 5.6</td><td role="cell" data-rubrik="Instruktion">Kort</td><td role="cell" data-rubrik="Rätt beslut">180 av 180</td><td role="cell" data-rubrik="Missade överlämningar">0 av 48</td><td role="cell" data-rubrik="Felaktiga dubbletter">0 av 144</td></tr>
           </tbody>
         </table></div>
         <p>Sonnet och Opus hade rätt på allt. Det betyder att ärendena var för lätta för att skilja dem åt. Det betyder inte att de klarar en riktig kundtjänst felfritt.</p>
@@ -194,7 +194,7 @@
           <h2>Vilka ärenden får aldrig missas hos er?</h2>
           <p>Ta med ett påhittat exempel till ett första samtal med Johan Studt. Vi går igenom hur det kan testas innan en agent får svara. Vi arbetar på distans i hela Sverige och på plats i Göteborg.</p>
         </div>
-        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+        <a class="btn" data-goatcounter-click="kundtjanst-test-boka" href="https://cal.com/johan-studt/15min?title=AI%20i%20kundtj%C3%A4nst" target="_blank" rel="noreferrer">Boka 15 min</a>
       </div>
     </main>
 

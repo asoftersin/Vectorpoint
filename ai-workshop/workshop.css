@@ -76,7 +76,7 @@ section { margin-bottom: 88px; scroll-margin-top: 24px; }
 .ws-calc dl { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 28px 22px; }
 .ws-calc dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .ws-calc dt { color: var(--dim); }
-.ws-calc dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ws-calc dd { white-space: nowrap; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .ws-calc .is-sum { border-bottom: 0; }
 .ws-calc .is-sum dt { color: var(--text); font-weight: 600; }
 .ws-calc .is-sum dd { font-size: 1.6rem; letter-spacing: -.02em; color: var(--accent); }

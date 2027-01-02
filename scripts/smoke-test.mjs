@@ -20,6 +20,9 @@ const requiredFiles = [
   "saker-ai/index.html",
   "guider/index.html",
   "innehall.css",
+  "kopiera.js",
+  "bokarad.js",
+  "assets/johan-portrait-168.jpg",
   "ai-prototyp/index.html",
   "ai-prototyp/jamfor.js",
   "ai-konsult-goteborg/index.html",
@@ -38,6 +41,8 @@ for (const file of requiredFiles) {
   }
 }
 
+// Tabellerna har attribut för mobilen. Jämför bara innehållet.
+const plainTable = (page) => page?.replace(/ role="[a-z]+"| data-rubrik="[^"]*"/g, "");
 const html = await readFile("index.html", "utf8");
 const css = await readFile("styles.css", "utf8");
 const js = await readFile("script.js", "utf8");
@@ -179,7 +184,7 @@ const checks = [
       existsSync("ai-testning/kubernetes/agent-i-pull-request.yaml");
   })()],
   ["support study figures match the saved decisions", (() => {
-    const page = pages.get("ai-kundtjanst-test/");
+    const page = plainTable(pages.get("ai-kundtjanst-test/"));
     const names = {"gemma4:e4b": "Gemma 4 lokalt", "claude-haiku-5-5": "Claude Haiku 5.5",
       "claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6"};
     const cell = ([part, whole]) => `<td>${part} av ${whole}</td>`;
@@ -360,7 +365,7 @@ const checks = [
     const consultants = section("valja-ai-konsult/", "pris");
     return [training, municipal, consultants].every(part => part && part.includes("16&nbsp;500") && !/href="http(?!s:\/\/cal\.com\/johan-studt\/)/.test(part)) &&
       pages.get("ai-workshop/")?.includes("16&nbsp;500") && ["10&nbsp;000", "35&nbsp;000"].every(price => training.includes(price) && pages.get("ai-workshop/").includes(price)) &&
-      ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/#boka"')) &&
+      ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/"')) &&
       pages.get("ai-workshop/").includes('id="boka"');
   })()],
   ["municipal summary test matches the raw answers", (() => {
@@ -372,9 +377,10 @@ const checks = [
     return page && results.length === 6 && results.every(result => result.svar === 10 && result.saknas === 0) &&
       plain.reduce((sum, result) => sum + result.svar - result.namnd, 0) === 15 &&
       Object.entries(names).every(([label, file]) => {
-        const extra = get(`svar-${file}-invandningar.json`);
-        return page.includes(`<td>${label}</td><td>${get(`svar-${file}.json`).namnd} av 10</td><td>${extra ? `${extra.namnd} av 10` : "inte testad"}</td>`);
-      });
+        const missed = 10 - get(`svar-${file}.json`).namnd;
+        return page.includes(`<span>${label}</span><b>${missed} av 10</b><i style="--andel:${missed * 10}%"></i>`);
+      }) && results.filter(result => result.invandningar).every(result => result.namnd === 10) &&
+      page.includes("Då nämnde Gemma och Haiku invändningen i alla 20 svar.");
   })()],
   ["municipal request on the page matches the download", (() => {
     const page = pages.get("ai-utbildning-kommun/")?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -382,14 +388,26 @@ const checks = [
     return page && lines.every(line => page.includes(line.replace(/^\d\. /, "")));
   })()],
   ["Copilot exercise and answer key on the page match the download", (() => {
-    const page = pages.get("copilot-utbildning/")?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replaceAll(" .", ".");
+    const page = pages.get("copilot-utbildning/")?.replace(/<[^>]+>/g, " ").replaceAll("&nbsp;", " ").replace(/\s+/g, " ").replaceAll(" .", ".");
     const [, task, key] = readFileSync("copilot-utbildning/ovning-motesanteckningar.txt", "utf8").split(/\n\n[12]\. .+\n\n/);
     return page && task.split("\n").filter(line => line && line !== "ANTECKNINGAR").every(line => page.includes(line.trim())) &&
       key.split("\n\n")[0].split("\n").every(line => page.includes(line.replace(": ", ". ").trim()));
   })()],
+  ["Claude exercise and answer key on the page match the download", (() => {
+    const page = pages.get("claude-utbildning/")?.replace(/<[^>]+>/g, " ").replaceAll("&nbsp;", " ").replace(/\s+/g, " ").replaceAll(" .", ".");
+    const [, task, key] = readFileSync("claude-utbildning/ovning-avtal.txt", "utf8").split(/\n\n[12]\. .+\n\n/);
+    return page && task.split("\n").filter(line => line && !/^(GAMMALT|NYTT) AVTAL/.test(line)).every(line => page.includes(line.trim())) &&
+      key.split("\n\n")[0].split("\n").every(line => page.includes(line.replace(": ", ". ").trim()));
+  })()],
+  ["ChatGPT exercise and answer key on the page match the download", (() => {
+    const page = pages.get("chatgpt-utbildning/")?.replace(/<[^>]+>/g, " ").replaceAll("&nbsp;", " ").replace(/\s+/g, " ").replaceAll(" .", ".");
+    const [, task, key] = readFileSync("chatgpt-utbildning/ovning-offerter.txt", "utf8").split(/\n\n[12]\. .+\n\n/);
+    return page && task.split("\n").filter(line => line).every(line => page.includes(line.trim())) &&
+      key.split("\n\n")[0].split("\n").every(line => page.includes(line.replace(": ", ". ").trim()));
+  })()],
   ["AI policy on the page matches the download, the tested text and the raw answers", (() => {
     const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/ :/g, ":").trim();
-    const page = pages.get("ai-policy/");
+    const page = plainTable(pages.get("ai-policy/"));
     if (!page) return false;
     const text = clean(page);
     const template = readFileSync("ai-policy/ai-policy-mall.txt", "utf8");

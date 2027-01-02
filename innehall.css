@@ -124,6 +124,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 .tabell tbody tr:last-child td { border-bottom: 0; }
 .tabell th { font-weight: 600; white-space: nowrap; }
 
+/* Kopierar en övning. Knappen visas först när skriptet har startat. */
+.kopiera { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.kopiera .btn { font-family: inherit; cursor: pointer; }
+.kopiera .btn[hidden] { display: none; }
+
 /* Förfrågan och ärenden som läses som dokument. */
 .dokument h3 { margin: 18px 0 6px; }
 .dokument > :first-child { margin-top: 0; }
@@ -134,3 +139,91 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 /* Hela ord i tabellerna. Smala skärmar rullar tabellen i sidled. */
 .tabell th, .tabell td { overflow-wrap: break-word; }
 .tabell td:nth-child(2), .tabell td:nth-child(3) { min-width: 8em; }
+
+/* Pris, person och bokning överst på utbildningssidorna. */
+.intro { margin-bottom: 24px; }
+.erbjudande { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.erbjudande__vem { display: flex; align-items: center; gap: 14px; font-size: .92rem; line-height: 1.45; color: var(--dim); }
+.erbjudande__vem img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.erbjudande__vem strong { display: block; color: var(--text); font-size: 1rem; font-weight: 600; }
+.erbjudande__pris { border-top: 1px solid var(--line); padding-top: 14px; color: var(--dim); font-size: .92rem; line-height: 1.5; }
+.erbjudande__pris b { display: block; color: var(--text); font-size: 1.9rem; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+.erbjudande .btn { width: 100%; min-height: 48px; font-size: 1rem; }
+@media (min-width: 900px) {
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+}
+/* Sidhuvud på en rad i mobilen. */
+@media (max-width: 720px) {
+  .topbar { position: relative; gap: 0; padding-bottom: 0; margin-bottom: 24px; }
+  .topbar > a { display: flex; align-items: center; min-height: 44px; }
+  .navlinks { flex: 0 0 100%; flex-wrap: nowrap; justify-content: space-between; gap: 12px; font-size: .86rem; overflow-x: auto; scrollbar-width: none; }
+  .navlinks a:not(.btn) { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .navlinks a:focus-visible { outline-offset: -3px; }
+  .navlinks .btn { position: absolute; top: 0; right: 0; min-height: 44px; }
+}
+/* Tabeller i mobilen. Skuggan visar att det finns mer i sidled, tabell--kort gör varje rad till ett kort. */
+@media (max-width: 720px) {
+  .tabell th, .tabell td { padding: 10px 12px; }
+  .tabell th { white-space: normal; vertical-align: bottom; }
+  .tabell {
+    background:
+      linear-gradient(90deg, #fff 40%, rgba(255,255,255,0)) 0 0/36px 100% no-repeat local,
+      linear-gradient(270deg, #fff 40%, rgba(255,255,255,0)) 100% 0/36px 100% no-repeat local,
+      linear-gradient(90deg, rgba(21,23,26,.18), rgba(21,23,26,0)) 0 0/14px 100% no-repeat scroll,
+      linear-gradient(270deg, rgba(21,23,26,.18), rgba(21,23,26,0)) 100% 0/14px 100% no-repeat scroll,
+      var(--surface);
+  }
+  .tabell--kort table, .tabell--kort caption, .tabell--kort tbody, .tabell--kort tr, .tabell--kort td { display: block; }
+  .tabell--kort caption { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .tabell--kort thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabell--kort tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .tabell--kort tbody tr:last-child { border-bottom: 0; }
+  .tabell--kort td { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 3px 0; border: 0; min-width: 0; }
+  .tabell--kort td::before { content: attr(data-rubrik); color: var(--muted); }
+  .tabell--kort td:first-child { display: block; font-weight: 600; padding-bottom: 6px; }
+  .tabell--kort td:first-child::before { content: none; }
+}
+/* Knappar. */
+button.btn { font-family: inherit; cursor: pointer; min-height: 44px; }
+.btn[hidden] { display: none; }
+/* Egna testresultat som staplar. */
+.stapel ul { list-style: none; display: grid; gap: 16px; }
+.stapel figcaption { color: var(--muted); font-size: .85rem; }
+.stapel { display: grid; gap: 16px; margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.stapel li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; }
+.stapel b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stapel i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--accent), var(--accent)) 0 0/var(--andel) 100% no-repeat var(--bg-alt); }
+/* Länkar mellan utbildningarna. */
+.syskon { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; list-style: none; }
+main .syskon a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 500; }
+main .syskon a:hover { border-color: var(--accent); color: #075bbd; }
+main .syskon a[aria-current="page"] { background: var(--bg-alt); border-color: transparent; }
+/* Hela frågeraden går att trycka på. */
+details { padding: 0; }
+details > summary { padding: 18px 20px; }
+details > :not(summary) { margin-left: 20px; margin-right: 20px; }
+details > :nth-child(2) { margin-top: 0; }
+details > :last-child:not(summary) { margin-bottom: 18px; }
+.dokument > p, .dokument > ol, .steps p, .answer-box p, details > p { max-width: 70ch; }
+.btn:hover { background: #075bbd; }
+.btn--ghost:hover { background: transparent; border-color: #075bbd; color: #075bbd; }
+.cta-panel .btn:hover { background: #dbe8fa; }
+/* Luft mellan stycken, rutor och knappar. */
+.answer-box p + p { margin-top: 12px; }
+main > p:not([class]) + .answer-box { margin-top: 24px; }
+:not(.faq) > details + details { margin-top: 12px; }
+/* Rubriker och listor. */
+h1 { hyphens: manual; }
+button:focus-visible { outline: 3px solid #357fdb; outline-offset: 4px; }
+section > ol:not([class]) { padding-left: 22px; margin: 0 0 20px; max-width: 70ch; }
+section > ol:not([class]) li + li { margin-top: 8px; }
+
+/* Bokningsrad i mobilen. Visas av bokarad.js när ingen annan bokningsknapp syns. */
+.bokarad { display: none; }
+@media (max-width: 720px) {
+  .bokarad:not([hidden]) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.35; }
+  .bokarad[data-dold] { visibility: hidden; }
+  .bokarad .btn { flex: none; min-height: 44px; }
+  body:has(.bokarad:not([hidden])) .wrap { padding-bottom: 110px; }
+}
+@media (max-width: 720px) { .foot a { display: inline-block; padding: 10px 0; font-size: .85rem; } }

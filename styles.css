@@ -1074,6 +1074,7 @@ a { color: inherit; }
 }
 
 .contact__ways a:hover { text-decoration-color: var(--accent); }
+.contact__ways a[href^="mailto"] { overflow-wrap: normal; white-space: nowrap; font-size: .9rem; }
 
 .contact__copy {
   min-height: 36px;

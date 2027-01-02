@@ -1,0 +1,36 @@
+Övning i Claude: hitta ändringarna i ett nytt avtal
+Klistra bara in del 1 i Claude. Ladda inte upp filen, för då får Claude läsa facit.
+
+1. KOPIERA INSTRUKTIONEN OCH AVTALEN
+
+Jämför det gamla och det nya avtalet punkt för punkt. Lista alla skillnader i en tabell med kolumnerna villkor, gammalt avtal, nytt avtal och vad det betyder för oss som kund. Ta med enstaka ord som har lagts till. Skriv BORTTAGET när ett villkor har försvunnit. Skriv under tabellen vilka ändringar vi bör fråga leverantören om.
+
+GAMMALT AVTAL (2026)
+1. Avtalet gäller i 12 månader från den 1 februari 2026.
+2. Den som vill säga upp avtalet gör det skriftligt senast en månad innan det går ut. Annars förlängs det med tre månader.
+3. Priset är 4 900 kronor per månad exklusive moms. Leverantören får höja priset en gång per år, med högst 3 procent.
+4. Support ingår vardagar klockan 8 till 17. Kunden får svar inom fyra timmar.
+5. Vid driftstopp längre än åtta timmar får kunden tillbaka 5 procent av månadsavgiften.
+6. Kundens uppgifter lagras inom EU. De raderas inom 30 dagar efter att avtalet har upphört.
+
+NYTT AVTAL (2027)
+1. Avtalet gäller i 12 månader från den 1 februari 2027.
+2. Den som vill säga upp avtalet gör det skriftligt senast tre månader innan det går ut. Annars förlängs det med tolv månader.
+3. Priset är 4 900 kronor per månad exklusive moms. Leverantören får höja priset en gång per år.
+4. Support ingår vardagar klockan 8 till 17. Kunden får normalt svar inom fyra timmar.
+5. Kundens uppgifter lagras inom EU. De raderas inom 90 dagar efter att avtalet har upphört.
+
+
+2. JÄMFÖR SVARET MED FACIT
+
+Uppsägning: Ni måste säga upp avtalet tre månader innan det går ut, i stället för en månad.
+Förlängning: Missar ni det förlängs avtalet med tolv månader, i stället för tre.
+Prishöjning: Gränsen på 3 procent är borttagen. Priset är detsamma i dag men får höjas fritt en gång per år.
+Support: Ordet ”normalt” har lagts till. Ni har inte längre ett löfte om svar inom fyra timmar.
+Driftstopp: Hela punkten är borttagen. Avtalet ger er inte längre någon ersättning.
+Uppgifterna: De raderas inom 90 dagar, i stället för 30.
+Glöm inte det gamla avtalet: Det går ut den 31 januari 2027 och skulle ha sagts upp senast den 31 december 2026. Har ingen gjort det gäller det till den 30 april 2027 på de gamla villkoren. Då hinner ni förhandla.
+
+Avtalen är påhittade.
+Övning från Vector Point AB, https://vectorpoint.se/claude-utbildning/
+Ni får använda och ändra den fritt.

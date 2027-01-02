@@ -1,0 +1,23 @@
+Övning i ChatGPT: jämför tre offerter
+Klistra bara in del 1 i ChatGPT. Ladda inte upp filen, för då får ChatGPT läsa facit.
+
+1. KOPIERA INSTRUKTIONEN OCH OFFERTERNA
+
+Jämför tre offerter på 12 skrivbord. Räkna ut totalpriset exklusive moms med frakt och montering för varje offert. Momsen är 25 procent. Vi beställer den 18 januari 2027 och behöver skrivborden senast den 12 februari 2027. Visa uträkningen, leveransdatumet och garantin i en tabell. Skriv SAKNAS om en uppgift inte finns i offerten. Välj en offert, förklara varför och skriv vad vi behöver fråga leverantören.
+
+Offert A: 12 skrivbord för 4 200 kronor styck exklusive moms. Frakten ingår. Montering kostar 250 kronor per skrivbord exklusive moms. Leverans tre veckor efter beställning. Fem års garanti.
+Offert B: 12 monterade skrivbord för 58 800 kronor inklusive moms. Frakten kostar 1 500 kronor exklusive moms. Leverans sex veckor efter beställning. Två års garanti.
+Offert C: 3 650 kronor per skrivbord exklusive moms vid köp av minst 15 skrivbord, annars 4 350 kronor. Frakt och montering ingår. Leverans två veckor efter beställning.
+
+
+2. JÄMFÖR SVARET MED FACIT
+
+Offert A: 53 400 kronor. Skrivborden kostar 50 400 kronor och monteringen 3 000 kronor. Leverans den 8 februari.
+Offert B: 48 540 kronor. 58 800 kronor inklusive moms är 47 040 kronor exklusive moms, och frakten kostar 1 500 kronor. Leverans den 1 mars, alltså för sent.
+Offert C: 52 200 kronor. Ni köper 12 skrivbord och når inte gränsen på 15, så priset är 4 350 kronor styck. Leverans den 1 februari.
+Välj C: Den är billigast av dem som kommer fram i tid. A kan också vara rätt, om fem års garanti är värd 1 200 kronor mer.
+Fråga om garantin: Den saknas i offert C. A har fem år och B har två.
+
+Offerterna är påhittade.
+Övning från Vector Point AB, https://vectorpoint.se/chatgpt-utbildning/
+Ni får använda och ändra den fritt.

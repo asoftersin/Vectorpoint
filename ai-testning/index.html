@@ -131,7 +131,7 @@
         <a href="/saker-ai/">Säker AI</a>
         <a href="/ai-utbildning/">AI-utbildning</a>
         <a href="/guider/">Guider</a>
-        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka samtal</a>
+        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min?title=AI-testning" target="_blank" rel="noreferrer">Boka 15 min</a>
       </nav>
     </header>
 
@@ -201,10 +201,10 @@
         <h2>Fem gröna tester och tre fel</h2>
         <p>Vi byggde en liten webbutik där kunden kan köpa mugg, bricka och tekanna. Butiken är påhittad och tre fel lade vi in med flit. Frakten blir inte gratis vid exakt 500 kr, antalet kan sättas över 10 och samma rabattkod går att använda flera gånger. Fem skriptade Playwright-tester gick igenom ändå, alla fem på sex sekunder.</p>
         <p>Sedan fick en AI-agent utforska samma butik i en riktig webbläsare. Den fick produktreglerna, men inte veta vilka fel som fanns. Agenten körde språkmodellen Gemma 4 (gemma4:e4b) lokalt på en MacBook Air M1, så ingenting lämnade datorn. Varje körning fick 25 steg. Efteråt granskade samma modell varje steg för sig, utan att se vad agenten själv hade rapporterat.</p>
-        <div class="tabell"><table>
+        <div class="tabell tabell--kort"><table role="table">
           <caption>Fem körningar med gemma4:e4b, högst 25 steg</caption>
-          <thead><tr><th scope="col">Körning</th><th scope="col">Fel som uppstod</th><th scope="col">Agenten rapporterade</th><th scope="col">Granskningen hittade</th><th scope="col">Falsklarm</th><th scope="col">Tid</th></tr></thead>
-          <tbody><tr><td>1</td><td>antalet</td><td>inget</td><td>antalet</td><td>1</td><td>8 min</td></tr><tr><td>2</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet</td><td>0</td><td>11 min</td></tr><tr><td>3</td><td>antalet</td><td>inget</td><td>antalet</td><td>4</td><td>12 min</td></tr><tr><td>4</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet, rabattkoden</td><td>0</td><td>11 min</td></tr><tr><td>5</td><td>antalet, rabattkoden</td><td>inget</td><td>antalet</td><td>2</td><td>12 min</td></tr></tbody>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Körning</th><th scope="col" role="columnheader">Fel som uppstod</th><th scope="col" role="columnheader">Agenten rapporterade</th><th scope="col" role="columnheader">Granskningen hittade</th><th scope="col" role="columnheader">Falsklarm</th><th scope="col" role="columnheader">Tid</th></tr></thead>
+          <tbody role="rowgroup"><tr role="row"><td role="cell" data-rubrik="Körning">Körning 1</td><td role="cell" data-rubrik="Fel som uppstod">antalet</td><td role="cell" data-rubrik="Agenten rapporterade">inget</td><td role="cell" data-rubrik="Granskningen hittade">antalet</td><td role="cell" data-rubrik="Falsklarm">1</td><td role="cell" data-rubrik="Tid">8 min</td></tr><tr role="row"><td role="cell" data-rubrik="Körning">Körning 2</td><td role="cell" data-rubrik="Fel som uppstod">antalet, rabattkoden</td><td role="cell" data-rubrik="Agenten rapporterade">inget</td><td role="cell" data-rubrik="Granskningen hittade">antalet</td><td role="cell" data-rubrik="Falsklarm">0</td><td role="cell" data-rubrik="Tid">11 min</td></tr><tr role="row"><td role="cell" data-rubrik="Körning">Körning 3</td><td role="cell" data-rubrik="Fel som uppstod">antalet</td><td role="cell" data-rubrik="Agenten rapporterade">inget</td><td role="cell" data-rubrik="Granskningen hittade">antalet</td><td role="cell" data-rubrik="Falsklarm">4</td><td role="cell" data-rubrik="Tid">12 min</td></tr><tr role="row"><td role="cell" data-rubrik="Körning">Körning 4</td><td role="cell" data-rubrik="Fel som uppstod">antalet, rabattkoden</td><td role="cell" data-rubrik="Agenten rapporterade">inget</td><td role="cell" data-rubrik="Granskningen hittade">antalet, rabattkoden</td><td role="cell" data-rubrik="Falsklarm">0</td><td role="cell" data-rubrik="Tid">11 min</td></tr><tr role="row"><td role="cell" data-rubrik="Körning">Körning 5</td><td role="cell" data-rubrik="Fel som uppstod">antalet, rabattkoden</td><td role="cell" data-rubrik="Agenten rapporterade">inget</td><td role="cell" data-rubrik="Granskningen hittade">antalet</td><td role="cell" data-rubrik="Falsklarm">2</td><td role="cell" data-rubrik="Tid">12 min</td></tr></tbody>
         </table></div>
         <p>Agenten fick fram felet med antalet i alla fem körningarna och rabattkoden i tre. Själv rapporterade den inte ett enda av dem. Den enda rapporten den skrev var fel, eftersom den påstod att 10 stycken bröt mot regeln. Granskningen hittade antalet varje gång men rabattkoden bara en av tre gånger. Den slog larm 42 gånger och 6 av dem var falsklarm.</p>
         <dl class="cases">
@@ -273,7 +273,7 @@
           <h2>Vad släpper era tester igenom?</h2>
           <p>Visa ett fel som nådde kund i ett första samtal med Johan Studt. Vi går igenom var i kedjan det hade kunnat fångas.</p>
         </div>
-        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer">Boka 15 min samtal</a>
+        <a class="btn" data-goatcounter-click="ai-testning-boka" href="https://cal.com/johan-studt/15min?title=AI-testning" target="_blank" rel="noreferrer">Boka 15 min</a>
       </div>
     </main>
 

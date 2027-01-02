@@ -209,6 +209,28 @@ try {
   await page.locator("#copyEmail").click();
   await page.waitForFunction(() => document.getElementById("copyEmail").textContent === "Kopierad");
   check(await page.evaluate(() => navigator.clipboard.readText()) === "johan@vectorpoint.se", "Copy button puts the address on the clipboard");
+  const exercise = await page.context().newPage();
+  for (const [path, file] of [["chatgpt-utbildning", "ovning-offerter.txt"], ["claude-utbildning", "ovning-avtal.txt"], ["copilot-utbildning", "ovning-motesanteckningar.txt"]]) {
+    await exercise.goto(url + path + "/");
+    await exercise.locator("[data-kopiera]").click();
+    await exercise.getByText("Kopierat. Klistra in texten").waitFor();
+    const same = (text) => text.replace(/^OFFERTER$/m, "").replace(/\s+/g, " ").trim();
+    const task = (await (await fetch(url + path + "/" + file)).text()).split(/\n\n[12]\. .+\n\n/)[1];
+    check(same(await exercise.evaluate(() => navigator.clipboard.readText())) === same(task), path + ": copy button gives the same exercise as the download, without the answer key");
+  }
+  await exercise.setViewportSize({width: 390, height: 844});
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "valja-ai-konsult", "ai-konsult-goteborg"]) {
+    await exercise.goto(url + path + "/");
+    const bar = exercise.locator(".bokarad .btn");
+    await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
+    check(!await bar.isVisible() && await exercise.locator('main a[href*="cal.com"]').first().evaluate((link) => link.getBoundingClientRect().bottom <= 844), path + ": booking is on the first mobile screen");
+    await exercise.evaluate(() => scrollTo(0, document.body.scrollHeight * .55));
+    await bar.waitFor({state: "visible"});
+    check(await bar.getAttribute("href").then((href) => href.includes("?title=")), path + ": booking bar shows further down on mobile");
+    await exercise.locator(".cta-panel").scrollIntoViewIfNeeded();
+    await bar.waitFor({state: "hidden"});
+  }
+  await exercise.close();
   check(!await page.locator("#askForm").isVisible(), "Writing is optional; direct booking is visible first");
   await page.locator(".contact__optional > summary").click();
   check(await page.locator("#askInput").evaluate(() => {
@@ -363,12 +385,12 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning"]) {
     await fallback.goto(url + path + "/");
-    check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href") === "https://cal.com/johan-studt/15min",
+    check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href").then((href) => /^https:\/\/cal\.com\/johan-studt\/15min\?title=./.test(href)),
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav"].includes(path))
-      check(await fallback.locator('nav [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning"].includes(path))
+      check(await fallback.locator('.navlinks [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
@@ -390,6 +412,8 @@ try {
       "ai-utbildning-kommun": ["forfragan-ai-utbildning.txt"],
       "ai-policy": ["ai-policy-mall.docx", "ai-policy-mall.txt"],
       "copilot-utbildning": ["ovning-motesanteckningar.txt"],
+      "claude-utbildning": ["ovning-avtal.txt"],
+      "chatgpt-utbildning": ["ovning-offerter.txt"],
       "ai-forordningen-utbildningskrav": ["utbildningslogg.xlsx"],
       "valja-ai-konsult": ["offertforfragan.txt"]
     };
