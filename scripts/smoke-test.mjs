@@ -37,6 +37,9 @@ const requiredFiles = [
   "vad-kostar-ai-agent/index.html",
   "vad-kostar-ai-agent/kalkyl.js",
   "vad-kostar-ai-agent/README.md",
+  "automatisera-ordermejl/index.html",
+  "automatisera-ordermejl/README.md",
+  "automatisera-ordermejl/instruktion.txt",
   "404.html",
 ];
 
@@ -240,6 +243,24 @@ const checks = [
         cell(r.ratt) + cell(r.missadOverlamning) + cell(r.falskDubblett) + "</tr>") &&
       readme.includes(`| ${r.modell} | ${r.instruktion === "instruktion.txt" ? "med regler" : "kort"} | ` +
         [r.ratt, r.missadOverlamning, r.falskDubblett].map(v => v.join("/")).join(" | ") + " |"));
+  })()],
+  ["order email figures, price and answers match the saved run, the schema and the README", (() => {
+    const folder = "automatisera-ordermejl/", page = plainTable(pages.get(folder)).replaceAll("&nbsp;", " "), readme = readFileSync(folder + "README.md", "utf8");
+    const results = JSON.parse(execFileSync(process.execPath, [folder + "rakna.mjs", "--json"], {encoding: "utf8"}));
+    const names = {"claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6"};
+    const groups = {"enkel": "Enkel order", "snarlik artikel": "Snarlika artiklar", "förpackning": "Kartong eller styck", "gammal order i tråden": "Gammal order kvar i tråden",
+      "samma som sist": "Samma som sist", "utgången artikel": "Utgånget artikelnummer", "inte en order": "Inte en order"};
+    const total = (pick) => results.reduce((sum, r) => sum + pick(r), 0);
+    const nodes = parseJsonLd(page).flatMap(s => s["@graph"]);
+    const faq = nodes.find(n => n["@type"] === "FAQPage").mainEntity, offer = nodes.find(n => n["@type"] === "TechArticle").about.offers;
+    return results.length === 3 && results.every(r => r.sammaUnderlag && r.korningar === 2 && r.svar === 60 && r.saknas === 0 && r.ogiltiga === 0 && r.kodenStoppadeRatt === 0 &&
+        page.includes(`<tr><td>${names[r.modell]}</td><td>${r.ratt} av ${r.svar}</td><td>${r.tysta}</td><td>${r.onodiga}</td><td>${r.tysta ? `${r.fangade} av ${r.tysta}` : "Inga fel att fånga"}</td></tr>`) &&
+        readme.includes(`| ${r.modell} | ${r.ratt}/${r.svar} | ${r.tysta} | ${r.onodiga} | ${r.fangade} | ${r.kodenStoppadeRatt} |`)) &&
+      Object.entries(groups).every(([group, label]) => new RegExp(`<tr><td>${label}</td><td>.+?</td><td>${total(r => r.perGrupp[group][0])} av ${total(r => r.perGrupp[group][1])}</td></tr>`).test(page)) &&
+      total(r => r.tysta) === 1 && total(r => r.svar) === 180 && page.includes("<p>En gång på 180 svar i vårt test.") && total(r => r.fangade) === 0 && page.includes("Kodkontrollen släppte igenom felet.") &&
+      results.flatMap(r => r.fel.map(f => [r.modell, f.id, f.utfall].join())).join() === "claude-sonnet-5-6,17,tyst fel" &&
+      faq.length === 6 && faq.every(q => page.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+      offer.priceSpecification.minPrice === 49000 && page.includes("Från 49 000 kr");
   })()],
   ["municipal policy figures match the saved answers", (() => {
     const folder = "kommuners-ai-policy/", page = plainTable(pages.get(folder)), readme = readFileSync(folder + "README.md", "utf8");

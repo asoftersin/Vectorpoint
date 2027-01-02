@@ -238,7 +238,7 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp", "ledning"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp", "ledning", "automatisera-ordermejl"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
@@ -416,11 +416,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href").then((href) => /^https:\/\/cal\.com\/johan-studt\/15min\?title=./.test(href)),
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl"].includes(path))
       check(await fallback.locator('.navlinks [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
@@ -438,6 +438,7 @@ try {
       "ledning": ["pilotbeslut.txt"],
       "ai-agenter": ["leverantorstest.csv", "testfall.json", "testprotokoll.csv", "gemma-svar.json"],
       "ai-kundtjanst-test": ["arenden.json"],
+      "automatisera-ordermejl": ["mejl.json", "facit.json"],
       "kommuners-ai-policy": ["kommuner.csv", "kommuner.json", "tredje-lasningen.json"],
       "ai-konsult-goteborg": ["arbetsblad.txt"],
       "ai-prototyp": ["pilotbeslut.txt", "offertunderlag.txt", "overlamningsprov.zip"],
