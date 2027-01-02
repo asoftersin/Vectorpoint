@@ -245,7 +245,7 @@ const checks = [
         [r.ratt, r.missadOverlamning, r.falskDubblett].map(v => v.join("/")).join(" | ") + " |"));
   })()],
   ["order email figures, price and answers match the saved run, the schema and the README", (() => {
-    const folder = "automatisera-ordermejl/", page = plainTable(pages.get(folder)).replaceAll("&nbsp;", " "), readme = readFileSync(folder + "README.md", "utf8");
+    const folder = "automatisera-ordermejl/", page = plainTable(pages.get(folder)).replace(/&nbsp;/g, " ").replace(/<\/?a[^>]*>/g, ""), readme = readFileSync(folder + "README.md", "utf8");
     const results = JSON.parse(execFileSync(process.execPath, [folder + "rakna.mjs", "--json"], {encoding: "utf8"}));
     const names = {"claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6"};
     const groups = {"enkel": "Enkel order", "snarlik artikel": "Snarlika artiklar", "förpackning": "Kartong eller styck", "gammal order i tråden": "Gammal order kvar i tråden",
@@ -257,7 +257,8 @@ const checks = [
         page.includes(`<tr><td>${names[r.modell]}</td><td>${r.ratt} av ${r.svar}</td><td>${r.tysta}</td><td>${r.onodiga}</td><td>${r.tysta ? `${r.fangade} av ${r.tysta}` : "Inga fel att fånga"}</td></tr>`) &&
         readme.includes(`| ${r.modell} | ${r.ratt}/${r.svar} | ${r.tysta} | ${r.onodiga} | ${r.fangade} | ${r.kodenStoppadeRatt} |`)) &&
       Object.entries(groups).every(([group, label]) => new RegExp(`<tr><td>${label}</td><td>.+?</td><td>${total(r => r.perGrupp[group][0])} av ${total(r => r.perGrupp[group][1])}</td></tr>`).test(page)) &&
-      total(r => r.tysta) === 1 && total(r => r.svar) === 180 && page.includes("<p>En gång på 180 svar i vårt test.") && total(r => r.fangade) === 0 && page.includes("Kodkontrollen släppte igenom felet.") &&
+      total(r => r.tysta) === 1 && total(r => r.svar) === 180 && page.includes(`<p>En gång på de ${total(r => r.skaGranskas[1])} svar där den borde ha varnat. De andra ${total(r => r.svar - r.skaGranskas[1])} svaren var rätt.`) &&
+      total(r => r.skaGranskas[1] - r.skaGranskas[0]) === 1 && results.every(r => [r.tydligaOrder, r.inteOrder].every(([right, all]) => right === all)) && total(r => r.fangade) === 0 && page.includes("Kodkontrollen släppte igenom felet.") &&
       results.flatMap(r => r.fel.map(f => [r.modell, f.id, f.utfall].join())).join() === "claude-sonnet-5-6,17,tyst fel" &&
       faq.length === 6 && faq.every(q => page.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
       offer.priceSpecification.minPrice === 49000 && page.includes("Från 49 000 kr");

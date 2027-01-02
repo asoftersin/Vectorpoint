@@ -12,7 +12,9 @@
 | claude-sonnet-5-6 | 59/60 | 1 | 0 | 0 | 0 |
 | claude-opus-5-6 | 60/60 | 0 | 0 | 0 | 0 |
 
-Det tysta felet gäller mejl 17: ”Skicka 20 av 41-3000 pappershandduk och 10 av 43-1250 sopsäck 125 l svart.” Det framgår inte om kunden menar paket och rullar eller kartonger. Claude Sonnet 5.6 valde 20 paket och 10 rullar utan att varna i den första körningen och varnade i den andra. Kodkontrollen fångade inte felet, eftersom 20 paket och 10 rullar är hela kartonger.
+I 60 av de 180 svaren borde modellen ha varnat. Det gjorde den i 59. De andra 120 svaren var rätt.
+
+Det tysta felet gäller mejl 17: ”Skicka 20 av 41-3000 pappershandduk och 10 av 43-1250 sopsäck 125 l svart.” Det framgår inte om kunden menar paket och rullar eller kartonger. Gissningen kan ha stämt, men enligt instruktionen skulle modellen be om granskning. Claude Sonnet 5.6 valde 20 paket och 10 rullar utan att varna i den första körningen och varnade i den andra. Kodkontrollen fångade inte felet, eftersom 20 paket och 10 rullar är hela kartonger.
 
 Koden fick alltså bara ett fel att fånga och missade det. Testet visar inte hur stor nytta kodkontrollen gör.
 
