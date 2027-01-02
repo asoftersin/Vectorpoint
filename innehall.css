@@ -120,6 +120,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 }
 .tabell { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .tabell table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.tabell td:first-child { font-variant-numeric: normal; }
 .tabell caption { text-align: left; padding: 14px 16px 0; color: var(--muted); font-size: .85rem; }
 .tabell th, .tabell td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tabell tbody tr:last-child td { border-bottom: 0; }

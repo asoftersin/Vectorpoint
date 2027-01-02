@@ -54,7 +54,7 @@ if (correction) {
   correction.addEventListener('click', () => {
     corrected = !corrected;
     total.textContent = corrected
-      ? 'Mat 1 189 kr · Fika 0 kr · Oförändrad totalsumma 4 142 kr'
+      ? 'Mat 1 189 kr · Fika 0 kr · Oförändrad totalsumma 4\u00a0142\u00a0kr'
       : initial;
     correction.textContent = corrected ? 'Ångra rättningen' : 'Ändra till Mat';
   });

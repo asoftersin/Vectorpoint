@@ -600,7 +600,7 @@ try {
   const totals = practice.locator(".vp-total");
   const original = await totals.innerText();
   await correct.click();
-  check(/1 189 kr.*Fika 0 kr.*4 142 kr/.test(await totals.innerText()), "Receipt moves between categories without changing total");
+  check(/1 189 kr.*Fika 0 kr.*4\s142\skr/.test(await totals.innerText()), "Receipt moves between categories without changing total");
   await correct.click();
   check(await totals.innerText() === original, "Receipt correction is reversible");
   await practice.goto(url + "ai-prototyp/");
