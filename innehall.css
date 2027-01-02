@@ -186,6 +186,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .tabell--kort td:first-child { display: block; font-weight: 600; padding-bottom: 6px; }
   .tabell--kort td:first-child::before { content: none; }
 }
+/* En lång tabell i en details delar ram med den, och i mobilen tar varje rad två rader i stället för ett kort. */
+details > .tabell:last-child { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+@media (max-width: 720px) {
+  .tabell--lista tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .tabell--lista td, .tabell--lista td:first-child { display: block; padding: 0; }
+  .tabell--lista td::before { content: none; }
+  .tabell--lista td:nth-child(2) { grid-area: 2 / 1 / auto / -1; }
+  .tabell--lista td:nth-child(2) a { display: inline-block; padding: 4px 0; }
+  .tabell--lista td:nth-child(3) { text-align: right; }
+}
+/* Punktlistor i löptexten. */
+section > ul:not([class]) { padding-left: 22px; margin: 0 0 20px; max-width: 70ch; }
+section > ul:not([class]) li + li { margin-top: 8px; }
 /* Knappar. */
 button.btn { font-family: inherit; cursor: pointer; min-height: 44px; }
 .btn[hidden] { display: none; }
@@ -196,6 +209,7 @@ button.btn { font-family: inherit; cursor: pointer; min-height: 44px; }
 .stapel li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; }
 .stapel b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .stapel i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--accent), var(--accent)) 0 0/var(--andel) 100% no-repeat var(--bg-alt); }
+.stapel .utan i { --accent: var(--muted); }
 /* Länkar mellan utbildningarna. */
 .syskon { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; list-style: none; }
 main .syskon a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 500; }

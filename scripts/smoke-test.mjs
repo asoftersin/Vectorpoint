@@ -220,6 +220,25 @@ const checks = [
       readme.includes(`| ${r.modell} | ${r.instruktion === "instruktion.txt" ? "med regler" : "kort"} | ` +
         [r.ratt, r.missadOverlamning, r.falskDubblett].map(v => v.join("/")).join(" | ") + " |"));
   })()],
+  ["municipal policy figures match the saved answers", (() => {
+    const folder = "kommuners-ai-policy/", page = plainTable(pages.get(folder)), readme = readFileSync(folder + "README.md", "utf8");
+    const towns = JSON.parse(readFileSync(folder + "data/kommuner.json", "utf8"));
+    const r = JSON.parse(execFileSync(process.execPath, [folder + "rakna.mjs", "--json"], {encoding: "utf8"}));
+    const bars = [...page.matchAll(/<b>(\d+)<\/b><i style="--andel:([\d.]+)%">/g)].map(m => [Number(m[1]), Number(m[2])]);
+    const {villkor, ansvar, namns, nej} = r.utbildning, f = r.fragor;
+    return r.kommuner === 60 && r.dokument === 69 && villkor + ansvar === r.regelOmUtbildning && namns + nej === r.utanRegelOmUtbildning &&
+      bars.map(([n]) => n).join() === [villkor, ansvar, namns, nej, f.personuppgifter, f.granska, f.beslut, f.nytt_verktyg, f.beratta, f.verktyg,
+        f.fel, f.ai_forordningen, r.regelOmUtbildning, f.fraga, f.foljs_upp, f.handling].join() &&
+      bars.every(([n, width]) => Math.abs(n / 60 * 100 - width) < .06) &&
+      [`<h1>AI-policy i 60 kommuner: i ${r.utanRegelOmUtbildning} saknas en regel om utbildning</h1>`, `lika på ${r.sammaSvar} av ${r.svarTotalt} frågor`,
+        `De övriga ${r.oense} avgjordes`, `mot ${r.foreAndringen.medRegel} av de övriga ${r.foreAndringen.kommuner}`].every(text => page.includes(text)) &&
+      r.efterAndringen.kommuner.length === 8 && r.efterAndringen.medRegel === 7 && r.utpekadChef === 9 &&
+      r.grupper.length === 6 && r.grupper.flatMap(g => g.kommuner).length === 15 && r.grupper.every(g => [0, g.kommuner.length].includes(g.medRegel)) &&
+      [villkor, ansvar, namns, nej].every((n, i) => readme.includes(`(\`${["villkor", "ansvar", "namns", "nej"][i]}\`) | ${n} |`)) &&
+      towns.every(t => page.includes(`<tr><td>${t.kommun}</td>`) && Object.values(t.svar).every(s => (s.svar === "nej") === (s.citat === "")) &&
+        t.dokument.every(d => page.includes(`href="${d.lank.replace(/&/g, "&amp;").replace(/'/g, "&#x27;")}"`))) &&
+      readFileSync(folder + "data/kommuner.csv", "utf8").trim().split("\n").length === 61;
+  })()],
   ["IndexNow key file matches the script", (() => {
     const key = indexnow.match(/const key = "([0-9a-f]{32})"/)?.[1];
     return key && existsSync(`${key}.txt`) && readFileSync(`${key}.txt`, "utf8").trim() === key;

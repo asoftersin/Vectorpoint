@@ -33,6 +33,7 @@ Uppgifter som omfattas av sekretess eller tystnadsplikt får inte matas in, om i
 När AI har använts som stöd fattas beslut som påverkar en enskild alltid av en människa som har rätt att fatta beslutet.
 Innan ett nytt verktyg tas i bruk bedömer [ansvarig] om det som skapas kan bli allmän handling och hur det i så fall lämnas ut.
 Skriv i underlaget när AI har använts som källa.
+Närmaste chef ser till att medarbetaren får utbildningen i punkt 8 innan AI börjar användas i arbetet.
 
 Mall från Vector Point AB, https://vectorpoint.se/ai-policy/
 Ni får använda och ändra mallen fritt. Den ersätter inte juridisk rådgivning.

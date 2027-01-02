@@ -1,0 +1,378 @@
+[
+ {
+  "kommun": "Botkyrka",
+  "fraga": "personuppgifter",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Hänvisning till regler för personuppgifter räknas."
+ },
+ {
+  "kommun": "Botkyrka",
+  "fraga": "granska",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "Texten gäller ansvar för åtgärder, inte kontroll av AI-svaret."
+ },
+ {
+  "kommun": "Botkyrka",
+  "fraga": "beslut",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Användaren ansvarar för sin bedömning även med AI."
+ },
+ {
+  "kommun": "Solna",
+  "fraga": "utbildning",
+  "opus": "ansvar",
+  "sonnet": "villkor",
+  "slutligt": "villkor",
+  "skal": "Chefen ska se till att medarbetarna har gått utbildning och kan tillräckligt innan AI börjar användas."
+ },
+ {
+  "kommun": "Solna",
+  "fraga": "utbildning_ansvarig",
+  "opus": "Kommunstyrelsen",
+  "sonnet": "Kommunstyrelsen och stadens chefer",
+  "slutligt": "Varje chef och kommunstyrelsen",
+  "skal": "Dokumentet pekar ut två roller. Modellerna tog bara med kommunstyrelsen."
+ },
+ {
+  "kommun": "Håbo",
+  "fraga": "utbildning_ansvarig",
+  "opus": "AI-samordnaren",
+  "sonnet": "AI-samordnaren",
+  "slutligt": "Chefer och AI-samordnaren",
+  "skal": "Dokumentet pekar ut två roller. Modellerna tog bara med samordnaren."
+ },
+ {
+  "kommun": "Knivsta",
+  "fraga": "verktyg",
+  "opus": "godkanda",
+  "sonnet": "nej",
+  "slutligt": "godkanda",
+  "skal": "Kommunens information får bara hanteras i godkända system."
+ },
+ {
+  "kommun": "Linköping",
+  "fraga": "foljs_upp",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "\"Regelbundet\" anger ingen tid."
+ },
+ {
+  "kommun": "Älmhult",
+  "fraga": "fraga",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "nej",
+  "skal": "Kontakten gäller bara behov av andra verktyg."
+ },
+ {
+  "kommun": "Högsby",
+  "fraga": "utbildning",
+  "opus": "ansvar",
+  "sonnet": "namns",
+  "slutligt": "namns",
+  "skal": "Utbildning finns, men ingen ansvarar för att medarbetarna går den. Bedömt som Kalmar och Borgholm."
+ },
+ {
+  "kommun": "Högsby",
+  "fraga": "utbildning_ansvarig",
+  "opus": "systemförvaltaren",
+  "sonnet": "nej",
+  "slutligt": "nej",
+  "skal": "Systemförvaltaren är en kontakt, inte ansvarig."
+ },
+ {
+  "kommun": "Hultsfred",
+  "fraga": "nytt_verktyg",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Dokumentet säger vem som bedömer AI-lösningar."
+ },
+ {
+  "kommun": "Staffanstorp",
+  "fraga": "utbildning",
+  "opus": "namns",
+  "sonnet": "nej",
+  "slutligt": "namns",
+  "skal": "Dokumentet tipsar om utbildning."
+ },
+ {
+  "kommun": "Falkenberg",
+  "fraga": "fraga",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "ja",
+  "skal": "Dokumentet säger vilken avdelning som ger stöd."
+ },
+ {
+  "kommun": "Falkenberg",
+  "fraga": "nytt_verktyg",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Hänvisning till kommunens inköpsprocess räknas, som i Skövde."
+ },
+ {
+  "kommun": "Kungsbacka",
+  "fraga": "utbildning",
+  "opus": "namns",
+  "sonnet": "namns",
+  "slutligt": "nej",
+  "skal": "Att vara medveten om hur tekniken fungerar räknas inte som utbildning eller kunskap. Bedömt som Linköping och Falun."
+ },
+ {
+  "kommun": "Essunga",
+  "fraga": "verktyg",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "namn",
+  "skal": "Öppen information får delas med allmänt tillgängliga AI-system, med ChatGPT som exempel."
+ },
+ {
+  "kommun": "Essunga",
+  "fraga": "foljs_upp",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "nej",
+  "skal": "\"Tills vidare\" anger ingen tid."
+ },
+ {
+  "kommun": "Gullspång",
+  "fraga": "fraga",
+  "opus": "ja",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "Kontakten gäller bara avtal med leverantörer."
+ },
+ {
+  "kommun": "Vara",
+  "fraga": "verktyg",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "namn",
+  "skal": "Öppen information får delas med allmänt tillgängliga AI-system, med ChatGPT som exempel."
+ },
+ {
+  "kommun": "Töreboda",
+  "fraga": "utbildning_ansvarig",
+  "opus": "nej",
+  "sonnet": "respektive verksamhet",
+  "slutligt": "respektive verksamhet",
+  "skal": "Samma text som i Gullspång."
+ },
+ {
+  "kommun": "Töreboda",
+  "fraga": "fraga",
+  "opus": "ja",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "Kontakten gäller bara avtal med leverantörer."
+ },
+ {
+  "kommun": "Kungälv",
+  "fraga": "utbildning_ansvarig",
+  "opus": "Arbetsgivaren",
+  "sonnet": "nej",
+  "slutligt": "nej",
+  "skal": "\"Arbetsgivaren\" är kommunen, inte en roll."
+ },
+ {
+  "kommun": "Kungälv",
+  "fraga": "foljs_upp",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "\"Regelbunden\" anger ingen tid."
+ },
+ {
+  "kommun": "Uddevalla",
+  "fraga": "verktyg",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "godkanda",
+  "skal": "Samma text som i Avesta och Skinnskatteberg."
+ },
+ {
+  "kommun": "Trollhättan",
+  "fraga": "nytt_verktyg",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Riskanalys rekommenderas innan ett verktyg införs."
+ },
+ {
+  "kommun": "Åmål",
+  "fraga": "verktyg",
+  "opus": "namn",
+  "sonnet": "godkanda",
+  "slutligt": "namn",
+  "skal": "ChatGPT får användas för öppen information."
+ },
+ {
+  "kommun": "Skövde",
+  "fraga": "verktyg",
+  "opus": "nej",
+  "sonnet": "godkanda",
+  "slutligt": "namn",
+  "skal": "Allmänt tillgängliga tjänster får användas för öppen information, med ChatGPT som exempel."
+ },
+ {
+  "kommun": "Hjo",
+  "fraga": "verktyg",
+  "opus": "namn",
+  "sonnet": "nej",
+  "slutligt": "namn",
+  "skal": "Chat GPT får användas för offentlig information."
+ },
+ {
+  "kommun": "Hjo",
+  "fraga": "nytt_verktyg",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Samma kontroll gäller vid inköp."
+ },
+ {
+  "kommun": "Hjo",
+  "fraga": "foljs_upp",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "\"Tills vidare\" anger ingen tid."
+ },
+ {
+  "kommun": "Arvika",
+  "fraga": "utbildning",
+  "opus": "villkor",
+  "sonnet": "namns",
+  "slutligt": "villkor",
+  "skal": "Den som använder AI ska gå utbildningen."
+ },
+ {
+  "kommun": "Arvika",
+  "fraga": "verktyg",
+  "opus": "namn",
+  "sonnet": "godkanda",
+  "slutligt": "namn",
+  "skal": "ChatGPT får användas för öppen information."
+ },
+ {
+  "kommun": "Lekeberg",
+  "fraga": "beslut",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Beslut där AI används ska kunna granskas."
+ },
+ {
+  "kommun": "Hällefors",
+  "fraga": "personuppgifter",
+  "opus": "nej",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Hänvisning till regler för personuppgifter räknas."
+ },
+ {
+  "kommun": "Skinnskatteberg",
+  "fraga": "fraga",
+  "opus": "ja",
+  "sonnet": "nej",
+  "slutligt": "ja",
+  "skal": "Dokumentet säger vem som ger råd om dataskydd."
+ },
+ {
+  "kommun": "Sala",
+  "fraga": "utbildning",
+  "opus": "nej",
+  "sonnet": "namns",
+  "slutligt": "namns",
+  "skal": "Kunskap om tekniken beskrivs som viktig."
+ },
+ {
+  "kommun": "Avesta",
+  "fraga": "verktyg",
+  "opus": "godkanda",
+  "sonnet": "nej",
+  "slutligt": "godkanda",
+  "skal": "Samma text som i Skinnskatteberg."
+ },
+ {
+  "kommun": "Avesta",
+  "fraga": "beslut",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "ja",
+  "skal": "Samma text som i Uddevalla."
+ },
+ {
+  "kommun": "Sundsvall",
+  "fraga": "utbildning",
+  "opus": "nej",
+  "sonnet": "namns",
+  "slutligt": "namns",
+  "skal": "Reglerna länkar till ett lärspår om AI."
+ },
+ {
+  "kommun": "Östersund",
+  "fraga": "utbildning_ansvarig",
+  "opus": "nej",
+  "sonnet": "Verksamhet som använder öppen AI",
+  "slutligt": "verksamhet som använder öppen AI",
+  "skal": "Samma text som i Ragunda."
+ },
+ {
+  "kommun": "Norsjö",
+  "fraga": "beratta",
+  "opus": "alltid",
+  "sonnet": "ibland",
+  "slutligt": "alltid",
+  "skal": "Inget undantag anges."
+ },
+ {
+  "kommun": "Skellefteå",
+  "fraga": "handling",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "ja",
+  "skal": "Dokumentet tar ställning till om prompter är arbetsmaterial."
+ },
+ {
+  "kommun": "Övertorneå",
+  "fraga": "fraga",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "Samrådet gäller bara godkända verktyg."
+ },
+ {
+  "kommun": "Pajala",
+  "fraga": "fraga",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "nej",
+  "skal": "Kontakten gäller bara behov av andra verktyg."
+ },
+ {
+  "kommun": "Kiruna",
+  "fraga": "personuppgifter",
+  "opus": "nej",
+  "sonnet": "ja",
+  "slutligt": "ja",
+  "skal": "Hänvisning till regler för personuppgifter räknas."
+ },
+ {
+  "kommun": "Kiruna",
+  "fraga": "beratta",
+  "opus": "nej",
+  "sonnet": "ibland",
+  "slutligt": "nej",
+  "skal": "Gäller vilka system kommunen har, inte innehåll som AI har tagit fram."
+ }
+]

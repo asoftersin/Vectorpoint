@@ -1,0 +1,26 @@
+Du läser en svensk kommuns egna regler för hur medarbetare får använda AI. Har kommunen flera dokument följer de efter varandra och räknas ihop, så svara "ja" om något av dem stämmer. Besvara frågorna nedan enbart efter vad som står i dokumentet. Gissa aldrig och fyll inte i vad som borde stå där.
+
+Svara med ETT JSON-objekt och ingenting annat. Varje fråga har fälten "svar" och "citat". Citatet ska vara en sammanhängande passage på högst 40 ord, kopierad tecken för tecken ur dokumentet, som ensam visar att svaret stämmer. Är svaret "nej" ska citatet vara en tom sträng.
+
+"dokument": {"ar_ai_regler": "ja" om dokumentet i huvudsak är kommunens egna regler, policy, riktlinje, anvisning eller rutin för att använda AI, annars "nej". "typ": ordet dokumentet självt använder, till exempel "policy", "riktlinje", "regler". "omfattning": "hela kommunen" | "en nämnd eller förvaltning" | "skola" | "oklart". "status": "antagen" om det framgår att dokumentet är beslutat eller fastställt, "utkast" om det är ett förslag, annars "oklart". "beslutat_av": till exempel "kommunfullmäktige", "kommunstyrelsen", "kommundirektören", annars "". "datum": beslutsdatum som ÅÅÅÅ-MM-DD, annars "".}
+
+"utbildning": välj det starkaste som stämmer.
+  "villkor" = medarbetaren måste ha gått en utbildning, kurs eller introduktion innan hen får använda AI.
+  "ansvar" = dokumentet säger att kommunen, en förvaltning, en chef eller en annan utpekad roll ska utbilda, erbjuda utbildning eller se till att medarbetarna har kompetens om AI.
+  "namns" = utbildning, kunskap eller kompetens om AI nämns som viktigt eller som något medarbetaren själv behöver ha, men ingen får i uppdrag att ordna det.
+  "nej" = nämns inte.
+"utbildning_ansvarig": "svar" är den roll eller funktion som ska ordna utbildningen, med dokumentets ord, till exempel "närmaste chef". "nej" om ingen roll pekas ut. Att bara "kommunen" nämns räknas inte som en roll.
+"verktyg": "namn" = minst ett verktyg som får användas nämns vid namn. "godkanda" = bara godkända, upphandlade eller anvisade verktyg får användas, utan att något tillåtet verktyg nämns vid namn. "nej" = varken eller.
+"personuppgifter": "ja" om dokumentet begränsar eller förbjuder att personuppgifter eller sekretessbelagda uppgifter matas in i AI-verktyg.
+"granska": "ja" om den som använder AI ska kontrollera, granska eller faktagranska resultatet.
+"beratta": "alltid" = det ska framgå varje gång AI har använts för att ta fram innehåll. "ibland" = det ska framgå i vissa fall, till exempel för bilder eller chattbotar, eller bara när det är lämpligt. "nej" = nämns inte.
+"beslut": "ja" om dokumentet har en regel om AI i beslut, bedömningar eller myndighetsutövning, till exempel att en människa ska fatta beslutet.
+"handling": "ja" om dokumentet tar upp att prompter, AI-svar eller AI-skapat innehåll kan vara allmän handling eller behöver diarieföras, arkiveras eller gallras.
+"fraga": "ja" om dokumentet säger vem, vilken roll eller vilken funktion medarbetaren ska vända sig till med frågor eller vid osäkerhet om AI.
+"nytt_verktyg": "ja" om dokumentet beskriver hur ett nytt AI-verktyg ska prövas, godkännas eller beställas innan det börjar användas.
+"fel": "ja" om dokumentet säger vad medarbetaren ska göra när AI har orsakat ett fel eller en incident, till exempel rapportera den.
+"ai_forordningen": "ja" om EU:s AI-förordning nämns, även som AI-akten eller AI Act.
+"foljs_upp": "ja" om dokumentet anger när eller hur ofta det ska ses över eller hur länge det gäller. "Vid behov" utan tidsgräns räknas som "nej".
+
+Form:
+{"dokument":{"ar_ai_regler":"","typ":"","omfattning":"","status":"","beslutat_av":"","datum":""},"utbildning":{"svar":"","citat":""},"utbildning_ansvarig":{"svar":"","citat":""},"verktyg":{"svar":"","citat":""},"personuppgifter":{"svar":"","citat":""},"granska":{"svar":"","citat":""},"beratta":{"svar":"","citat":""},"beslut":{"svar":"","citat":""},"handling":{"svar":"","citat":""},"fraga":{"svar":"","citat":""},"nytt_verktyg":{"svar":"","citat":""},"fel":{"svar":"","citat":""},"ai_forordningen":{"svar":"","citat":""},"foljs_upp":{"svar":"","citat":""}}
