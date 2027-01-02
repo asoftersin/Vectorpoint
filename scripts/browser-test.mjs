@@ -805,7 +805,7 @@ try {
     }
     const narrow = await newContext({ viewport: { width: 320, height: 640 } });
     const guide = await narrow.newPage();
-    for (const path of "agent appar arkiv astra banan bilder claude cora github harness hylla lokal lon modell mote muse ova prenumeration rea resa ritning spel tolk trana trappa".split(" ")) {
+    for (const path of "agent appar arkiv astra banan bilder claude cora github harness hylla lokal lon modell mote muse ova prenumeration rea resa ritning skog spel tolk trana trappa".split(" ")) {
       await guide.goto(url + path + "/", { waitUntil: "domcontentloaded" });
       const book = guide.locator(".jobb a[href*='cal.com']");
       check(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": the guide fits a 320 px phone");

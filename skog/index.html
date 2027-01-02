@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fångstgropar och kolmilor i din kommun, från AI-kartan · Vectorpoint</title>
+  <meta name="description" content="Sök på din kommun och se hur många möjliga fångstgropar och kolmilor en AI har pekat ut i skogen. Alla 290 kommuner, och stegen för att öppna kartan gratis.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Fångstgropar och kolmilor i din kommun, från AI-kartan">
+  <meta property="og:description" content="Sök på din kommun och se hur många möjliga fångstgropar och kolmilor en AI har pekat ut i skogen. Alla 290 kommuner, och stegen för att öppna kartan gratis.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/skog/">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/skog/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hem", "item": "https://vectorpoint.se/" },
+          { "@type": "ListItem", "position": 2, "name": "Guider", "item": "https://vectorpoint.se/guider/" },
+          { "@type": "ListItem", "position": 3, "name": "Spåren i skogen", "item": "https://vectorpoint.se/skog/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Fångstgropar och kolmilor i din kommun, från AI-kartan",
+        "description": "Sök på din kommun och se hur många möjliga fångstgropar och kolmilor en AI har pekat ut i skogen. Alla 290 kommuner, och stegen för att öppna kartan gratis.",
+        "url": "https://vectorpoint.se/skog/",
+        "datePublished": "2027-01-02",
+        "image": "https://vectorpoint.se/assets/og-image.png",
+        "inLanguage": "sv",
+        "author": {
+          "@type": "Person",
+          "@id": "https://vectorpoint.se/#founder",
+          "name": "Johan Studt",
+          "url": "https://vectorpoint.se/#about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://vectorpoint.se/#organization",
+          "name": "Vector Point AB",
+          "url": "https://vectorpoint.se/"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #15171a;
+      --dim: #3c4047;
+      --muted: #666a71;
+      --accent: #0a66d1;
+      --accent-soft: rgba(10, 102, 209, 0.1);
+      --line: #e1dcd1;
+      --ok: #1f8a4c;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    header.top img { height: 22px; display: block; }
+    header.top a.ig { font-family: var(--mono); font-size: 13px; color: var(--dim); text-decoration: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .lead { color: var(--dim); font-size: 18px; margin-bottom: 18px; }
+    .byline { color: var(--dim); font-size: .9rem; margin-bottom: 16px; }
+    .byline a { color: #075bbd; text-underline-offset: .2em; }
+    .note {
+      font-size: 15px; color: var(--dim); background: var(--accent-soft);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 36px;
+    }
+    ol.steps { list-style: none; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step; position: relative;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 22px 70px; margin-bottom: 16px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 22px; top: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--text); color: #fff; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    li p { color: var(--dim); margin-bottom: 12px; }
+    li p:last-child { margin-bottom: 0; }
+    .path { font-family: var(--mono); font-size: 14px; background: #f2f0ea; padding: 2px 6px; border-radius: 5px; color: var(--text); white-space: nowrap; }
+    .copy { position: relative; margin-top: 4px; }
+    .copy pre {
+      font-family: var(--mono); font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-wrap: break-word;
+      background: #15171a; color: #f2f2f2; border-radius: 10px;
+      padding: 16px 16px 56px;
+    }
+    .copy button {
+      position: absolute; right: 10px; bottom: 10px;
+      font: 600 14px "Inter", system-ui, sans-serif;
+      background: #fff; color: var(--text); border: 0; border-radius: 8px;
+      padding: 9px 14px; cursor: pointer;
+    }
+    .copy button.done { background: var(--ok); color: #fff; }
+    .safe { margin: 32px 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 16px; }
+    .safe strong { color: var(--text); }
+    .cta { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .cta h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .cta p { color: var(--dim); margin-bottom: 20px; }
+    .btn {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      font-weight: 500; font-size: 16px; padding: 14px 26px; border-radius: 8px;
+    }
+    .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .small a { color: var(--dim); text-underline-offset: 3px; }
+    @media (max-width: 520px) {
+      ol.steps > li { padding: 64px 18px 18px; }
+      ol.steps > li::before { left: 18px; top: 18px; }
+    }
+    h1 { overflow-wrap: anywhere; hyphens: auto; }
+    .path { white-space: normal; overflow-wrap: anywhere; }
+    .jobb { margin-top: 44px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .jobb h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .jobb p { color: var(--dim); }
+    .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+    .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
+    .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .jobb { scroll-margin-top: 20px; }
+    .jobb .jobb__pris { margin-top: 10px; color: var(--text); font-weight: 500; }
+    .jobb .jobb__mer { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .jobb__mer a { padding: 13px 0; color: var(--text); text-underline-offset: 3px; }
+    .jobbrad { margin: -24px 0 20px; }
+    .jobbrad a { display: block; padding: 10px 16px; background: var(--surface); border: 1px solid #bdb6a8; border-radius: 10px; color: var(--dim); font-size: 15px; line-height: 1.5; text-decoration: none; }
+    .jobbrad b { display: block; color: var(--text); font-weight: 600; }
+    .jobbrad span { text-decoration: underline; text-underline-offset: 3px; }
+    .jobbrad a:hover { border-color: var(--accent); }
+    .jobb-efter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+    .jobb-efter a { padding: 13px 0; color: #075bbd; text-underline-offset: 3px; }
+    .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" data-goatcounter-click="skog-logo"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="123" height="22"></a>
+      <a class="ig" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="skog-ig-top">@johanstudt</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Testa hemma · Skogsstyrelsen</p>
+      <h1>Spåren i skogen</h1>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2027-01-02">2 januari 2027</time></p>
+      <p class="lead">En AI har pekat ut en halv miljon möjliga fångstgropar och kolmilor i Sverige. Sök på din kommun.</p>
+      <p class="note">Möjliga ställen, inte bekräftade. Claude räknade prickarna i Skogsstyrelsens öppna data den 2 januari 2027.</p>
+      <p class="jobbrad"><a href="#jobbet" data-goatcounter-click="skog-jobb-topp"><b>Har ni data som ingen hinner gå igenom?</b> <span>Vi bygger åt er från 49&nbsp;000&nbsp;kr exkl.&nbsp;moms</span></a></p>
+      <style>
+        .skog { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 12px; margin-bottom: 36px; }
+        .skog h2 { font-size: clamp(17px, 5.1vw, 22px); margin-bottom: 12px; }
+        ol.steps a:not(.btn), .safe a { color: #075bbd; text-underline-offset: .2em; }
+        .skog input { width: 100%; font: 500 18px "Inter", system-ui, sans-serif; color: var(--text); background: #fff; border: 1.5px solid #77736a; border-radius: 10px; padding: 13px 14px; }
+        .skog input:focus-visible, .skog button:focus-visible, .skog summary:focus-visible, .skog .rull:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .skog .forslag { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .skog .forslag:empty { display: none; }
+        .skog .forslag button { font: 500 16px "Inter", system-ui, sans-serif; color: var(--text); background: #f2f0ea; border: 1px solid #bdb6a8; border-radius: 10px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+        .skog .svar { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+        .skog .svar h3 { font-size: 20px; font-weight: 600; line-height: 1.25; }
+        .skog .svar .lan { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+        .skog .tal { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 12px; }
+        .skog .tal p { background: var(--bg); border-radius: 12px; padding: 14px; line-height: 1.35; font-size: 15px; color: var(--dim); }
+        .skog .tal b { display: block; font-size: clamp(28px, 8.4vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .skog .prick { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #15171a; margin-right: 6px; vertical-align: -1px; }
+        .skog .kol { background: #f5a27a; } .skog .grop { background: #ff00c8; }
+        .skog .extra { margin-top: 12px; font-size: 15px; color: var(--dim); }
+        .skog .svar[hidden] { display: none; }
+        .skog .forslag p { flex-basis: 100%; margin: 0; }
+        .skog .rubrikrad { font-size: 15px; color: var(--dim); margin-bottom: 10px; }
+        .skog details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 4px; }
+        .skog summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+        .skog summary::after { content: "+"; margin-left: auto; font-size: 22px; font-weight: 400; } .skog details[open] summary::after { content: "–"; }
+        .skog .rull { max-height: 60vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+        .skog table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .skog th, .skog td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+        .skog th:first-child { text-align: left; font-weight: 500; overflow-wrap: anywhere; }
+        .skog th:not(:first-child), .skog td { width: 1%; white-space: nowrap; }
+        @media (max-width: 380px) { .skog table { font-size: 14px; } .skog th, .skog td { padding: 9px 6px; } }
+        .skog thead th { position: sticky; top: 0; background: #f2f0ea; font-weight: 600; }
+      </style>
+      <section class="skog" id="listan" aria-labelledby="skog-h">
+        <h2 id="skog-h">Möjliga ställen i din kommun</h2>
+        <form id="skog-form" role="search">
+          <input id="skog-sok" type="search" aria-labelledby="skog-h" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Skriv din kommun">
+          <div class="forslag" id="skog-forslag"></div>
+        </form>
+        <div class="svar" id="skog-svar" aria-live="polite">
+          <h3 id="skog-namn">Exempel: Hagfors</h3>
+          <p class="lan" id="skog-lan">Värmlands län</p>
+          <div class="tal">
+            <p><b id="skog-kol">24&nbsp;555</b><span class="prick kol" aria-hidden="true"></span>möjliga kolmilor</p>
+            <p><b id="skog-grop">4&nbsp;301</b><span class="prick grop" aria-hidden="true"></span>möjliga fångstgropar</p>
+          </div>
+          <p class="extra" id="skog-extra">Flest möjliga kolmilor av alla kommuner.</p>
+        </div>
+        <details>
+          <summary data-goatcounter-click="skog-hela-listan">Visa alla 290 kommuner</summary>
+          <p class="rubrikrad">Antal möjliga ställen som AI:n har pekat ut. Ett streck betyder att kartan inte visar fångstgropar i länet.</p>
+          <div class="rull" tabindex="0" role="region" aria-label="Alla kommuner">
+            <table id="skog-tabell">
+              <thead><tr><th scope="col">Kommun</th><th scope="col">Kolmilor</th><th scope="col">Gropar</th></tr></thead>
+              <tbody>
+              <tr data-lan="Västra Götalands län"><th scope="row">Ale</th><td>43</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Alingsås</th><td>82</td><td>–</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Alvesta</th><td>574</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Aneby</th><td>164</td><td>–</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Arboga</th><td>227</td><td>200</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Arjeplog</th><td>259</td><td>213</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Arvidsjaur</th><td>761</td><td>3&nbsp;198</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Arvika</th><td>1&nbsp;802</td><td>1&nbsp;765</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Askersund</th><td>6&nbsp;964</td><td>371</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Avesta</th><td>1&nbsp;559</td><td>1&nbsp;006</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Bengtsfors</th><td>935</td><td>–</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Berg</th><td>885</td><td>2&nbsp;120</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Bjurholm</th><td>420</td><td>741</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Bjuv</th><td>6</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Boden</th><td>1&nbsp;050</td><td>5&nbsp;359</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Bollebygd</th><td>54</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Bollnäs</th><td>1&nbsp;669</td><td>1&nbsp;957</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Borgholm</th><td>233</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Borlänge</th><td>191</td><td>695</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Borås</th><td>139</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Botkyrka</th><td>136</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Boxholm</th><td>1&nbsp;299</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Bromölla</th><td>4</td><td>–</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Bräcke</th><td>2&nbsp;250</td><td>2&nbsp;737</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Burlöv</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Båstad</th><td>25</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Dals-Ed</th><td>339</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Danderyd</th><td>39</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Degerfors</th><td>864</td><td>160</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Dorotea</th><td>95</td><td>167</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Eda</th><td>363</td><td>608</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Ekerö</th><td>82</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Eksjö</th><td>637</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Emmaboda</th><td>1&nbsp;360</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Enköping</th><td>252</td><td>1&nbsp;205</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Eskilstuna</th><td>409</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Eslöv</th><td>15</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Essunga</th><td>35</td><td>–</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Fagersta</th><td>777</td><td>485</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Falkenberg</th><td>120</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Falköping</th><td>223</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Falun</th><td>1&nbsp;863</td><td>1&nbsp;969</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Filipstad</th><td>12&nbsp;682</td><td>1&nbsp;305</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Finspång</th><td>3&nbsp;094</td><td>–</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Flen</th><td>340</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Forshaga</th><td>1&nbsp;352</td><td>506</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Färgelanda</th><td>393</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Gagnef</th><td>828</td><td>786</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Gislaved</th><td>3&nbsp;196</td><td>–</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Gnesta</th><td>272</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Gnosjö</th><td>1&nbsp;625</td><td>–</td></tr>
+              <tr data-lan="Gotlands län"><th scope="row">Gotland</th><td>0</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Grums</th><td>865</td><td>328</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Grästorp</th><td>40</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Gullspång</th><td>413</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Gällivare</th><td>1&nbsp;451</td><td>2&nbsp;613</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Gävle</th><td>2&nbsp;299</td><td>2&nbsp;876</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Göteborg</th><td>72</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Götene</th><td>74</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Habo</th><td>1&nbsp;108</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Hagfors</th><td>24&nbsp;555</td><td>4&nbsp;301</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Hallsberg</th><td>3&nbsp;302</td><td>459</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Hallstahammar</th><td>83</td><td>258</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Halmstad</th><td>167</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Hammarö</th><td>39</td><td>6</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Haninge</th><td>149</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Haparanda</th><td>103</td><td>1&nbsp;578</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Heby</th><td>1&nbsp;357</td><td>1&nbsp;808</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Hedemora</th><td>908</td><td>1&nbsp;330</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Helsingborg</th><td>25</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Herrljunga</th><td>87</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Hjo</th><td>1&nbsp;189</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Hofors</th><td>1&nbsp;987</td><td>502</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Huddinge</th><td>17</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Hudiksvall</th><td>2&nbsp;728</td><td>2&nbsp;346</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Hultsfred</th><td>3&nbsp;237</td><td>–</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Hylte</th><td>205</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Håbo</th><td>75</td><td>199</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Hällefors</th><td>3&nbsp;034</td><td>1&nbsp;011</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Härjedalen</th><td>3&nbsp;474</td><td>4&nbsp;395</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Härnösand</th><td>478</td><td>866</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Härryda</th><td>46</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Hässleholm</th><td>120</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Höganäs</th><td>21</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Högsby</th><td>400</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Hörby</th><td>16</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Höör</th><td>31</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Jokkmokk</th><td>2&nbsp;455</td><td>4&nbsp;613</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Järfälla</th><td>21</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Jönköping</th><td>7&nbsp;763</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Kalix</th><td>412</td><td>2&nbsp;640</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Kalmar</th><td>386</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Karlsborg</th><td>4&nbsp;535</td><td>–</td></tr>
+              <tr data-lan="Blekinge län"><th scope="row">Karlshamn</th><td>56</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Karlskoga</th><td>1&nbsp;147</td><td>208</td></tr>
+              <tr data-lan="Blekinge län"><th scope="row">Karlskrona</th><td>504</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Karlstad</th><td>6&nbsp;917</td><td>811</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Katrineholm</th><td>1&nbsp;265</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Kil</th><td>580</td><td>310</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Kinda</th><td>635</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Kiruna</th><td>1&nbsp;001</td><td>1&nbsp;590</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Klippan</th><td>38</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Knivsta</th><td>105</td><td>344</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Kramfors</th><td>480</td><td>1&nbsp;153</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Kristianstad</th><td>181</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Kristinehamn</th><td>1&nbsp;035</td><td>349</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Krokom</th><td>410</td><td>1&nbsp;734</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Kumla</th><td>42</td><td>222</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Kungsbacka</th><td>74</td><td>–</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Kungsör</th><td>49</td><td>188</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Kungälv</th><td>16</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Kävlinge</th><td>8</td><td>–</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Köping</th><td>1&nbsp;382</td><td>427</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Laholm</th><td>146</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Landskrona</th><td>7</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Laxå</th><td>3&nbsp;969</td><td>277</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Lekeberg</th><td>424</td><td>331</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Leksand</th><td>791</td><td>1&nbsp;387</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Lerum</th><td>230</td><td>–</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Lessebo</th><td>1&nbsp;606</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Lidingö</th><td>23</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Lidköping</th><td>179</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Lilla Edet</th><td>38</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Lindesberg</th><td>6&nbsp;019</td><td>1&nbsp;168</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Linköping</th><td>556</td><td>–</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Ljungby</th><td>232</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Ljusdal</th><td>2&nbsp;383</td><td>2&nbsp;942</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Ljusnarsberg</th><td>4&nbsp;332</td><td>722</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Lomma</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Ludvika</th><td>5&nbsp;369</td><td>1&nbsp;824</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Luleå</th><td>919</td><td>2&nbsp;725</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Lund</th><td>20</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Lycksele</th><td>1&nbsp;178</td><td>2&nbsp;101</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Lysekil</th><td>6</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Malmö</th><td>12</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Malung-Sälen</th><td>1&nbsp;608</td><td>3&nbsp;392</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Malå</th><td>192</td><td>1&nbsp;292</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Mariestad</th><td>164</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Mark</th><td>92</td><td>–</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Markaryd</th><td>135</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Mellerud</th><td>65</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Mjölby</th><td>274</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Mora</th><td>1&nbsp;689</td><td>2&nbsp;914</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Motala</th><td>2&nbsp;775</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Mullsjö</th><td>131</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Munkedal</th><td>116</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Munkfors</th><td>825</td><td>190</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Mölndal</th><td>24</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Mönsterås</th><td>396</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Mörbylånga</th><td>49</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Nacka</th><td>17</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Nora</th><td>1&nbsp;245</td><td>612</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Norberg</th><td>698</td><td>558</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Nordanstig</th><td>1&nbsp;965</td><td>2&nbsp;654</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Nordmaling</th><td>2&nbsp;257</td><td>1&nbsp;734</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Norrköping</th><td>889</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Norrtälje</th><td>1&nbsp;452</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Norsjö</th><td>329</td><td>1&nbsp;495</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Nybro</th><td>780</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Nykvarn</th><td>99</td><td>–</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Nyköping</th><td>1&nbsp;040</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Nynäshamn</th><td>55</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Nässjö</th><td>337</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Ockelbo</th><td>1&nbsp;569</td><td>2&nbsp;258</td></tr>
+              <tr data-lan="Blekinge län"><th scope="row">Olofström</th><td>80</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Orsa</th><td>933</td><td>1&nbsp;530</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Orust</th><td>28</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Osby</th><td>91</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Oskarshamn</th><td>386</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Ovanåker</th><td>3&nbsp;332</td><td>1&nbsp;863</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Oxelösund</th><td>2</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Pajala</th><td>1&nbsp;844</td><td>3&nbsp;239</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Partille</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Perstorp</th><td>34</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Piteå</th><td>941</td><td>3&nbsp;267</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Ragunda</th><td>975</td><td>2&nbsp;583</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Robertsfors</th><td>2&nbsp;314</td><td>1&nbsp;817</td></tr>
+              <tr data-lan="Blekinge län"><th scope="row">Ronneby</th><td>259</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Rättvik</th><td>2&nbsp;241</td><td>1&nbsp;937</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Sala</th><td>1&nbsp;514</td><td>1&nbsp;672</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Salem</th><td>17</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Sandviken</th><td>4&nbsp;112</td><td>3&nbsp;208</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Sigtuna</th><td>92</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Simrishamn</th><td>19</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Sjöbo</th><td>27</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Skara</th><td>206</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Skellefteå</th><td>1&nbsp;696</td><td>8&nbsp;124</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Skinnskatteberg</th><td>4&nbsp;173</td><td>780</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Skurup</th><td>6</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Skövde</th><td>206</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Smedjebacken</th><td>2&nbsp;592</td><td>1&nbsp;177</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Sollefteå</th><td>1&nbsp;642</td><td>6&nbsp;315</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Sollentuna</th><td>11</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Solna</th><td>0</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Sorsele</th><td>322</td><td>841</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Sotenäs</th><td>6</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Staffanstorp</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Stenungsund</th><td>19</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Stockholm</th><td>19</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Storfors</th><td>663</td><td>118</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Storuman</th><td>54</td><td>251</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Strängnäs</th><td>518</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Strömstad</th><td>127</td><td>–</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Strömsund</th><td>887</td><td>1&nbsp;398</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Sundbyberg</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Sundsvall</th><td>2&nbsp;208</td><td>3&nbsp;606</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Sunne</th><td>2&nbsp;836</td><td>1&nbsp;763</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Surahammar</th><td>1&nbsp;045</td><td>264</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Svalöv</th><td>22</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Svedala</th><td>6</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Svenljunga</th><td>119</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Säffle</th><td>2&nbsp;670</td><td>1&nbsp;080</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Säter</th><td>417</td><td>822</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Sävsjö</th><td>437</td><td>–</td></tr>
+              <tr data-lan="Gävleborgs län"><th scope="row">Söderhamn</th><td>1&nbsp;168</td><td>1&nbsp;478</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Söderköping</th><td>107</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Södertälje</th><td>172</td><td>–</td></tr>
+              <tr data-lan="Blekinge län"><th scope="row">Sölvesborg</th><td>36</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Tanum</th><td>318</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Tibro</th><td>2&nbsp;221</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Tidaholm</th><td>1&nbsp;122</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Tierp</th><td>2&nbsp;457</td><td>2&nbsp;460</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Timrå</th><td>475</td><td>1&nbsp;139</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Tingsryd</th><td>1&nbsp;016</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Tjörn</th><td>3</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Tomelilla</th><td>16</td><td>–</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Torsby</th><td>4&nbsp;432</td><td>8&nbsp;841</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Torsås</th><td>155</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Tranemo</th><td>253</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Tranås</th><td>77</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Trelleborg</th><td>2</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Trollhättan</th><td>183</td><td>–</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Trosa</th><td>47</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Tyresö</th><td>4</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Täby</th><td>38</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Töreboda</th><td>2&nbsp;012</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Uddevalla</th><td>185</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Ulricehamn</th><td>110</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Umeå</th><td>1&nbsp;321</td><td>3&nbsp;579</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Upplands-Bro</th><td>95</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Upplands Väsby</th><td>15</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Uppsala</th><td>1&nbsp;546</td><td>2&nbsp;946</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Uppvidinge</th><td>1&nbsp;090</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Vadstena</th><td>3</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Vaggeryd</th><td>16&nbsp;599</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Valdemarsvik</th><td>240</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Vallentuna</th><td>282</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Vansbro</th><td>1&nbsp;649</td><td>1&nbsp;456</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Vara</th><td>99</td><td>–</td></tr>
+              <tr data-lan="Hallands län"><th scope="row">Varberg</th><td>120</td><td>–</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Vaxholm</th><td>36</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Vellinge</th><td>5</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Vetlanda</th><td>1&nbsp;786</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Vilhelmina</th><td>458</td><td>1&nbsp;291</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Vimmerby</th><td>2&nbsp;275</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Vindeln</th><td>1&nbsp;602</td><td>3&nbsp;997</td></tr>
+              <tr data-lan="Södermanlands län"><th scope="row">Vingåker</th><td>460</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Vårgårda</th><td>39</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Vänersborg</th><td>458</td><td>–</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Vännäs</th><td>147</td><td>776</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Värmdö</th><td>101</td><td>–</td></tr>
+              <tr data-lan="Jönköpings län"><th scope="row">Värnamo</th><td>4&nbsp;747</td><td>–</td></tr>
+              <tr data-lan="Kalmar län"><th scope="row">Västervik</th><td>858</td><td>–</td></tr>
+              <tr data-lan="Västmanlands län"><th scope="row">Västerås</th><td>286</td><td>989</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Växjö</th><td>2&nbsp;021</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Ydre</th><td>338</td><td>–</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Ystad</th><td>8</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Åmål</th><td>1&nbsp;887</td><td>–</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Ånge</th><td>2&nbsp;173</td><td>2&nbsp;546</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Åre</th><td>286</td><td>797</td></tr>
+              <tr data-lan="Värmlands län"><th scope="row">Årjäng</th><td>1&nbsp;177</td><td>935</td></tr>
+              <tr data-lan="Västerbottens län"><th scope="row">Åsele</th><td>398</td><td>1&nbsp;044</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Åstorp</th><td>7</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Åtvidaberg</th><td>660</td><td>–</td></tr>
+              <tr data-lan="Kronobergs län"><th scope="row">Älmhult</th><td>1&nbsp;663</td><td>–</td></tr>
+              <tr data-lan="Dalarnas län"><th scope="row">Älvdalen</th><td>1&nbsp;057</td><td>3&nbsp;200</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Älvkarleby</th><td>1&nbsp;033</td><td>590</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Älvsbyn</th><td>338</td><td>1&nbsp;455</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Ängelholm</th><td>46</td><td>–</td></tr>
+              <tr data-lan="Västra Götalands län"><th scope="row">Öckerö</th><td>1</td><td>–</td></tr>
+              <tr data-lan="Östergötlands län"><th scope="row">Ödeshög</th><td>170</td><td>–</td></tr>
+              <tr data-lan="Örebro län"><th scope="row">Örebro</th><td>2&nbsp;697</td><td>1&nbsp;014</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Örkelljunga</th><td>24</td><td>–</td></tr>
+              <tr data-lan="Västernorrlands län"><th scope="row">Örnsköldsvik</th><td>1&nbsp;811</td><td>3&nbsp;884</td></tr>
+              <tr data-lan="Jämtlands län"><th scope="row">Östersund</th><td>743</td><td>3&nbsp;089</td></tr>
+              <tr data-lan="Stockholms län"><th scope="row">Österåker</th><td>75</td><td>–</td></tr>
+              <tr data-lan="Uppsala län"><th scope="row">Östhammar</th><td>2&nbsp;158</td><td>1&nbsp;654</td></tr>
+              <tr data-lan="Skåne län"><th scope="row">Östra Göinge</th><td>59</td><td>–</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Överkalix</th><td>886</td><td>2&nbsp;597</td></tr>
+              <tr data-lan="Norrbottens län"><th scope="row">Övertorneå</th><td>266</td><td>1&nbsp;973</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <script>
+        (function () {
+          var $ = function (id) { return document.getElementById(id); };
+          var tal = function (c) { return +c.textContent.replace(/\D/g, ""); };
+          var alla = [].map.call($("skog-tabell").tBodies[0].rows, function (r) {
+            return { namn: r.cells[0].textContent, lan: r.dataset.lan, kol: tal(r.cells[1]), grop: tal(r.cells[2]) };
+          });
+          var lanMedGropar = {};
+          alla.forEach(function (k) { if (k.grop) lanMedGropar[k.lan] = 1; });
+          var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0"); };
+          var ren = function (s) { return s.toLowerCase().replace(/[-\s]+/g, " ").trim(); };
+          var platt = function (s) { return ren(s).replace(/[åäà]/g, "a").replace(/ö/g, "o").replace(/é/g, "e"); };
+          var falt = $("skog-sok"), forslag = $("skog-forslag"), svar = $("skog-svar"), hagfors = alla.filter(function (k) { return k.namn === "Hagfors"; })[0];
+          function visa(k, exempel) {
+            var fler = alla.filter(function (o) { return o.kol > k.kol; }).length;
+            $("skog-namn").textContent = (exempel ? "Exempel: " : "") + k.namn;
+            $("skog-lan").textContent = k.lan;
+            $("skog-kol").textContent = fmt(k.kol);
+            $("skog-grop").textContent = lanMedGropar[k.lan] ? fmt(k.grop) : "–";
+            var t = !fler ? "Flest möjliga kolmilor av alla kommuner." : fmt(fler) + (fler === 1 ? " kommun" : " kommuner") + " har fler möjliga kolmilor.";
+            if (!k.kol && !k.grop) t = "Kartan visar inga prickar här.";
+            else if (!lanMedGropar[k.lan]) t += " Kartan visar inga fångstgropar i " + k.lan + ".";
+            $("skog-extra").textContent = t;
+            svar.hidden = false;
+          }
+          function rad(text) { var p = document.createElement("p"); p.className = "extra"; p.textContent = text; forslag.appendChild(p); }
+          // Namnet som det står, sedan utan "kommun" eller "stad", sist utan s: Stockholms kommun, Borås stad.
+          function hitta(text) {
+            var q = ren(text), u = [q, q.replace(/ (kommun|stad)$/, ""), q.replace(/s? (kommun|stad)$/, "")];
+            for (var i = 0; i < u.length; i++) {
+              var v = u[i], w = platt(v);
+              var exakt = alla.filter(function (k) { return ren(k.namn) === v; })[0] || alla.filter(function (k) { return platt(k.namn) === w; })[0];
+              var t = alla.filter(function (k) { return ren(k.namn).indexOf(v) === 0; });
+              [function (k) { return platt(k.namn).indexOf(w) === 0; }, function (k) { return platt(k.namn).indexOf(w) > 0; }].forEach(function (f) {
+                alla.forEach(function (k) { if (f(k) && t.indexOf(k) < 0) t.push(k); });
+              });
+              if (t.length) return { exakt: exakt, lista: t };
+            }
+            return { lista: [] };
+          }
+          function valj(k) { falt.value = k.namn; forslag.textContent = ""; visa(k); }
+          function sok(klar) {
+            forslag.textContent = "";
+            if (!ren(falt.value)) { visa(hagfors, true); return; }
+            var h = hitta(falt.value), t = h.lista;
+            if (klar && (h.exakt || t.length === 1)) { valj(h.exakt || t[0]); falt.blur(); return; }
+            if (h.exakt) visa(h.exakt); else svar.hidden = true;
+            if (!t.length) { rad("Vi hittar ingen kommun med det namnet. Kontrollera stavningen, eller skriv kommunen i stället för orten."); return; }
+            if (klar) rad("Välj din kommun:");
+            t.filter(function (k) { return k !== h.exakt; }).slice(0, 6).forEach(function (k) {
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = k.namn;
+              b.addEventListener("click", function () { valj(k); });
+              forslag.appendChild(b);
+            });
+          }
+          falt.addEventListener("input", function () { sok(false); });
+          $("skog-form").addEventListener("submit", function (e) { e.preventDefault(); sok(true); });
+        })();
+      </script>
+
+
+      <ol class="steps">
+        <li>
+          <h2>Öppna kartan</h2>
+          <p>Kartan heter Digitala värden i skog och kommer från Skogsstyrelsen. Den är gratis, fungerar i mobilen och kräver ingen inloggning.</p>
+          <p><a class="btn" href="https://gisportal.skogsstyrelsen.se/portal/apps/experiencebuilder/experience/?id=4778845226954065a0c74c72e50a5b80" target="_blank" rel="noopener" data-goatcounter-click="skog-karta">Öppna kartan</a></p>
+        </li>
+
+        <li>
+          <h2>Sök på din ort</h2>
+          <p>Skriv orten i rutan <span class="path">Sök ort eller plats</span>. Tryck på orten i listan, till exempel <strong>Hagfors, SWE</strong>. Tryck sedan på orten en gång till under <span class="path">Sökresultat</span>. Då åker kartan dit.</p>
+        </li>
+
+        <li>
+          <h2>Titta på prickarna</h2>
+          <p><strong>Lila</strong> är möjliga fångstgropar. I sådana fångade man älg och ren, från stenåldern tills det förbjöds 1864. <strong>Orange</strong> är möjliga spår efter kolmilor, där man brände ved till träkol. Kartan kallar dem kolbottnar. Ser du inga prickar? Zooma in tills skalan uppe till höger är under 1:100&nbsp;000.</p>
+        </li>
+
+        <li>
+          <h2>Ta bort träden</h2>
+          <p>Öppna <span class="path">Baskartor</span> och välj <span class="path">Terrängskuggning</span>. Öppna sedan <span class="path">Lager</span> och bocka ur <span class="path">Indikationer på naturvärden</span>. Nu ser du marken utan träd. Zooma in nära en prick, så kan gropen synas som ett litet hål.</p>
+        </li>
+
+      </ol>
+
+      <div class="safe"><strong>Gräv inte om du hittar en grop.</strong> Gamla lämningar kan vara skyddade enligt lag, även om ingen har hittat dem förut. Du behöver också tillstånd för att använda metallsökare. <a href="https://www.lansstyrelsen.se/varmland/samhalle/kulturmiljo/fornlamningar-och-fornfynd.html" target="_blank" rel="noopener">Läs reglerna hos Länsstyrelsen</a>.<br><br><strong>AI:n har fel ibland.</strong> Runt 2&nbsp;600 fångstgropar är kontrollerade på plats, av nästan 199&nbsp;000. Kolmilorna är inte kontrollerade i skogen. Kartan visar fångstgropar i tio län, från Värmland och Uppsala och norrut. <a href="https://www.skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/digitala-varden-i-skog/" target="_blank" rel="noopener">Läs mer hos Skogsstyrelsen</a>.</div>
+      <p class="small">Läs också: <a href="/arkiv/">Sök i gammal handstil</a>, där Riksarkivets AI har läst brev från 1600-talet.</p>
+
+      <section class="jobb" id="jobbet">
+        <h3>Har ni data som ingen hinner gå igenom?</h3>
+        <p>Vi kan bygga en prototyp som går igenom era filer eller register, så att ni ser om det fungerar.</p>
+        <p class="jobb__pris">Från 49&nbsp;000&nbsp;kr exkl. moms. Fast pris före start, och ni äger koden.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger och testar med er. Johan har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring.</p>
+        <p class="jobb__mer">Ett videosamtal med Johan. Ni får ett ärligt svar på om AI passar för uppgiften.</p>
+        <p class="jobb__val"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI%20p%C3%A5%20jobbet%2C%20fr%C3%A5n%20guiden%20Sp%C3%A5ren%20i%20skogen" target="_blank" rel="noreferrer" data-goatcounter-click="skog-boka">Boka 15 min gratis</a> <a href="/ai-prototyp/" data-goatcounter-click="skog-prototyp">Se vad som ingår i prototypen</a></p>
+        <p class="jobb__mer">Vill ni hellre lära er göra det själva? <a href="/ai-workshop/" data-goatcounter-click="skog-halvdag">Digital halvdag för upp till 12 personer</a>, 16&nbsp;500 kr exkl. moms för hela gruppen, introduktionspris.</p>
+      </section>
+
+      <section class="cta">
+        <h3>Fler saker att testa med AI</h3>
+        <p>Följ på Instagram så ser du nästa.</p>
+        <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="skog-folj-ig">Följ @johanstudt på Instagram</a>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/filmer/">Alla filmer</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.previousElementSibling.textContent;
+        var done = function () {
+          btn.textContent = "Kopierat ✓";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "Kopiera"; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+  <script src="/jobb.js" defer></script>
+  <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
+</body>
+</html>
