@@ -41,6 +41,8 @@ const requiredFiles = [
   "automatisera-ordermejl/index.html",
   "automatisera-ordermejl/README.md",
   "automatisera-ordermejl/instruktion.txt",
+  "fakturakontroll/index.html",
+  "fakturakontroll/prov.js",
   "404.html",
 ];
 
@@ -273,6 +275,20 @@ const checks = [
       total(r => r.tysta) === 1 && total(r => r.svar) === 180 && page.includes(`<p>En gång på de ${total(r => r.skaGranskas[1])} svar där den borde ha varnat. De andra ${total(r => r.svar - r.skaGranskas[1])} svaren var rätt.`) &&
       total(r => r.skaGranskas[1] - r.skaGranskas[0]) === 1 && results.every(r => [r.tydligaOrder, r.inteOrder].every(([right, all]) => right === all)) && total(r => r.fangade) === 0 && page.includes("Kodkontrollen släppte igenom felet.") &&
       results.flatMap(r => r.fel.map(f => [r.modell, f.id, f.utfall].join())).join() === "claude-sonnet-5-6,17,tyst fel" &&
+      faq.length === 6 && faq.every(q => page.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+      offer.priceSpecification.minPrice === 49000 && page.includes("Från 49 000 kr");
+  })()],
+  ["invoice example adds up and the answers match the schema", (() => {
+    const raw = pages.get("fakturakontroll/"), page = plainTable(raw).replace(/&nbsp;/g, " ").replace(/<\/?a[^>]*>/g, "");
+    const kr = (n) => n.toLocaleString("sv-SE").replace(/\s/g, " ") + " kr";
+    const rows = [...raw.matchAll(/<tr role="row" data-antal="(\d+)" data-pris="(\d+)" data-godkant="(\d+)" data-avtal="(\d+)"/g)].map(m => m.slice(1).map(Number));
+    const extra = Number(raw.match(/data-belopp="(\d+)"/)[1]);
+    const total = rows.reduce((sum, [count, price]) => sum + count * price, extra);
+    const ask = rows.reduce((sum, [count, price, agreed, contract]) => sum + count * price - Math.min(count, agreed) * Math.min(price, contract), extra);
+    const nodes = parseJsonLd(page).flatMap(s => s["@graph"]);
+    const faq = nodes.find(n => n["@type"] === "FAQPage").mainEntity, offer = nodes.find(n => n["@type"] === "TechArticle").about.offers;
+    return rows.length === 3 && page.includes(`en faktura på ${kr(total)} exkl. moms`) && page.includes(`Att fråga leverantören om: <strong>${kr(ask)}</strong> av ${kr(total)}`) &&
+      page.includes(`På 40 uppdrag fakturerar ni ${kr(40 * (1250 - 1190))} för lite`) &&
       faq.length === 6 && faq.every(q => page.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
       offer.priceSpecification.minPrice === 49000 && page.includes("Från 49 000 kr");
   })()],

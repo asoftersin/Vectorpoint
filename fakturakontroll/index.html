@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fakturakontroll med AI: exempel och pris | Vector Point</title>
+  <meta name="description" content="AI läser fakturan, kod jämför den med ert avtal och en medarbetare granskar det som avviker. Första prototyp från 49 000 kr exkl. moms.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta property="og:title" content="Fakturakontroll med AI: exempel och pris | Vector Point">
+  <meta property="og:description" content="AI läser fakturan, kod jämför den med ert avtal och en medarbetare granskar det som avviker. Första prototyp från 49 000 kr exkl. moms.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vectorpoint.se/fakturakontroll/">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fakturakontroll med AI: exempel och pris | Vector Point">
+  <meta name="twitter:description" content="AI läser fakturan, kod jämför den med ert avtal och en medarbetare granskar det som avviker. Första prototyp från 49 000 kr exkl. moms.">
+  <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
+  <link rel="canonical" href="https://vectorpoint.se/fakturakontroll/">
+  <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hem",
+          "item": "https://vectorpoint.se/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tjänster",
+          "item": "https://vectorpoint.se/tjanster/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fakturakontroll",
+          "item": "https://vectorpoint.se/fakturakontroll/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vectorpoint.se/fakturakontroll/#artikel",
+      "url": "https://vectorpoint.se/fakturakontroll/",
+      "inLanguage": "sv",
+      "headline": "Kan AI kontrollera fakturor mot avtal?",
+      "description": "AI läser fakturan, kod jämför den med ert avtal och en medarbetare granskar det som avviker. Första prototyp från 49 000 kr exkl. moms.",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "image": "https://vectorpoint.se/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://vectorpoint.se/#founder",
+        "name": "Johan Studt",
+        "url": "https://vectorpoint.se/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://vectorpoint.se/#organization",
+        "name": "Vector Point AB",
+        "url": "https://vectorpoint.se/"
+      },
+      "about": {
+        "@type": "Service",
+        "@id": "https://vectorpoint.se/fakturakontroll/#tjanst",
+        "name": "Fakturakontroll med AI",
+        "serviceType": "Utveckling av AI-automation",
+        "description": "AI läser fakturan, kod jämför pris, antal och avgifter med avtal och prislista och en medarbetare granskar avvikelserna.",
+        "provider": {
+          "@id": "https://vectorpoint.se/#organization"
+        },
+        "areaServed": "Sverige",
+        "offers": {
+          "@type": "Offer",
+          "name": "Första prototyp för fakturakontroll",
+          "description": "Kontroll av era exempelfakturor mot avtal, prislista eller order, tester och dokumentation. Koppling till ekonomisystem och drift prissätts separat.",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 49000,
+            "priceCurrency": "SEK",
+            "valueAddedTaxIncluded": false
+          },
+          "url": "https://vectorpoint.se/fakturakontroll/#pris"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vectorpoint.se/fakturakontroll/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan AI läsa svenska fakturor i PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Microsofts färdiga modell för fakturor stöder till exempel svenska och kronor. Hur väl det fungerar på just era fakturor provar vi i prototypen, innan ni bestämmer er för drift."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Behövs AI om vi får e-fakturor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inte för att läsa raderna. En e-faktura har ett strukturerat format som kan behandlas automatiskt, så där räcker kod för att läsa dem. AI kan behövas när raderna saknar artikelnummer, när fakturan är en PDF eller när priserna står i löpande text i ett avtal. Vi bygger kontrollen i båda fallen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Finns funktionen redan i vårt ekonomisystem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kanske. Vissa system jämför fakturan med en inköpsorder. Saknar ni inköpsorder, eller står priserna i avtal och prislistor utanför systemet, kan vi bygga den kontrollen. Är ni osäkra tar vi det i första samtalet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fungerar det för fakturor som vi själva skickar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Då jämförs ert fakturaunderlag med kundens avtal innan fakturan skickas. Kontrollen letar efter gamla priser, tillägg som glömts bort och arbetsorder som inte har fakturerats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vem ser våra avtal och fakturor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ni och vi bestämmer före start vilken AI-tjänst som får läsa dem, var uppgifterna behandlas och hur länge de sparas. Det första provet kan göras på påhittade fakturor eller på fakturor där namn och priser är utbytta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vem bygger lösningen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Johan Studt på Vector Point AB i Kungsbacka. Han har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring. Arbetet görs på distans i hela Sverige eller på plats i Göteborg och Västsverige."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/innehall.css">
+  <style>
+    .prov__summa { background: var(--text); color: #fff; border-radius: 10px; padding: 16px 20px; font-variant-numeric: tabular-nums; }
+    .prov__tips { margin-bottom: 12px; color: var(--dim); }
+    .prov__hjalp { margin-top: 4px; }
+    .prov__hjalp button { font: 500 .94rem var(--sans); color: #075bbd; background: none; border: 0; display: block; min-height: 44px; padding: 10px 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    #prov input { font: 500 1rem var(--sans); width: 4.8em; min-height: 44px; padding: 8px 10px; margin: -8px 4px -8px 0; border: 1px solid #878a90; border-radius: 6px; background: #fff; }
+    #prov .prov__fel { color: #892813; }
+    #prov .prov__ok { color: #145335; }
+    #prov tr:has(.prov__fel) { background: #fff7f4; }
+    #prov tbody td { vertical-align: middle; padding-block: 16px; }
+    #prov input:invalid { border-color: #a53520; }
+    #prov :focus-visible { outline: 3px solid #357fdb; outline-offset: 2px; }
+    #prov input { width: 6.4em; margin-inline: 2px 6px; appearance: textfield; }
+    #prov input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    #prov td:nth-child(3) span { white-space: nowrap; }
+    @media screen and (min-width: 360px) and (max-width: 720px) { #prov tbody td:not(:first-child) { grid-template-columns: 7.2em minmax(0, 1fr); } }
+    @media screen and (max-width: 359px) { #prov tbody td:nth-child(3) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+    @media screen and (max-width: 720px) { #prov tbody td { align-items: center; padding-block: 6px; } #prov input { margin-block: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/"><img src="/assets/brand/vectorpoint-logo.svg" alt="Vectorpoint" width="145" height="26"></a>
+      <nav class="navlinks" aria-label="Sidomeny">
+        <a href="/tjanster/">Tjänster</a>
+        <a href="/ledning/">För företagsledare</a>
+        <a href="/guider/">Guider</a>
+        <a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-boka-topp">Boka 15 min</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Fakturakontroll</p>
+          <h1>Kan AI kontrollera fakturor mot avtal?</h1>
+          <p class="lead">Ja, AI kan läsa raderna på fakturor ni får och skickar. Kod jämför pris, antal och avgifter med avtalet, och en medarbetare granskar avvikelserna. Vector Point AB bygger en första prototyp från 49&nbsp;000 kronor exkl. moms, till fast pris. Koppling till ekonomisystemet prissätts separat.</p>
+          <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2027-01-02">2 januari 2027</time></p>
+        </div>
+        <aside class="erbjudande" aria-label="Pris och bokning">
+          <div class="erbjudande__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="56" height="56"><p><strong>Johan Studt</strong>bygger och testar med er</p></div>
+          <p class="erbjudande__pris"><b>Från 49&nbsp;000&nbsp;kr</b>exkl. moms för en första prototyp. Fast pris före start, och ni äger koden.</p>
+          <a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-boka-intro">Boka 15 min med Johan</a>
+        </aside>
+      </div>
+      <p class="byline" style="margin-bottom:44px"><a href="#exempel">Prova på en faktura</a> · <a href="#egna">Fakturor ni skickar</a> · <a href="#sa-fungerar-det">Så fungerar det</a> · <a href="#pris">Pris</a> · <a href="#hittar">Vad kontrollen hittar</a> · <a href="#underlag">Underlag</a> · <a href="#fragor">Vanliga frågor</a></p>
+
+      <section id="exempel">
+        <h2>Vad ska ni fråga leverantören om?</h2>
+        <p><strong>Påhittat exempel.</strong> Ett serviceföretag har skickat en faktura på 8&nbsp;813&nbsp;kr exkl. moms. Tre av fyra rader avviker från avtalet eller arbetsordern, tillsammans 1&nbsp;025&nbsp;kr.</p>
+        <div id="prov">
+        <p class="prov__tips" hidden>Prova själv: ändra timpriset i avtalet till 895 kr, så försvinner den första avvikelsen.</p>
+        <div class="tabell tabell--kort"><table role="table">
+          <caption>Fakturan jämförd med avtalet och arbetsordern</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">På fakturan</th><th scope="col" role="columnheader">Fakturerat</th><th scope="col" role="columnheader">Avtal och order</th><th scope="col" role="columnheader">Resultat</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row" data-antal="6" data-pris="895" data-godkant="6" data-avtal="845" data-enhet="tim"><td role="cell" data-rubrik="På fakturan">Servicebesök</td><td role="cell" data-rubrik="Fakturerat">6 tim × 895&nbsp;kr</td><td role="cell" data-rubrik="Avtal och order">6 tim × 845&nbsp;kr</td><td role="cell" data-rubrik="Resultat"><span class="prov__fel"><strong>300&nbsp;kr</strong> för högt pris</span></td></tr>
+            <tr role="row" data-antal="2" data-pris="450" data-godkant="1" data-avtal="450" data-enhet="st"><td role="cell" data-rubrik="På fakturan">Framkörning</td><td role="cell" data-rubrik="Fakturerat">2 st × 450&nbsp;kr</td><td role="cell" data-rubrik="Avtal och order">1 st × 450&nbsp;kr</td><td role="cell" data-rubrik="Resultat"><span class="prov__fel"><strong>450&nbsp;kr</strong> för stort antal</span></td></tr>
+            <tr role="row" data-antal="12" data-pris="189" data-godkant="12" data-avtal="189" data-enhet="st"><td role="cell" data-rubrik="På fakturan">Filter</td><td role="cell" data-rubrik="Fakturerat">12 st × 189&nbsp;kr</td><td role="cell" data-rubrik="Avtal och order">12 st × 189&nbsp;kr</td><td role="cell" data-rubrik="Resultat"><span class="prov__ok">Stämmer</span></td></tr>
+            <tr role="row" data-belopp="275"><td role="cell" data-rubrik="På fakturan">Miljöavgift</td><td role="cell" data-rubrik="Fakturerat">1 st × 275&nbsp;kr</td><td role="cell" data-rubrik="Avtal och order">Finns inte i avtalet</td><td role="cell" data-rubrik="Resultat"><span class="prov__fel"><strong>275&nbsp;kr</strong> avgift utan avtal</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="prov__summa" role="status">Att fråga leverantören om: <strong>1&nbsp;025&nbsp;kr</strong> av 8&nbsp;813&nbsp;kr</p>
+        <p class="prov__hjalp" hidden><button type="button">Återställ</button></p>
+        </div>
+        <p style="margin-top:20px"><strong>Har ni en leverantör ni vill kontrollera?</strong></p>
+        <p><a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-exempel">Boka 15 min med Johan</a></p>
+      </section>
+
+      <section id="egna">
+        <h2>Kontrollera också fakturorna ni skickar</h2>
+        <p>Samma kontroll går att köra på ert eget fakturaunderlag innan det blir en faktura. Då letar ni efter det ni har glömt att ta betalt för.</p>
+        <p><strong>Påhittat exempel.</strong> Kundens avtal säger 1&nbsp;250&nbsp;kr per uppdrag från den 1 januari. I underlaget ligger förra årets 1&nbsp;190&nbsp;kr kvar. På 40 uppdrag fakturerar ni 2&nbsp;400&nbsp;kr för lite.</p>
+        <p>Har ni många kundavtal med olika prislistor kan det här vara ett bra ställe att börja. Underlagen är era egna, och ingen leverantör behöver ändra något.</p>
+      </section>
+
+      <section id="sa-fungerar-det">
+        <h2>AI läser och kod räknar</h2>
+        <p>Låt inte AI avgöra om ett belopp stämmer. Den läser text bra men kan räkna fel utan att det syns. Koden räknar likadant varje gång och visar vilken rad i avtalet den jämförde med.</p>
+        <ol class="steps">
+          <li><h3>Ni godkänner en pristabell</h3><p>AI läser avtalet och prislistan och föreslår en tabell med priser, enheter och datum. Ni rättar och godkänner den en gång, och igen när priserna ändras.</p></li>
+          <li><h3>AI läser fakturan</h3><p>Den hittar rader, antal, enheter och priser i en PDF eller en inskannad faktura.</p></li>
+          <li><h3>Kod jämför rad för rad</h3><p>Koden jämför med antalet i er order och med priset som gällde det datum som avtalet utgår från, till exempel orderdagen eller leveransdagen.</p></li>
+          <li><h3>En medarbetare bestämmer</h3><p>Den som attesterar ser fakturan, avtalsraden och skillnaden bredvid varandra. Inget betalas och inget skickas utan att någon hos er har godkänt det.</p></li>
+        </ol>
+      </section>
+
+      <section id="pris">
+        <h2>Vad kostar fakturakontroll med AI?</h2>
+        <p>Från 49&nbsp;000 kronor exkl. moms för en första prototyp hos Vector Point. Ni får ett fast pris före start och äger kod, tester och dokumentation.</p>
+        <div class="tabell tabell--kort"><table role="table">
+          <caption>Priser hos Vector Point AB, januari 2027</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Del</th><th scope="col" role="columnheader">Pris</th><th scope="col" role="columnheader">Vad ni får</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-rubrik="Del">Första prototyp</td><td role="cell" data-rubrik="Pris">Från 49&nbsp;000&nbsp;kr exkl. moms, fast pris före start</td><td role="cell" data-rubrik="Vad ni får">Kontroll av era exempelfakturor mot avtal, prislista eller order, tester och dokumentation</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Del">Koppling till ekonomisystemet</td><td role="cell" data-rubrik="Pris">Kontrolleras först och prissätts i offerten</td><td role="cell" data-rubrik="Vad ni får">Fakturor hämtas och avvikelser visas på det sätt som ert system tillåter</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Del">Drift och support</td><td role="cell" data-rubrik="Pris">Egen offert</td><td role="cell" data-rubrik="Vad ni får">Ett verktyg för det dagliga arbetet, när ni har testat prototypen</td></tr>
+          </tbody>
+        </table></div>
+        <p>Priset beror på hur många olika leverantörer som ska med, hur avtalen är skrivna och vilket ekonomisystem ni har. Avgiften till AI-leverantören tillkommer.</p>
+        <p>Räkna på nyttan innan ni bestämmer er. Hur många timmar lägger ni på kontrollen varje månad, och hur mycket hittade ni senast ni gick igenom en leverantör ordentligt? Se också <a href="/ai-prototyp/">vad som ingår i en AI-prototyp</a>.</p>
+        <p style="margin-top:20px"><a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-pris">Boka första samtalet, 15 min</a></p>
+      </section>
+
+      <section id="hittar">
+        <h2>Vad hittar kontrollen?</h2>
+        <p>Den hittar det som går att jämföra med något ni redan har godkänt.</p>
+        <div class="tabell tabell--kort"><table role="table">
+          <caption>Vanliga avvikelser och vad ni bestämmer före start</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Avvikelse</th><th scope="col" role="columnheader">Jämförs med</th><th scope="col" role="columnheader">Ni bestämmer</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-rubrik="Avvikelse">Fel pris</td><td role="cell" data-rubrik="Jämförs med">Priset i avtalet på rätt datum</td><td role="cell" data-rubrik="Ni bestämmer">Vilket datum som styr priset och hur stor skillnad som får passera</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Avvikelse">Fel antal eller för många timmar</td><td role="cell" data-rubrik="Jämförs med">Order, arbetsorder eller följesedel</td><td role="cell" data-rubrik="Ni bestämmer">Vem som intygar antalet</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Avvikelse">Avgift som inte är avtalad</td><td role="cell" data-rubrik="Jämförs med">Avgifterna i avtalet</td><td role="cell" data-rubrik="Ni bestämmer">Vilka tillägg ni accepterar</td></tr>
+            <tr role="row"><td role="cell" data-rubrik="Avvikelse">Samma leverans två gånger</td><td role="cell" data-rubrik="Jämförs med">Tidigare fakturor från leverantören</td><td role="cell" data-rubrik="Ni bestämmer">Vad som räknas som samma leverans</td></tr>
+          </tbody>
+        </table></div>
+        <p>Vilka avvikelser som ingår i prototypen bestämmer vi före start, och det står i offerten.</p>
+        <p><strong>Kontrollen missar det som inte står någonstans.</strong> Den vet inte om arbetet blev bra eller om timmarna behövdes. Saknas priset i avtalet ska raden till en människa, som den fjärde raden i exemplet. AI ska inte gissa vad som är rimligt.</p>
+        <p>Ta även stickprov bland fakturorna som går igenom. Har ett pris blivit fel i pristabellen kan en faktura se rätt ut fast den är fel.</p>
+      </section>
+
+      <section id="testat">
+        <h2>Vad har vi testat?</h2>
+        <p>Vi har inget test på just fakturor att visa ännu. Det här ligger närmast:</p>
+        <ul class="checklist">
+          <li><h3>20 kvitton lästa på en laptop</h3><p>Datum, butik och belopp blev rätt på alla 20 påhittade kvitton. Ett kvitto fick fel kategori, och det syntes inte på totalsumman. Alla kvitton hade samma layout. <a href="/lokal/#kvittotest">Se kvittotestet</a>.</p></li>
+          <li><h3>30 ordermejl och tre AI-modeller</h3><p>179 av 180 svar blev helt rätt. I ett av svaren gissade modellen utan att varna, och kodkontrollen fångade inte det. Mejlen var påhittade och bilagor ingick inte. <a href="/automatisera-ordermejl/#resultat">Se ordertestet</a>.</p></li>
+        </ul>
+        <p style="margin-top:16px">I er prototyp mäter vi på era egna underlag och visar hur många fel kontrollen missade.</p>
+      </section>
+
+      <section id="underlag">
+        <h2>Vad behöver ni ha fram till prototypen?</h2>
+        <p>Inget av det här behövs till första samtalet. Börja med en eller två leverantörer som skickar fakturor med många rader. Gäller det fakturor ni skickar börjar ni med en eller två kunder.</p>
+        <ol class="steps">
+          <li><h3>30 fakturor som ni redan har granskat</h3><p>Ta med några där ni hittade fel, så ser ni om kontrollen hittar samma sak.</p></li>
+          <li><h3>Avtal och prislistor</h3><p>Ta med datumen när priserna började gälla. Annars kan koden jämföra med ett gammalt pris.</p></li>
+          <li><h3>Order eller arbetsorder</h3><p>De behövs för att kontrollera antal och timmar. Saknas de börjar vi med priserna.</p></li>
+          <li><h3>Era regler</h3><p>Hur stor skillnad får passera, och vem bestämmer över ett visst belopp?</p></li>
+        </ol>
+      </section>
+
+      <section id="fragor">
+        <h2>Vanliga frågor om fakturakontroll och AI</h2>
+        <div class="faq">
+          <details><summary>Kan AI läsa svenska fakturor i PDF?</summary><p>Ja. <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/prebuilt">Microsofts färdiga modell för fakturor</a> stöder till exempel svenska och kronor. Hur väl det fungerar på just era fakturor provar vi i prototypen, innan ni bestämmer er för drift.</p></details>
+          <details><summary>Behövs AI om vi får e-fakturor?</summary><p>Inte för att läsa raderna. <a href="https://www.upphandlingsmyndigheten.se/digitalisering-och-e-handel/e-handel/regler-for-e-handel-och-e-faktura/">En e-faktura har ett strukturerat format som kan behandlas automatiskt</a>, så där räcker kod för att läsa dem. AI kan behövas när raderna saknar artikelnummer, när fakturan är en PDF eller när priserna står i löpande text i ett avtal. Vi bygger kontrollen i båda fallen.</p></details>
+          <details><summary>Finns funktionen redan i vårt ekonomisystem?</summary><p>Kanske. Vissa system jämför fakturan med en inköpsorder. Saknar ni inköpsorder, eller står priserna i avtal och prislistor utanför systemet, kan vi bygga den kontrollen. Är ni osäkra tar vi det i första samtalet.</p></details>
+          <details><summary>Fungerar det för fakturor som vi själva skickar?</summary><p>Ja. Då jämförs ert fakturaunderlag med kundens avtal innan fakturan skickas. Kontrollen letar efter gamla priser, tillägg som glömts bort och arbetsorder som inte har fakturerats.</p></details>
+          <details><summary>Vem ser våra avtal och fakturor?</summary><p>Ni och vi bestämmer före start vilken AI-tjänst som får läsa dem, var uppgifterna behandlas och hur länge de sparas. Det första provet kan göras på påhittade fakturor eller på fakturor där namn och priser är utbytta.</p></details>
+          <details><summary>Vem bygger lösningen?</summary><p>Johan Studt på Vector Point AB i Kungsbacka. Han har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring. Arbetet görs på distans i hela Sverige eller på plats i Göteborg och Västsverige.</p></details>
+        </div>
+      </section>
+
+      <div class="cta-panel">
+        <div>
+          <h2>Vilka fakturor tar mest tid hos er?</h2>
+          <p>Boka 15 minuter med Johan Studt. Ni behöver inte förbereda något. Berätta ungefär hur många fakturor ni kontrollerar, var priserna står och vilket ekonomisystem ni har.</p>
+        </div>
+        <a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-boka-botten">Boka 15 min</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Vector Point AB · Org.nr 559589-2000 · Säte i Kungsbacka</span>
+      <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI</a> · <a href="/ledning/">Första AI-projektet</a> · <a href="/vad-kostar-ai-agent/">Vad kostar en AI-agent?</a> · <a href="/vad-kostar-ai/">Pris: Copilot, ChatGPT, Claude</a> · <a href="/ai-konsult-goteborg/">AI-konsult i Göteborg</a> · <a href="/guider/">AI-guider</a> · <a href="/valja-ai-konsult/">Vad kostar en AI-konsult?</a> · <a data-goatcounter-click="faktura-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+    </footer>
+  </div>
+  <div class="bokarad" hidden><span><strong>Fakturakontroll</strong><br>Prototyp från 49&nbsp;000&nbsp;kr</span><a class="btn" href="https://cal.com/johan-studt/15min?title=Fakturakontroll%20med%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="faktura-rad">Boka 15 min</a></div>
+  <script defer src="/bokarad.js"></script>
+  <script defer src="/fakturakontroll/prov.js"></script>
+  <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
+</body>
+</html>

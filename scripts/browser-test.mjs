@@ -238,7 +238,7 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp", "ledning", "automatisera-ordermejl"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp", "ledning", "automatisera-ordermejl", "fakturakontroll"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
@@ -259,6 +259,16 @@ try {
     await exercise.locator(".cta-panel").scrollIntoViewIfNeeded();
     await bar.waitFor({state: "hidden"});
   }
+  await exercise.goto(url + "fakturakontroll/");
+  const invoice = exercise.locator("#prov"), invoiceSum = invoice.locator("[role=status]"), invoicePrice = invoice.getByLabel("Avtalspris för servicebesök, kronor");
+  const invoiceText = () => invoiceSum.innerText().then((text) => text.replace(/\s/g, " "));
+  check(await invoiceText() === "Att fråga leverantören om: 1 025 kr av 8 813 kr", "fakturakontroll: example starts with the printed sum");
+  await invoicePrice.fill("895");
+  check(await invoiceText() === "Att fråga leverantören om: 725 kr av 8 813 kr" && await invoice.locator("tbody tr").first().innerText().then((text) => text.includes("Stämmer")), "fakturakontroll: an agreed price removes the deviation");
+  await invoicePrice.fill("");
+  check(await invoiceText() === "Ange noll eller ett positivt tal i varje fält.", "fakturakontroll: an empty price is explained");
+  await invoice.getByRole("button", {name: "Återställ"}).click();
+  check(await invoiceText() === "Att fråga leverantören om: 1 025 kr av 8 813 kr", "fakturakontroll: reset brings the example back");
   await exercise.close();
   check(!await page.locator("#askForm").isVisible(), "Writing is optional; direct booking is visible first");
   await page.locator(".contact__optional > summary").click();
@@ -416,11 +426,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl", "fakturakontroll"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href").then((href) => /^https:\/\/cal\.com\/johan-studt\/15min\?title=./.test(href)),
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "automatisera-ordermejl", "fakturakontroll"].includes(path))
       check(await fallback.locator('.navlinks [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
