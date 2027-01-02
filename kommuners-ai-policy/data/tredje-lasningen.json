@@ -192,14 +192,6 @@
   "skal": "\"Regelbunden\" anger ingen tid."
  },
  {
-  "kommun": "Uddevalla",
-  "fraga": "verktyg",
-  "opus": "nej",
-  "sonnet": "nej",
-  "slutligt": "godkanda",
-  "skal": "Samma text som i Avesta och Skinnskatteberg."
- },
- {
   "kommun": "Trollhättan",
   "fraga": "nytt_verktyg",
   "opus": "ja",
@@ -288,6 +280,14 @@
   "skal": "Dokumentet säger vem som ger råd om dataskydd."
  },
  {
+  "kommun": "Skinnskatteberg",
+  "fraga": "verktyg",
+  "opus": "godkanda",
+  "sonnet": "godkanda",
+  "slutligt": "nej",
+  "skal": "Texten tillåter publika AI-system för öppen information, så det är inte bara godkända verktyg som får användas."
+ },
+ {
   "kommun": "Sala",
   "fraga": "utbildning",
   "opus": "nej",
@@ -300,8 +300,8 @@
   "fraga": "verktyg",
   "opus": "godkanda",
   "sonnet": "nej",
-  "slutligt": "godkanda",
-  "skal": "Samma text som i Skinnskatteberg."
+  "slutligt": "nej",
+  "skal": "Texten tillåter publika AI-system för öppen information, så det är inte bara godkända verktyg som får användas."
  },
  {
   "kommun": "Avesta",
