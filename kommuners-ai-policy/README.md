@@ -21,7 +21,7 @@ Alla andra siffror på sidan räknas fram med `node rakna.mjs`.
 |---|---|
 | `data/kommuner.json` | Svar med citat, länk till varje dokument, datum, verktyg som nämns och vilka kommuners texter som är mest lika |
 | `data/kommuner.csv` | Samma svar utan citat. Semikolon och UTF-8, öppnas i Excel |
-| `data/tredje-lasningen.json` | 36 svar där modellerna var oense och elva där de var eniga men svaret ändrades, med skäl |
+| `data/tredje-lasningen.json` | 35 svar där modellerna var oense och tolv där de var eniga men svaret ändrades, med skäl |
 | `kodbok.txt` | Instruktionen med frågorna, precis som modellerna fick den |
 | `koda.mjs` | Ställer frågorna om varje dokument i en mapp och kontrollerar citaten |
 | `rakna.mjs` | Räknar fram siffrorna ur de sparade svaren |
@@ -34,7 +34,7 @@ Regler som bara finns på ett intranät syns inte. De 60 kommunerna är inget sl
 
 ## Metod
 
-Claude Opus 5.6 och Claude Sonnet 5.6 besvarade frågorna var för sig. Svar utan citat som finns i dokumentet underkändes. De svarade lika på 744 av 780 frågor. Resten avgjordes i en tredje läsning mot dokumentet, också den av Claude. Därefter bedömde en annan Claude-agent frågan om utbildning för alla 60 kommuner utan att se svaren. Den fick samma resultat i 57. I de tre andra ändrades två svar och ett behölls. Ingen människa har kontrollerat svaren.
+Claude Opus 5.6 och Claude Sonnet 5.6 besvarade frågorna var för sig. Svar utan citat som finns i dokumentet underkändes. De svarade lika på 745 av 780 frågor. Resten avgjordes i en tredje läsning mot dokumentet, också den av Claude. Därefter bedömde en annan Claude-agent frågan om utbildning för alla 60 kommuner utan att se svaren. Den fick samma resultat i 57. I de tre andra ändrades två svar och ett behölls. Ingen människa har kontrollerat svaren.
 
 Så tolkades frågorna när det var tveksamt:
 
@@ -51,7 +51,7 @@ Andelen gemensam text är hur stor del av en kommuns följder av åtta ord som o
 
 ## Rättelser
 
-2 januari 2027: `verktyg` ändrades från `godkanda` till `nej` för Avesta, Skinnskatteberg och Uddevalla. Reglerna tillåter också publika AI-system för öppen information, och kodboken kräver att bara godkända verktyg får användas. 36 kommuner i stället för 39 säger vilka verktyg som får användas. Antalet frågor där modellerna svarade lika rättades från 745 till 744.
+2 januari 2027: `verktyg` ändrades från `godkanda` till `nej` för Avesta, Skinnskatteberg och Uddevalla. Reglerna tillåter också publika AI-system för öppen information, och kodboken kräver att bara godkända verktyg får användas. 36 kommuner i stället för 39 säger vilka verktyg som får användas.
 
 ## Kör själv
 

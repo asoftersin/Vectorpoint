@@ -30,8 +30,8 @@
 - [Om Johan Studt](https://vectorpoint.se/#about): AI-konsult och grundare av Vector Point AB, bakgrund och kontaktvägar.
 
 ## Kärnsidor
-- [Startsida](https://vectorpoint.se/): Erbjudande, tre kärnuppdrag, arbetssätt, exempel, grundarens bakgrund, FAQ och direkt bokning.
-- [Tjänster i detalj](https://vectorpoint.se/tjanster/): AI-konsultation, säkra AI-miljöer, supportavlastning, RAG, fastprisprototyp och val mellan standardverktyg, regler och automatisering i kod.
+- [Vector Point AB, startsida](https://vectorpoint.se/): Vector Point AB hjälper företag i hela Sverige att införa AI, på distans och på plats i Göteborg och Västsverige. Första prototypen har fast pris från 49 000 kr exkl. moms.
+- [AI-tjänster och priser](https://vectorpoint.se/tjanster/): AI-agenter för kundtjänst, intern sökning i SharePoint, säker AI-miljö och automatiserad rapportering. Prototyp från 49 000 kr, digital halvdag 16 500 kr för upp till 12 personer, exkl. moms. Drift offereras separat.
 - [Kom igång med AI i företaget](https://vectorpoint.se/ledning/). Vector Point AB hjälper företag i hela Sverige att välja sitt första AI-projekt och bygger det. Prototyp till fast pris från 49 000 kr exkl. moms, kunden äger koden. Med SCB:s siffror för vad svenska företag använder AI till 2026, fem exempel på första projekt och ett verktyg för att jämföra idéer.
 - [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - [AI-sökning i SharePoint med behörigheter](https://vectorpoint.se/saker-ai/): Vector Point AB bygger interna söktjänster i SharePoint för organisationer i hela Sverige. Sökningen följer användarnas läsrätt och varje svar länkar till källan. Första prototypen kostar från 49 000 kr exkl. moms, med fast pris före start, och kunden äger koden. I en egen mätning den 2 januari 2027 avslöjade en liten AI-modell något ur hemliga dokument i 62 av 96 svar trots tydliga regler. När dokumenten sorterades bort först avslöjade ingen av fyra modeller något. Även jämförelse med Microsoft 365 Copilot.
