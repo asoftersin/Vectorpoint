@@ -213,8 +213,13 @@ const checks = [
     const page = subpageChecks.find(p => p.name === "ai-prototyp");
     const faq = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "FAQPage");
     const plain = page.content.replaceAll("&nbsp;", " ");
-    return faq.mainEntity.length === 6 && faq.mainEntity.every(q =>
-      page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+    const own = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "Service").offers.priceSpecification.minPrice;
+    const shown = String(own).replace(/(\d)(?=(\d{3})+$)/g, "$1 ");
+    const sameOwnPrice = [page.content, pages.get(""), ...["ai-konsult-goteborg", "valja-ai-konsult", "tjanster"].map(name =>
+      subpageChecks.find(p => p.name === name).content), readFileSync("llms.txt", "utf8"), readFileSync("llms-full.txt", "utf8")]
+      .every(text => text.replaceAll("&nbsp;", " ").toLowerCase().includes(`från ${shown} kr`));
+    return sameOwnPrice && faq.mainEntity.length === 6 && faq.mainEntity.every(q =>
+      plain.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
       plain.includes("mellan 50 000 och 300 000 kronor") && plain.includes("50 000–300 000 kr") &&
       ["llms.txt", "llms-full.txt"].every(f => readFileSync(f, "utf8").includes("50 000 till 300 000 kr")) &&
       ["ai-agenter", "ai-konsult-goteborg", "saker-ai", "valja-ai-konsult"].every(name =>
