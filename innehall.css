@@ -168,7 +168,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .navlinks .btn { position: absolute; top: 0; right: 0; min-height: 44px; }
 }
 /* Tabeller i mobilen. Skuggan visar att det finns mer i sidled, tabell--kort gör varje rad till ett kort. */
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .tabell th, .tabell td { padding: 10px 12px; }
   .tabell th { white-space: normal; vertical-align: bottom; }
   .tabell {
@@ -191,9 +191,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .tabell--kort td:first-child:has(> strong + br) { font-weight: 400; }
   .estimates .tabell--kort caption, .estimates .tabell--kort tr { padding-inline: 0; }
 }
+/* Utskrift på stående A4. Rubrikerna får radbrytas så att hela tabellen ryms. */
+@media print { .tabell table { font-size: .8rem; } .tabell th { white-space: normal; } .tabell th, .tabell td { padding: 7px 9px; min-width: 0; } }
 /* En lång tabell i en details delar ram med den, och i mobilen tar varje rad två rader i stället för ett kort. */
 details > .tabell:last-child { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .tabell--lista tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .tabell--lista td, .tabell--lista td:first-child { display: block; padding: 0; }
   .tabell--lista td::before { content: none; }

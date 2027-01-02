@@ -20,7 +20,7 @@ Vi vill att offerten täcker följande punkter
 2. Förslag till enklaste fungerande lösning och avgränsning av prototypen.
 3. Dataflöden, åtkomst, externa tjänster och hur fel följs upp.
 4. Leverans av kod, tester och dokumentation samt villkor för överlämning.
-5. Pris för prototyp och separat uppskattning för införande, inklusive antaganden och eventuella tillägg.
+5. Pris exkl. moms för prototyp och separat uppskattning för införande, inklusive antaganden, resor och eventuella tillägg.
 6. Löpande kostnader för licenser, användning, drift och support vid angiven och dubbel volym.
 7. Beslutspunkt för att fortsätta, ändra eller avsluta uppdraget.
 
