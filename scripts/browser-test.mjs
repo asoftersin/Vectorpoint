@@ -593,6 +593,8 @@ try {
   check((await recommendation()).includes("veckorapport") && await supportHours.inputValue() === "16", "Restore pilot example");
   check(await practice.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Pilot choice fits mobile");
   check(await practice.locator("#vanligt .stapel li").evaluateAll((rows) => rows.length === 7 && rows.every((row) => Math.round(parseFloat(row.querySelector("i").style.getPropertyValue("--andel"))) === parseInt(row.querySelector("b").textContent))), "The bars for what companies use AI for match their figures");
+  await practice.goto(url + "ai-konsult-goteborg/");
+  check(await practice.locator("#vastsverige .stapel li").evaluateAll((rows) => rows.length === 7 && rows.every((row) => parseInt(row.querySelector("i").style.getPropertyValue("--andel")) === parseInt(row.querySelector("b").textContent)) && rows.filter((row) => !row.classList.contains("utan")).map((row) => parseInt(row.querySelector("b").textContent)).join() === "16"), "The bars for western Sweden match their figures and highlight automation");
   await practice.goto(url + "tjanster/");
   const correct = practice.locator(".vp-receipt button");
   const totals = practice.locator(".vp-total");
