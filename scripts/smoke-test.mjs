@@ -209,6 +209,17 @@ const checks = [
       ["butik.mjs", "skriptade.mjs", "agent.mjs", "korningar.json", "README.md"].every(f => existsSync(`ai-testning/test/${f}`)) &&
       existsSync("ai-testning/kubernetes/agent-i-pull-request.yaml");
   })()],
+  ["prototype prices and answers match between page, schema and the other pages", (() => {
+    const page = subpageChecks.find(p => p.name === "ai-prototyp");
+    const faq = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "FAQPage");
+    const plain = page.content.replaceAll("&nbsp;", " ");
+    return faq.mainEntity.length === 6 && faq.mainEntity.every(q =>
+      page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+      plain.includes("mellan 50 000 och 300 000 kronor") && plain.includes("50 000–300 000 kr") &&
+      ["llms.txt", "llms-full.txt"].every(f => readFileSync(f, "utf8").includes("50 000 till 300 000 kr")) &&
+      ["ai-agenter", "ai-konsult-goteborg", "saker-ai", "valja-ai-konsult"].every(name =>
+        subpageChecks.find(p => p.name === name).content.includes('href="/ai-prototyp/#pris"'));
+  })()],
   ["support study figures match the saved decisions", (() => {
     const page = plainTable(pages.get("ai-kundtjanst-test/"));
     const names = {"gemma4:e4b": "Gemma 4 lokalt", "claude-haiku-5-5": "Claude Haiku 5.5",

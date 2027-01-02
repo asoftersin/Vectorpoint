@@ -238,7 +238,7 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "valja-ai-konsult", "ai-konsult-goteborg"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
@@ -416,7 +416,7 @@ try {
       await fallback.setViewportSize({width, height: 900});
       check(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": no overflow at " + width);
     }
-    if (["ai-agenter", "saker-ai", "ai-prototyp", "ai-konsult-goteborg"].includes(path)) {
+    if (["ai-agenter", "saker-ai", "ai-konsult-goteborg"].includes(path)) {
       await fallback.locator(".vp-example summary").click();
       check(await fallback.locator(".vp-example p").isVisible(), path + ": example expands without JS");
     }
