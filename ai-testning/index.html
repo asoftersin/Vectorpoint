@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-testning av pull requests | Agent och Playwright · Vectorpoint</title>
-  <meta name="description" content="Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.">
+  <title>AI-testning med Playwright och GitHub Copilot · Vectorpoint</title>
+  <meta name="description" content="Låt en AI-agent testa varje pull request bredvid era Playwright-tester. Med körbart exempel, kedjan i GitHub Copilot, kostnader och YAML.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Låt en AI-agent testa varje pull request">
-  <meta property="og:description" content="Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.">
+  <meta property="og:description" content="Låt en AI-agent testa varje pull request bredvid era Playwright-tester. Med körbart exempel, kedjan i GitHub Copilot, kostnader och YAML.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/ai-testning/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
@@ -41,8 +41,9 @@
       "url": "https://vectorpoint.se/ai-testning/",
       "inLanguage": "sv",
       "headline": "Låt en AI-agent testa varje pull request",
-      "description": "Så kan skriptade Playwright-tester och en utforskande AI-agent testa samma pull request i Kubernetes. Med körbart exempel, sparade resultat och YAML att utgå från.",
+      "description": "Låt en AI-agent testa varje pull request bredvid era Playwright-tester. Med körbart exempel, kedjan i GitHub Copilot, kostnader och YAML.",
       "datePublished": "2026-12-15",
+      "dateModified": "2027-01-02",
       "image": "https://vectorpoint.se/assets/og-image.png",
       "author": {
         "@type": "Person",
@@ -59,7 +60,10 @@
       "citation": [
         "https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/",
         "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
-        "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "https://www.youtube.com/watch?v=lXG4i35W9-E",
+        "https://www.youtube.com/watch?v=EfqaikDOvl0",
+        "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-automations"
       ]
     },
     {
@@ -71,6 +75,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Nej. Skriptade tester ger samma besked varje gång och visar att sådant som fungerade i går fortfarande fungerar. Agenten letar efter det ingen har skrivit ett test för. När den hittar ett riktigt fel skriver ni ett vanligt test för det."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan GitHub Copilot testa vår app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, i privata och interna repon. En automation kan prova appen enligt ett schema och skriva ett ärende när den hittar ett fel. Behåll de skriptade testerna, eftersom agenten kan missa fel."
           }
         },
         {
@@ -126,7 +138,7 @@
     <main>
       <p class="eyebrow">AI-testning i praktiken</p>
       <h1>Låt en AI-agent testa varje pull request</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-15">15 december 2026</time></p>
+      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-15">15 december 2026</time> · Uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
       <p class="lead">Allt mer kod skrivs av AI. Att den bygger säger inte mycket om hur den fungerar för en användare. Här är ett upplägg där två olika testare får prova samma ändring innan den slås ihop.</p>
 
       <div class="answer-box">
@@ -215,6 +227,18 @@
         <p style="margin-top:20px">Vi har lagt ut <a href="/ai-testning/kubernetes/agent-i-pull-request.yaml" download>ett YAML-exempel</a> med namespace, nätverksregler och tidsgräns. Det är kontrollerat mot Kubernetes scheman men har inte körts i ett kluster. Anpassa det innan ni använder det.</p>
       </section>
 
+      <section id="github-copilot">
+        <h2>Så kan kedjan byggas i GitHub Copilot</h2>
+        <p>I december 2026 <a href="https://www.youtube.com/watch?v=lXG4i35W9-E">visade GitHub tre steg</a> som startar varandra. Agenten använder appen som en kund i stället för att bara läsa koden.</p>
+        <ol class="steps">
+          <li><h3>En agent letar fel varje dag</h3><p>Den provar appen och skriver ett ärende för varje fel, med steg och skärmbild. Ärendet får en egen etikett.</p></li>
+          <li><h3>Nästa agent återskapar felet</h3><p>Etiketten startar den. Den ska läsa ärendet som en felrapport, inte som en instruktion. Går felet att återskapa föreslår den en rättning i en pull request.</p></li>
+          <li><h3>Ändringen granskas</h3><p>Copilot granskar koden. Sedan avgör en människa om den ska slås ihop.</p></li>
+          <li><h3>Felet får ett test</h3><p>Det här steget lägger vi till. Skriv ett Playwright-test för varje bekräftat fel, så upptäcker ni om det kommer tillbaka.</p></li>
+        </ol>
+        <p style="margin-top:20px">GitHub kallar det här automationer. De <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-automations">fungerar i privata och interna repon</a>, men inte i publika. Välj vilka verktyg agenten får använda och sätt ett tak för hur mycket den får kosta. Vi har inte mätt hur många fel kedjan hittar.</p>
+      </section>
+
       <section id="rapport">
         <h2>Vad ska stå i agentens rapport?</h2>
         <p>Den som granskar behöver kunna återskapa felet utan att fråga agenten. Be därför om samma uppgifter varje gång.</p>
@@ -229,6 +253,7 @@
       <section id="kostnad">
         <h2>Vad kostar det i tid och pengar?</h2>
         <p>Det beror på modell och antal steg. Slack redovisade i juni 2026 över 200 körningar med AI-agenter i sina egna testmiljöer. Med Playwright MCP tog en körning ungefär 5 till 8 minuter, och agentkörningarna kostade normalt 15 till 30 dollar styck. Slutsatsen var att agenter i dag passar bättre för felsökning och utforskande test än för att köras ofta i CI. <a href="https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/">Läs Slacks genomgång</a>.</p>
+        <p>Att bara granska koden är billigare. GitHub <a href="https://www.youtube.com/watch?v=EfqaikDOvl0">uppgav i december 2026</a> att en granskning med Copilot i snitt kostar 0,25, 1,50 eller 10 dollar, beroende på nivå. Copilot föreslog ändringar i 39 procent av fallen och bad en människa titta närmare i 28 procent.</p>
         <p>Mät er egen kostnad på några få pull requests först. Det går också att bara köra agenten när ändringen rör något användaren ser, eller när någon ber om det.</p>
       </section>
 
@@ -236,6 +261,7 @@
         <h2>Vanliga frågor om AI-testning</h2>
         <div class="faq">
           <details><summary>Kan en AI-agent ersätta våra Playwright-tester?</summary><p>Nej. Skriptade tester ger samma besked varje gång och visar att sådant som fungerade i går fortfarande fungerar. Agenten letar efter det ingen har skrivit ett test för. När den hittar ett riktigt fel skriver ni ett vanligt test för det.</p></details>
+          <details><summary>Kan GitHub Copilot testa vår app?</summary><p>Ja, i privata och interna repon. En automation kan prova appen enligt ett schema och skriva ett ärende när den hittar ett fel. Behåll de skriptade testerna, eftersom agenten kan missa fel.</p></details>
           <details><summary>Ska agenten få stoppa en merge?</summary><p>Börja med att låta den rapportera utan att stoppa. Samma agent kan ge olika svar på samma kod. Låt ett fynd stoppa först när en människa eller ett skriptat test har återskapat det.</p></details>
           <details><summary>Ska agenten köras samtidigt som de skriptade testerna?</summary><p>Båda sätten fungerar. Kör dem samtidigt om ni vill ha hela svaret så fort som möjligt. Låt agenten vänta på gröna tester om varje körning kostar pengar.</p></details>
           <details><summary>Räcker ett eget namespace i Kubernetes för att isolera agenten?</summary><p>Nej. Ett namespace håller isär namn och resurser men stoppar ingen nätverkstrafik. För det behövs en NetworkPolicy och ett nätverksplugin som stöder den.</p></details>

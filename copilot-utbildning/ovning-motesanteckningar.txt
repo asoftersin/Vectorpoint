@@ -1,0 +1,36 @@
+Övning i Copilot: från mötesanteckningar till att göra-lista
+Klistra bara in del 1 i Copilot. Ladda inte upp filen, för då får Copilot läsa facit.
+
+1. KOPIERA INSTRUKTIONEN OCH ANTECKNINGARNA
+
+Gör en tabell över vad som ska göras efter mötet, med kolumnerna uppgift, ansvarig och senast. Använd bara det som står i anteckningarna. Skriv SAKNAS om det inte framgår vem som ansvarar eller när det ska vara klart. Om något ändrades under mötet gäller det som sades sist. Skriv under tabellen vad vi behöver bestämma.
+
+ANTECKNINGAR
+Möte om kundmässan, torsdag 14 januari 2027
+Med: Sara, Amir, Petra och Jonas
+
+Sara började. Montern är bokad, 18 kvadratmeter. Budgeten är 60 000 kronor.
+Amir beställer trycksakerna, senast den 22 januari.
+Petra har fått en offert på två rollups, 8 400 kronor. Alla tyckte att det var okej. Hon säger ja till leverantören i morgon.
+Jonas vill ha en tävling i montern. Petra tyckte att den tog för mycket tid förra året. Vi bestämde att inte ha någon tävling.
+Någon måste boka hotell, fyra personer i två nätter.
+Jonas undrade om vi ska bjuda in gamla kunder. Ja, sa Sara, men bara de som har köpt något de senaste två åren. Jonas gör listan till fredag nästa vecka.
+Amir kom på att han är ledig vecka 3. Petra tar trycksakerna i stället, samma datum.
+Sara ska höra om vi kan få en plats närmare ingången.
+Nästa möte är den 28 januari.
+
+
+2. JÄMFÖR SVARET MED FACIT
+
+Trycksakerna: Petra ska beställa dem senast den 22 januari. Amir hade uppgiften först, men den flyttades.
+Hotellet: Ingen har fått uppgiften och det finns inget datum.
+Kundlistan: Jonas ska göra den till fredagen den 22 januari. Den gäller bara kunder som har köpt något de senaste två åren.
+Rollups: Petra ska tacka ja till offerten på 8 400 kronor den 15 januari.
+Platsen nära ingången: Sara ska fråga. Det finns inget datum.
+Tävlingen: Den ska inte stå som uppgift. Mötet bestämde att inte ha någon.
+Inbjudningarna: Ingen har fått i uppgift att skicka dem. Det är lätt att missa.
+Att bestämma: Vem som bokar hotell och när, vem som skickar inbjudningarna och när Sara ska ha frågat om platsen.
+
+Mötet och personerna är påhittade.
+Övning från Vector Point AB, https://vectorpoint.se/copilot-utbildning/
+Ni får använda och ändra den fritt.

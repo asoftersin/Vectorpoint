@@ -173,7 +173,7 @@ const checks = [
   ["AI testing answers match between page and schema, and the example files exist", (() => {
     const page = subpageChecks.find(p => p.name === "ai-testning");
     const faq = page.schemas.flatMap(s => s["@graph"] || [s]).find(n => n["@type"] === "FAQPage");
-    return faq.mainEntity.length === 4 && faq.mainEntity.every(q =>
+    return faq.mainEntity.length === 5 && faq.mainEntity.every(q =>
       page.content.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
       ["butik.mjs", "skriptade.mjs", "agent.mjs", "korningar.json", "README.md"].every(f => existsSync(`ai-testning/test/${f}`)) &&
       existsSync("ai-testning/kubernetes/agent-i-pull-request.yaml");
@@ -380,6 +380,12 @@ const checks = [
     const page = pages.get("ai-utbildning-kommun/")?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     const lines = readFileSync("ai-utbildning-kommun/forfragan-ai-utbildning.txt", "utf8").split("\n\nMall från")[0].split("\n").slice(1).filter(Boolean);
     return page && lines.every(line => page.includes(line.replace(/^\d\. /, "")));
+  })()],
+  ["Copilot exercise and answer key on the page match the download", (() => {
+    const page = pages.get("copilot-utbildning/")?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replaceAll(" .", ".");
+    const [, task, key] = readFileSync("copilot-utbildning/ovning-motesanteckningar.txt", "utf8").split(/\n\n[12]\. .+\n\n/);
+    return page && task.split("\n").filter(line => line && line !== "ANTECKNINGAR").every(line => page.includes(line.trim())) &&
+      key.split("\n\n")[0].split("\n").every(line => page.includes(line.replace(": ", ". ").trim()));
   })()],
   ["AI policy on the page matches the download, the tested text and the raw answers", (() => {
     const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/ :/g, ":").trim();

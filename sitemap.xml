@@ -36,6 +36,16 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://vectorpoint.se/copilot-utbildning/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vectorpoint.se/ai-forordningen-utbildningskrav/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://vectorpoint.se/ai-policy/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -72,7 +82,7 @@
   </url>
   <url>
     <loc>https://vectorpoint.se/ai-testning/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
