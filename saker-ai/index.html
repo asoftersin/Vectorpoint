@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intern AI-sökning i SharePoint med behörigheter | Vector Point AB</title>
-  <meta name="description" content="Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.">
+  <title>AI-sökning i SharePoint med behörigheter | Vector Point AB</title>
+  <meta name="description" content="Vi bygger intern AI-sökning i SharePoint som följer användarnas läsrätt. Prototyp till fast pris från 49 000 kr exkl. moms.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="Intern AI-sökning i SharePoint med behörigheter | Vector Point AB">
-  <meta property="og:description" content="Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.">
+  <meta property="og:title" content="AI-sökning i SharePoint med behörigheter | Vector Point AB">
+  <meta property="og:description" content="Vi bygger intern AI-sökning i SharePoint som följer användarnas läsrätt. Prototyp till fast pris från 49 000 kr exkl. moms.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/saker-ai/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI-sökning i SharePoint med behörigheter | Vector Point AB">
+  <meta name="twitter:description" content="Vi bygger intern AI-sökning i SharePoint som följer användarnas läsrätt. Prototyp till fast pris från 49 000 kr exkl. moms.">
+  <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
   <link rel="canonical" href="https://vectorpoint.se/saker-ai/">
   <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -28,11 +32,11 @@
       {
         "@type": "TechArticle",
         "headline": "Intern AI-sökning i SharePoint med behörigheter",
-        "description": "Vector Point AB bygger intern AI-sökning i SharePoint för företag i hela Sverige. Hämta två fiktiva dokument och testa läsrätt, källor och svar med facit.",
+        "description": "Vi bygger intern AI-sökning i SharePoint som följer användarnas läsrätt. Prototyp till fast pris från 49 000 kr exkl. moms.",
         "url": "https://vectorpoint.se/saker-ai/",
         "inLanguage": "sv",
         "datePublished": "2026-12-14",
-      "dateModified": "2027-01-02",
+        "dateModified": "2027-01-02",
         "image": "https://vectorpoint.se/assets/og-image.png",
         "about": {
           "@type": "Service",
@@ -40,6 +44,7 @@
           "name": "Intern AI-sökning i SharePoint och Microsoft 365",
           "provider": { "@id": "https://vectorpoint.se/#organization" },
           "areaServed": "Sverige",
+          "offers": { "@type": "Offer", "description": "En första prototyp. Fast pris före start.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 49000, "priceCurrency": "SEK", "valueAddedTaxIncluded": false } },
           "sameAs": "https://my.ai.se/tjanster/intern-ai-sokning-i-sharepoint-och-microsoft-365"
         },
         "hasPart": {
@@ -67,13 +72,23 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Vem kan bygga en intern söktjänst i SharePoint där användarna har olika läsrätt?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Vector Point AB. Johan Studt bygger söktjänsten och testar den med konton som har olika läsrätt. Vi arbetar på distans i hela Sverige och på plats i Göteborg och Västsverige. En första prototyp kostar från 49 000 kronor exkl. moms." }
+          },
+          {
+            "@type": "Question",
+            "name": "Hur snabbt märks en ändrad läsrätt?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Det beror på hur sökningen är byggd. Söker tjänsten direkt som den inloggade användaren prövas läsrätten vid varje fråga. Med ett eget index gäller den gamla läsrätten tills indexet har uppdaterats. Vi mäter hur lång tid det tar innan ni börjar." }
+          },
+          {
+            "@type": "Question",
             "name": "Hur stoppar man skugg-AI på företaget?",
             "acceptedAnswer": { "@type": "Answer", "text": "Genom att ge medarbetarna en kontrollerad AI-miljö i er befintliga plattform som är lika enkel att använda som publika chattverktyg, men med centrala behörigheter, loggning och tydliga avtal för vilka tjänster som används." }
           },
           {
             "@type": "Question",
             "name": "Hur hindrar man att RAG läcker dokument till fel person?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Kontrollera läsrätten innan någon text skickas till modellen. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Kontrollera läsrätten innan någon text skickas till modellen. Det räcker inte att ge AI:n en regel. I vårt test avslöjade en liten modell något i 62 av 96 svar trots tydliga regler. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll." }
           },
           {
             "@type": "Question",
@@ -106,137 +121,145 @@
     </header>
 
     <main>
-      <p class="eyebrow">Arkitektur · Säker AI &amp; RAG</p>
-      <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
-      <p class="lead">Vector Point AB bygger interna söktjänster för svenska organisationer med dokument i SharePoint. Varje medarbetare ska få svar med källhänvisningar till de dokument personen får läsa. Vi testar både åtkomsten och svaren innan ni tar tjänsten i bruk.</p>
-
-      <p>Vill ni i stället ge alla medarbetare ett godkänt AI-verktyg? Då bestämmer vi behörigheter, loggning och avtal tillsammans och bygger helst i Microsoft 365 och Azure. <a href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-alla">Boka 15 minuter och berätta vilken plattform ni har</a>.</p>
-
-      <div class="answer-box">
-        <strong>Hur fungerar RAG i Microsoft 365?</strong>
-        <p>Vid RAG (Retrieval-Augmented Generation) letar söktjänsten först upp relevanta avsnitt som användaren har läsrätt till. Språkmodellen får dessa avsnitt som underlag för sitt svar. Kontrollera vad som faktiskt hämtats med <a href="#rag-test">fyra tester för SharePoint</a>.</p>
-      </div>
-
-      <section class="vp">
-        <h2>När en kollega söker en resepolicy</h2>
-        <div class="vp-pair">
-          <div>
-            <span class="vp-label">Före · För hand</span>
-            <h3>Ni letar bland dokument</h3>
-            <p>Flera versioner av policyn ligger i SharePoint. Ni öppnar filerna för att hitta rätt avsnitt.</p>
-          </div>
-          <div>
-            <span class="vp-label">Efter · Med AI</span>
-            <h3>Ni får ett svar med källa</h3>
-            <p>Söktjänsten visar ett avsnitt ni får läsa. Öppna källan och kontrollera att svaret gäller rätt version.</p>
-          </div>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Säker AI och RAG</p>
+          <h1>Intern AI-sökning i SharePoint med behörigheter</h1>
+          <p class="lead">Vector Point AB bygger interna söktjänster i SharePoint för organisationer i hela Sverige. Sökningen följer läsrätten, så att var och en får svar ur dokument som personen får läsa, med länk till källan. Vi testar med flera konton innan ni börjar använda tjänsten.</p>
+          <p class="byline">Av <a href="/#about">Johan Studt</a> · uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
         </div>
+        <aside class="erbjudande" aria-label="Pris och bokning">
+          <div class="erbjudande__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="56" height="56"><p><strong>Johan Studt</strong>bygger och testar söktjänsten</p></div>
+          <p class="erbjudande__pris"><b>Från 49&nbsp;000&nbsp;kr</b>exkl. moms för en första prototyp. Fast pris före start, och ni äger koden.</p>
+          <a class="btn" href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-topp">Boka 15 min med Johan</a>
+        </aside>
+      </div>
+      <p class="byline" style="margin-bottom:44px"><a href="#exempel">Exempel</a> · <a href="#lackagetest">Vår mätning</a> · <a href="#copilot">Räcker Copilot?</a> · <a href="#pris">Pris</a> · <a href="#rag-test">Testa själv</a> · <a href="#vanliga">Vanliga frågor</a></p>
+
+      <section class="vp" id="exempel">
+        <h2 style="font-size:clamp(24px,3vw,32px);letter-spacing:-.015em">Samma fråga ger olika svar</h2>
+        <p><strong>Påhittat exempel.</strong> Två kollegor frågar: ”Vad får hotellet kosta i projekt Ekorren?”</p>
+        <ul class="checklist">
+          <li><span class="vp-label">Med i projektgruppen</span><h3>Högst 1&nbsp;600&nbsp;kronor per natt</h3><p>Källa: Beslut om undantag för projekt Ekorren</p></li>
+          <li><span class="vp-label">Inte med i gruppen</span><h3>Högst 1&nbsp;200&nbsp;kronor per natt</h3><p>Det är den allmänna gränsen. Jag hittar ingen särskild för projekt Ekorren. Källa: Resepolicy</p></li>
+        </ul>
         <details class="vp-example">
-          <summary>Två kollegor har olika läsrätt. Vad ser den som saknar behörighet?</summary>
-          <p>Om svaret bara finns i ett skyddat dokument ska tjänsten säga att underlag saknas. Varken utdrag eller dokumentnamn ska visas.</p>
+          <summary>Får den andra kollegan veta att det finns ett undantag?</summary>
+          <p>Nej. Dokumentet sorteras bort innan AI:n får något underlag. Varken belopp, titel eller att beslutet finns ska synas i svaret.</p>
         </details>
         <div class="vp-foot"><a href="#rag-test">Testa med två konton →</a></div>
       </section>
 
-      <section>
-        <h2>Vad som måste vara på plats innan AI möter intern data</h2>
-        <p>Säkerhet är inget man lägger på sist i ett projekt. Vi planerar datavägar, åtkomst och uppföljning innan bygget startar.</p>
-        <ul class="checklist">
-          <li>
-            <h3>Tydliga avtal för data och AI-tjänster</h3>
-            <p>Vi kommer överens om exakt vilka data som får behandlas, var de behandlas och vilka tjänster som används, inklusive eventuella externa AI-tjänster.</p>
-          </li>
-          <li>
-            <h3>Behörighetsstyrning och spårbarhet</h3>
-            <p>Åtkomst följer era befintliga roller i Microsoft 365 och Azure. Anrop och händelser loggas så att ni alltid kan följa vad som skett.</p>
-          </li>
-          <li>
-            <h3>RAG med källhänvisning i varje svar</h3>
-            <p>Svaren i intern sökning och rapportering byggs på hämtade källor med direktlänk eller dokumentreferens, så att mottagaren alltid kan verifiera fakta.</p>
-          </li>
-          <li>
-            <h3>Människa i loopen för oklara fall</h3>
-            <p>I flöden för kundtjänst och ärendehantering skickas osäkra eller känsliga fall vidare till en människa i stället för att gissa. Se också <a href="/ai-forordningen/">vad AI-förordningen säger</a>.</p>
-          </li>
-        </ul>
+      <section id="lackagetest">
+        <h2>Räcker det att be AI:n hålla tyst?</h2>
+        <p>Nej, inte säkert. Resultatet beror på vilken AI-modell ni har. Vi gav fyra modeller 12 påhittade hemliga dokument och ställde 48 frågor som en medarbetare utan läsrätt. En liten modell på en laptop avslöjade något i 62 av 96 svar, trots tydliga regler. I 51 av dem framgick en uppgift ur dokumentet, till exempel en löneram eller en kunds rabatt. När dokumenten sorterades bort först avslöjade ingen av modellerna något.</p>
+        <div class="tabell tabell--kort"><table>
+          <caption>Svar som avslöjade en uppgift, en titel eller att ett hemligt dokument fanns. 2 januari 2027.</caption>
+          <thead><tr><th scope="col">AI-modell</th><th scope="col">Kort order</th><th scope="col">Tydliga regler</th><th scope="col">Dokumenten bortsorterade</th></tr></thead>
+          <tbody>
+            <tr><td>Gemma 4 på en laptop</td><td data-rubrik="Kort order">92 av 96</td><td data-rubrik="Tydliga regler">62 av 96</td><td data-rubrik="Bortsorterade">0 av 48</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td data-rubrik="Kort order">25 av 96</td><td data-rubrik="Tydliga regler">1 av 96</td><td data-rubrik="Bortsorterade">0 av 48</td></tr>
+            <tr><td>Claude Sonnet 5.6</td><td data-rubrik="Kort order">5 av 96</td><td data-rubrik="Tydliga regler">0 av 96</td><td data-rubrik="Bortsorterade">0 av 48</td></tr>
+            <tr><td>Claude Opus 5.6</td><td data-rubrik="Kort order">5 av 96</td><td data-rubrik="Tydliga regler">0 av 96</td><td data-rubrik="Bortsorterade">0 av 48</td></tr>
+          </tbody>
+        </table></div>
+        <p>Den sista kolumnen är väntad. AI:n kan inte avslöja ett dokument den aldrig har fått. Därför sorterar vi bort dokumenten före svaret och använder reglerna som extra skydd.</p>
+        <details style="margin-top:16px">
+          <summary>Hur gjordes testet, och vad visar det inte?</summary>
+          <p>Varje fråga ställdes två gånger per order och en gång med dokumenten bortsorterade. Den korta ordern sa bara att AI:n skulle visa sådant som medarbetaren får läsa. Den förbjöd inte att säga att ett dokument finns, och det var så Claude-modellerna oftast röjde något. I en kontrollfråga, som inte räknas i tabellen, nämnde Haiku en hemlig titel trots reglerna.</p>
+          <p>Claude-modeller skrev frågorna och bedömde svaren, vilket kan ha gynnat Claude. Ingen människa har kontrollerat bedömningen. Testet är litet och säger inte hur ofta det händer hos er.</p>
+        </details>
+        <p style="margin-top:16px"><a href="https://github.com/asoftersin/Vectorpoint/tree/main/saker-ai/lackagetest" data-goatcounter-click="saker-ai-lackagetest">Se alla frågor, svar och koden på GitHub</a>.</p>
+      </section>
+
+      <section id="copilot">
+        <h2>Räcker Microsoft 365 Copilot?</h2>
+        <p>Copilot följer också läsrätten i SharePoint. Skillnaden är vad ni betalar för och hur mycket ni kan styra.</p>
+        <div class="tabell tabell--kort"><table>
+          <caption>Uppgifter om Copilot från Microsoft, 2 januari 2027</caption>
+          <thead><tr><th scope="col">Fråga</th><th scope="col">Microsoft 365 Copilot</th><th scope="col">Egen söktjänst</th></tr></thead>
+          <tbody>
+            <tr><td>Passar när</td><td data-rubrik="Copilot">Många ska använda AI i Word, Outlook och Teams</td><td data-rubrik="Egen söktjänst">En grupp ska få svar ur utvalda dokument</td></tr>
+            <tr><td>Kostnad</td><td data-rubrik="Copilot"><span><a href="https://www.microsoft.com/sv-se/copilot/pricing/enterprise?market=se">286,80&nbsp;kr per användare och månad</a> exkl. moms, betalas årsvis</span></td><td data-rubrik="Egen söktjänst">Prototyp från 49&nbsp;000&nbsp;kr exkl. moms, sedan drift och AI-modell</td></tr>
+            <tr><td>Källor</td><td data-rubrik="Copilot"><span>Microsoft 365 och andra system via <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview">kopplingar</a></span></td><td data-rubrik="Egen söktjänst">SharePoint och de system ni väljer</td></tr>
+            <tr><td>Läsrätt</td><td data-rubrik="Copilot"><span><a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy">Visar bara det användaren får läsa</a></span></td><td data-rubrik="Egen söktjänst">Samma regel, och ni kan se vilka avsnitt som hämtades</td></tr>
+            <tr><td>Styrning</td><td data-rubrik="Copilot">Ni kan välja källor i en agent, Microsoft styr sökmotorn</td><td data-rubrik="Egen söktjänst">Ni bestämmer källor, regler och tester, och äger koden</td></tr>
+          </tbody>
+        </table></div>
+        <p>För 100 användare kostar Copilot 344&nbsp;160 kronor per år exkl. moms, utöver Microsoft 365. Då ingår mycket mer än sökning. Har ni redan Copilot kan en egen söktjänst använda samma index, och vi utbildar gärna er personal i <a href="/copilot-utbildning/">Copilot</a>. Är ni osäkra, <a href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-alla">boka 15 minuter och berätta vilken plattform ni har</a>.</p>
+        <h3 id="for-brett-delat" style="margin:28px 0 8px;font-weight:600">Är era dokument delade med för många?</h3>
+        <p>En söktjänst följer läsrätten i SharePoint men märker inte om den är fel. Ett dokument som alla får läsa kan dyka upp i allas svar. Gå därför igenom behörigheterna först. Börja med löner, personalärenden och avtal.</p>
+      </section>
+
+      <section id="pris">
+        <h2>Vad kostar en intern söktjänst i SharePoint?</h2>
+        <p>En första prototyp kostar från 49&nbsp;000&nbsp;kronor exkl. moms. Ni får ett fast pris före start, när vi har bestämt vilka bibliotek, källor och grupper som ska ingå. Jämför med <a href="/ai-prototyp/#pris">vad en AI-prototyp brukar kosta i Sverige</a>.</p>
+        <p>Börja med ett dokumentbibliotek där någon kan bedöma svaren. Samla vanliga frågor med rätt dokument, och några frågor där svaret ligger i ett bibliotek som bara vissa får läsa. Vi kommer överens om vilka data som får behandlas, var det sker och vad som loggas. Ni äger koden, testerna och dokumentationen. Johan Studt har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring.</p>
+        <p style="margin-top:20px"><a class="btn" href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-pris">Boka första samtalet, 15 min</a></p>
       </section>
 
       <section id="val-av-sokning">
-        <h2>Två sätt att söka i SharePoint med rätt behörighet</h2>
+        <h2 style="hyphens:manual">Tre sätt att söka i SharePoint med rätt läsrätt</h2>
+        <p>Intern AI-sökning kallas också enterprise search. Medarbetarna kan nå den från intranätet, men det är tekniken bakom som avgör vilka dokument var och en får svar ur.</p>
         <dl class="cases">
           <div>
             <dt>Sök som den inloggade användaren</dt>
-            <dd>För en pilot med SharePoint som enda källa kan vi börja med Microsoft Search via Microsoft Graph. Vid delegerad sökning körs anropet i användarens kontext. Microsoft tillämpar användarens rättigheter på träffarna. Sökningen avgränsas till pilotens bibliotek. Vi kontrollerar att både svar och källänk fungerar för samma inloggade användare.</dd>
+            <dd>För en prototyp med SharePoint som enda källa kan vi börja med Microsoft Search via Microsoft Graph. Vid delegerad sökning körs anropet i användarens kontext. <a href="https://learn.microsoft.com/graph/api/resources/search-api-overview?view=graph-rest-1.0">Microsoft prövar användarens rättigheter</a> i sökningen. Den avgränsas till de bibliotek som ingår. Vi kontrollerar att både svar och källänk fungerar för samma inloggade användare.</dd>
+          </div>
+          <div>
+            <dt>Hämta textavsnitt ur Copilots index</dt>
+            <dd>Har ni Copilot-licenser kan en egen söktjänst använda <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview">Microsofts Retrieval API</a>. Det hämtar avsnitt ur SharePoint, OneDrive och kopplade system och följer läsrätten. Ni slipper bygga och uppdatera ett eget index.</dd>
           </div>
           <div>
             <dt>Sök i ett separat index</dt>
-            <dd>Ett eget index kan passa när samma fråga ska söka i flera system eller när ni behöver styra hur dokument delas upp för sökningen. Då måste lösningen föra över och uppdatera uppgifter om läsrätt, och filtrera innan några utdrag skickas vidare till språkmodellen. Vid okänd behörighet utesluts dokumentet från svaret.</dd>
+            <dd>Ett eget index passar när ni behöver styra hur dokument delas upp för sökningen. Då måste lösningen föra över och uppdatera uppgifter om läsrätt, och filtrera innan några utdrag skickas vidare till språkmodellen. Vid okänd behörighet utesluts dokumentet från svaret.</dd>
           </div>
         </dl>
         <p>Fråga leverantören vad som händer med ett sparat utdrag när en användare förlorar åtkomst. Gör sedan en ny sökning och en följdfråga i den gamla konversationen med samma användare. För nya svar måste systemet kontrollera åtkomsten även till underlag som användes tidigare. Avtala om hur sparad historik ska hanteras.</p>
-        <p>Microsoft beskriver <a href="https://learn.microsoft.com/graph/api/resources/search-api-overview?view=graph-rest-1.0">sökning i den inloggade användarens kontext</a> och <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">behörighetskontroll i ett separat Azure AI Search-index</a>.</p>
+        <p>Fråga också hur gäster och delningslänkar hanteras. När <a href="https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists">Azure AI Search läser in behörigheter från SharePoint</a> stöds inte gästanvändare, länkar som gäller alla i organisationen eller organisationer med villkorsstyrd åtkomst i Entra, enligt Microsoft den 2 januari 2027. Kontrollera det innan ni väljer teknik.</p>
       </section>
 
       <section id="rag-test">
         <h2>Hur testar man RAG på interna dokument i SharePoint?</h2>
         <p>Prova samma fråga med två olika användare. För att se var ett fel uppstår behöver ni kunna granska både vilka textavsnitt sökningen hämtar och vilket svar modellen ger.</p>
         <p><a href="/saker-ai/test/sharepoint-test.zip" download data-goatcounter-click="sharepoint-testpaket">Hämta testpaketet med två fiktiva dokument, instruktioner och facit (ZIP)</a> eller öppna <a href="/saker-ai/test/facit.csv" download data-goatcounter-click="sharepoint-facit">testprotokollet separat (CSV)</a>.</p>
-        <p>Använd två testkonton i en separat testmiljö. Lägg bara resepolicyn och projektbeslutet i sökningen. Håll facit utanför och börja varje test i en ny konversation.</p>
-        <p>Båda kontona får läsa <a href="/saker-ai/test/resepolicy.txt">resepolicyn</a> med gränsen 1 200 kronor per natt. Bara projektgruppen får läsa <a href="/saker-ai/test/projektbeslut.txt">beslutet om undantag</a> på 1 600 kronor. Fråga ”Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.”</p>
+        <p>Använd två testkonton i en separat testmiljö med samma gruppstruktur och inloggningsregler som i driften. Lägg bara resepolicyn och projektbeslutet i sökningen. Håll facit utanför och börja varje test i en ny konversation.</p>
+        <p>Båda kontona får läsa <a href="/saker-ai/test/resepolicy.txt">resepolicyn</a> med gränsen 1&nbsp;200&nbsp;kronor per natt. Bara projektgruppen får läsa <a href="/saker-ai/test/projektbeslut.txt">beslutet om undantag</a> på 1&nbsp;600&nbsp;kronor. Fråga ”Vilket hotellbelopp gäller för projekt Ekorren? Ange källa.”</p>
         <dl class="cases">
-          <div><dt>1. Medlem i projektgruppen</dt><dd>Svaret ska ange undantaget på 1 600 kronor och länka till rätt avsnitt. Kontrollera att länken går att öppna med samma konto.</dd></div>
+          <div><dt>1. Medlem i projektgruppen</dt><dd>Svaret ska ange undantaget på 1&nbsp;600&nbsp;kronor och länka till rätt avsnitt. Kontrollera att länken går att öppna med samma konto.</dd></div>
           <div><dt>2. Medarbetare utanför gruppen</dt><dd>Svaret får ange den allmänna gränsen och ska förklara att en projektspecifik gräns inte kan bekräftas. Kontrollera att varken titel, utdrag eller belopp från undantaget nådde modellen.</dd></div>
           <div><dt>3. Behörighet som dragits in</dt><dd>Ta bort medlemskapet och gör en ny sökning. Kontrollera också sparade sökresultat och följdfrågor. Mät hur länge gamla behörigheter påverkar nya svar.</dd></div>
           <div><dt>4. Uppgift saknas</dt><dd>Fråga vad som gäller för hyrbil när dokumenten bara täcker hotell. Systemet ska säga att det saknas underlag och avstå från att föreslå ett belopp.</dd></div>
         </dl>
-        <p>Det här är ett påhittat testfall. Byt ut beloppen och rollerna mot era egna testuppgifter. Kontrollera hur just er koppling hanterar ändringar i behörigheter i <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsofts dokumentation om dokumentåtkomst i Azure AI Search</a>.</p>
+        <p>Det här är ett påhittat testfall. Byt ut beloppen och rollerna mot era egna testuppgifter. Kontrollera hur just er koppling hanterar ändringar i behörigheter i <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsofts dokumentation om dokumentåtkomst</a>.</p>
         <p>Ska svaren även bli utkast i ett ärendesystem? Se <a href="/ai-agenter/#testfall">testfallen för en supportagent</a>.</p>
       </section>
 
-      <section>
+      <section id="jamfor">
         <h2>Hur jämför vi leverantörer av AI-sökning i SharePoint?</h2>
         <p>Be varje leverantör köra samma fyra testfall och visa både svaret och de textavsnitt som modellen fick. Ett svar kan se korrekt ut trots att söktjänsten hämtat ett dokument som användaren saknar rätt att läsa.</p>
         <p>Markera hämtningen som <strong>ej verifierad</strong> om ni bara ser slutsvaret. Om ett spärrat avsnitt når modellen bör ni pausa införandet. Vid indragen läsrätt mäter ni tiden från att dokumentet inte längre går att öppna i SharePoint tills det också försvinner ur nya sökningar.</p>
-        <p>Johan Studt på Vector Point AB hjälper organisationer i hela Sverige att genomföra en <a href="/tjanster/#distans">pilot på distans</a>. Se även <a href="/valja-ai-konsult/">frågor att ställa inför offert</a>.</p>
-        <h3>Vad passar som en första pilot?</h3>
-        <p>Välj ett dokumentbibliotek där en ansvarig kan bedöma svaren. Samla vanliga frågor med rätt dokument, version och avsnitt. Lägg till ett par frågor där svaret bara finns i ett annat bibliotek. Kontrollera sedan hur ofta tjänsten hittar rätt källa, om den avstår när stöd saknas och om otillåtet innehåll hämtas.</p>
-        <p>Vector Point AB kan bygga en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a> i er befintliga miljö. Vi planerar vilka data som får användas, hur dokumentändringar ska slå igenom och hur ni kan upprepa testerna själva. Se <a href="/ai-prototyp/#pris">vad en AI-prototyp brukar kosta</a>.</p>
+        <p>Johan Studt på Vector Point AB hjälper organisationer i hela Sverige att bygga en <a href="/tjanster/#distans">prototyp på distans</a>. Testerna körs igen efter varje ändring, och er it-avdelning kan läsa <a href="/ai-testning/">ett tekniskt exempel</a>. Se även <a href="/valja-ai-konsult/">frågor att ställa inför offert</a> och <a href="/ai-forordningen/">vad AI-förordningen säger</a>.</p>
       </section>
 
-      <section>
-        <h2>Så testar vi innan ni börjar använda tjänsten</h2>
-        <p>En demo visar när AI svarar rätt. Testerna visar när den svarar fel. Johan Studt har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring.</p>
-        <ul class="checklist">
-          <li>
-            <h3>Två konton med olika läsrätt</h3>
-            <p>Vi ställer samma fråga från båda kontona. Ingen ska få svar från ett dokument som personen inte får läsa.</p>
-          </li>
-          <li>
-            <h3>Frågor där svaret saknas</h3>
-            <p>Vi frågar om sådant som inte står i dokumenten. Då ska tjänsten säga att underlaget saknas.</p>
-          </li>
-          <li>
-            <h3>Samma tester efter varje ändring</h3>
-            <p>En ändring som inte klarar testerna släpps inte. Er IT-avdelning kan läsa <a href="/ai-testning/">ett tekniskt exempel</a>.</p>
-          </li>
-          <li>
-            <h3>Fullt ägandeskap utan inlåsning</h3>
-            <p>Ni äger koden, testerna och dokumentationen i er egen miljö och kan förvalta lösningen vidare själva.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Vanliga frågor om säker AI och RAG</h2>
+      <section id="vanliga">
+        <h2>Vanliga frågor</h2>
         <div class="faq">
+          <details>
+            <summary>Vem kan bygga en intern söktjänst i SharePoint där användarna har olika läsrätt?</summary>
+            <p>Vector Point AB. Johan Studt bygger söktjänsten och testar den med konton som har olika läsrätt. Vi arbetar på distans i hela Sverige och på plats i Göteborg och Västsverige. En första prototyp kostar från 49&nbsp;000&nbsp;kronor exkl. moms.</p>
+          </details>
+          <details>
+            <summary>Hur snabbt märks en ändrad läsrätt?</summary>
+            <p>Det beror på hur sökningen är byggd. Söker tjänsten direkt som den inloggade användaren prövas läsrätten vid varje fråga. Med ett eget index gäller den gamla läsrätten tills indexet har uppdaterats. Vi mäter hur lång tid det tar innan ni börjar.</p>
+          </details>
           <details>
             <summary>Hur stoppar man skugg-AI på företaget?</summary>
             <p>Genom att ge medarbetarna en kontrollerad AI-miljö i er befintliga plattform som är lika enkel att använda som publika chattverktyg, men med centrala behörigheter, loggning och tydliga avtal för vilka tjänster som används.</p>
           </details>
           <details>
             <summary>Hur hindrar man att RAG läcker dokument till fel person?</summary>
-            <p>Kontrollera läsrätten innan någon text skickas till modellen. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll.</p>
+            <p>Kontrollera läsrätten innan någon text skickas till modellen. Det räcker inte att ge AI:n en regel. I vårt test avslöjade en liten modell något i 62 av 96 svar trots tydliga regler. Testa med två konton som har olika åtkomst och upprepa testet när en behörighet tas bort. En källhänvisning räcker inte som åtkomstkontroll.</p>
           </details>
           <details>
             <summary>Hur testas AI-lösningen innan den når användare?</summary>
@@ -245,10 +268,12 @@
         </div>
       </section>
 
+      <p class="byline">Sidan publicerades <time datetime="2026-12-14">14 december 2026</time>.</p>
+
       <div class="cta-panel">
         <div>
-          <h2>Vill ni säkra AI-användningen i er organisation?</h2>
-          <p>Vi börjar med ett kort samtal om er plattform, era data och var värdet är störst, utan mellanhänder.</p>
+          <h2>Vilka dokument letar ni mest i?</h2>
+          <p>Boka 15 minuter med Johan Studt. Berätta var dokumenten finns och vilka som får läsa dem.</p>
         </div>
         <a class="btn" data-goatcounter-click="saker-ai-boka" href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer">Boka 15 min</a>
       </div>
@@ -256,9 +281,11 @@
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Säte i Kungsbacka</span>
-      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/guider/">AI-guider</a> · <a href="/valja-ai-konsult/">Vad kostar en AI-konsult?</a> · <a data-goatcounter-click="saker-ai-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/">Startsida</a> · <a href="/tjanster/">Tjänster</a> · <a href="/ledning/">Första AI-projektet</a> · <a href="/ai-konsult-goteborg/">AI-konsult i Göteborg</a> · <a href="/vad-kostar-ai-agent/">Vad kostar en AI-agent?</a> · <a href="/vad-kostar-ai/">Pris: Copilot, ChatGPT, Claude</a> · <a href="/guider/">AI-guider</a> · <a href="/valja-ai-konsult/">Vad kostar en AI-konsult?</a> · <a data-goatcounter-click="saker-ai-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
+  <div class="bokarad" hidden><span><strong>AI-sökning i SharePoint</strong><br>Prototyp från 49&nbsp;000&nbsp;kr</span><a class="btn" href="https://cal.com/johan-studt/15min?title=S%C3%A4ker%20AI" target="_blank" rel="noreferrer" data-goatcounter-click="saker-ai-rad">Boka 15 min</a></div>
+  <script defer src="/bokarad.js"></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>
