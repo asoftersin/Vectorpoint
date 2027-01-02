@@ -151,6 +151,14 @@
       ol.steps > li { padding: 64px 18px 18px; }
       ol.steps > li::before { left: 18px; top: 18px; }
     }
+    .jobb { margin-top: 44px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .jobb h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .jobb p { color: var(--dim); }
+    .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+    .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
+    .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -204,12 +212,18 @@
 
       <p class="small">Läs också hur du kan <a href="/spel/">göra din stad till ett bilspel</a> eller <a href="/banan/">testa Nano Banana 3</a>.</p>
 
+      <section class="jobb">
+        <h3>Vill ni ha hjälp att få AI att göra nytta på jobbet?</h3>
+        <p>Digital halvdag för upp till 12 personer. Ni övar på era egna arbetsuppgifter. 16&nbsp;500 kr exkl. moms för hela gruppen.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, håller halvdagen.</p>
+        <p class="jobb__val"><a class="btn" href="/ai-workshop/" data-goatcounter-click="astra-halvdag">Se halvdagen</a> <a href="https://cal.com/johan-studt/15min?title=AI-utbildning%20f%C3%B6r%20personalen" target="_blank" rel="noreferrer" data-goatcounter-click="astra-boka">Boka 15 min</a></p>
+      </section>
+
       <section class="cta">
         <h3>Fler AI-nyheter du kan testa själv</h3>
         <p>Jag visar nya AI-verktyg varje vecka och hur du använder dem på riktigt.</p>
         <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="astra-folj-ig">Följ @johanstudt på Instagram</a>
-        <p class="small">Vill ni ha hjälp att få AI att göra nytta på jobbet? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="astra-boka">Boka 15 minuter med mig</a>.</p>
-        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/filmer/">Alla filmer</a> · <a href="/tjanster/">Tjänster för företag</a></p>
       </section>
     </main>
   </div>

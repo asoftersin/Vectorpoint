@@ -31,6 +31,7 @@
 - [Kom igång med AI i företaget](https://vectorpoint.se/ledning/). Johan Studt hjälper företag i hela Sverige att välja och bygga ett första AI-projekt. Jämför tre idéer och följ en veckorapport från mätbart mål till beslut om drift.
 - [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
 - [Säker AI och RAG](https://vectorpoint.se/saker-ai/): Intern AI-sökning i SharePoint med källhänvisningar och olika läsrätt. Jämför delegerad Microsoft Search med ett separat index och se hur indragen åtkomst testas.
+- [Korta filmer om AI på svenska](https://vectorpoint.se/filmer/): Johan Studt provar AI på riktiga uppgifter och visar vad som fungerar och vad som går fel. Varje film har en beskrivning i text, och många har en guide med prompter. [På jobbet](https://vectorpoint.se/filmer/#jobb), [bygg själv](https://vectorpoint.se/filmer/#bygg) och [förstå AI](https://vectorpoint.se/filmer/#forsta).
 - [Praktiska AI-guider](https://vectorpoint.se/guider/): Välj ett första AI-projekt, testa rapportering eller jämför konsulter. [Guider för arbetsplatsen](https://vectorpoint.se/guider/#foretag) och [promptar från filmerna](https://vectorpoint.se/guider/#filmguider).
 
 ## Företagsfakta i korthet

@@ -47,10 +47,15 @@ published:
 npm run indexnow -- /lokal/ /guider/
 ```
 
+New film: add it to `filmer/filmer.json`, save the cover as
+`assets/filmer/<slug>.webp` (432 × 768) and run `node scripts/filmer.mjs`. The
+script writes `/filmer/` and the film section on the home page. `startsida` in
+the same file decides which films the home page shows.
+
 ## The experience
 
-The page has one primary next step: a first conversation with Johan. Seven
-main sections carry the story: offer, services, optional examples, prototype offer, about, FAQ,
+The page has one primary next step: a first conversation with Johan. Eight
+main sections carry the story: offer, services, films, optional examples, prototype offer, about, FAQ,
 and contact. The founder and direct contact details sit beside the offer.
 The hero has a short problem field that carries the visitor’s words into booking,
 plus a direct booking link. Examples sit in a closed native disclosure; service

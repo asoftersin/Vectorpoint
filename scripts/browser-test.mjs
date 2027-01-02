@@ -60,13 +60,20 @@ try {
     });
     return context;
   };
+  const onFirstScreen = (p, selector) => p.locator(selector).evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+  });
+  // Delarna använder egna webbläsarsessioner och körs samtidigt.
+  const parts = [];
+  parts.push(async () => {
   const context = await newContext();
   const page = await context.newPage();
   await page.goto(url);
   check(await page.locator(".nav__cta").evaluate((el) => getComputedStyle(el).columnGap === "0px"),
     "Booking label keeps normal word spacing when the long label is shown");
   check(await page.locator("#hero form:not(#heroAsk), #brief, #memo, #ai-kollen, #kostnad, #drift, #pilotPlan, #film").count() === 0, "The landing page has no competing conversion widgets");
-  check(await page.locator("main > section.section, main > section.hero, main > section.contact").count() === 8, "The page has eight main sections plus the timeline");
+  check(await page.locator("main > section.section, main > section.hero, main > section.contact").count() === 9, "The page has nine main sections plus the timeline");
   check(await page.locator("#heroAsk").getAttribute("action") === "https://cal.com/johan-studt/15min", "The hero form uses the same booking route");
   check(!await page.locator("#examplesDisclosure").evaluate(el => el.open), "Examples start collapsed");
   await page.locator("#examplesDisclosure > summary").evaluate(el => el.click());
@@ -76,10 +83,6 @@ try {
   check(await panels.count() === 1, "Only one panel is exposed to assistive technology");
   check(await page.locator("#work-leads").isVisible(), "Sales is selected by default");
   check(await page.locator("#prototype").isVisible(), "Offer is outside hidden examples");
-  const onFirstScreen = (p, selector) => p.locator(selector).evaluate((el) => {
-    const rect = el.getBoundingClientRect();
-    return rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
-  });
   check(await page.locator("main > section").first().getAttribute("id") === "hero", "The hero is the first thing on the page");
   for (const [selector, what] of [[".hero__title", "what we do"], ["#heroCta", "the booking button"],
     [".founder", "the founder portrait"], ["#heroAskSend", "the booking form button"]]) {
@@ -218,7 +221,23 @@ try {
     const task = (await (await fetch(url + path + "/" + file)).text()).split(/\n\n[12]\. .+\n\n/)[1];
     check(same(await exercise.evaluate(() => navigator.clipboard.readText())) === same(task), path + ": copy button gives the same exercise as the download, without the answer key");
   }
+  await exercise.goto(url + "ai-utbildning-kommun/");
+  await exercise.locator("[data-kopiera]").click();
+  await exercise.getByText("Kopierat. Klistra in texten").waitFor();
+  const request = await exercise.evaluate(() => navigator.clipboard.readText());
+  check(/\nMål\nEfter/.test(request) && request.includes("\n3. Vem som håller") && /konto\]\nUppgifter/.test(request), "The municipal request keeps its headings, numbers and line breaks when copied");
   await exercise.setViewportSize({width: 390, height: 844});
+  for (const path of ["chatgpt-utbildning", "claude-utbildning", "copilot-utbildning", "ai-utbildning-kommun"]) {
+    await exercise.goto(url + path + "/");
+    // Sämsta läget: knappen ligger precis ovanför bokningsraden.
+    await exercise.evaluate(() => { const y = document.querySelector("[data-kopiera]").getBoundingClientRect().bottom + scrollY; scrollTo({top: y - innerHeight + 74, behavior: "instant"}); });
+    await exercise.locator(".bokarad .btn").waitFor({state: "visible"});
+    await exercise.locator("[data-kopiera]").evaluate((button) => button.click());
+    const status = exercise.getByText("Kopierat. Klistra in texten");
+    await status.waitFor();
+    await exercise.waitForTimeout(400);
+    check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
+  }
   for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "valja-ai-konsult", "ai-konsult-goteborg"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
@@ -271,7 +290,8 @@ try {
   check(!await page.locator("#bookSheet").isVisible(), "The close button closes the booking sheet");
 
   await context.close();
-
+  });
+  parts.push(async () => {
   const mobile = await newContext({ viewport: { width: 375, height: 812 } });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(url);
@@ -358,7 +378,8 @@ try {
     })), `Contact actions fit with 44px touch targets at ${width}px`);
   }
   await mobile.close();
-
+  });
+  parts.push(async () => {
   const noJs = await newContext({ javaScriptEnabled: false });
   const fallback = await noJs.newPage();
   await fallback.goto(url);
@@ -451,7 +472,8 @@ try {
     check(await fallback.locator(".lab:visible").count() === 0, path + ": no inactive controls without JS");
   }
   await noJs.close();
-
+  });
+  parts.push(async () => {
   const labs = await newContext({ viewport: { width: 320, height: 800 } });
   const practice = await labs.newPage();
   for (const path of ["guider", "valja-ai-konsult", "ai-forordningen", "ai-testning"]) {
@@ -554,7 +576,8 @@ try {
   }
   check((await quiz.locator(".score").innerText()) === "0 rätt av 0 besvarade", "Starting over clears previous results");
   await labs.close();
-
+  });
+  parts.push(async () => {
   const animated = await newContext({ reducedMotion: "no-preference" });
   const motionPage = await animated.newPage();
   await motionPage.goto(url);
@@ -679,7 +702,54 @@ try {
   await motionPage.waitForFunction(() => !document.querySelector("#flowCaption4").textContent.startsWith("Följ en ändring"));
   check(true, "Reopening restarts the diagram");
   await animated.close();
-
+  });
+  parts.push(async () => {
+    for (const [width, height, path] of [[1400, 900, ""], [390, 844, ""], [320, 640, "filmer/"]]) {
+      const context = await newContext({ viewport: { width, height } });
+      const page = await context.newPage();
+      await page.goto(url + path);
+      const at = `${path || "home"} ${width}`;
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at}: films do not widen the page`);
+      const film = page.locator("[data-film]").first();
+      const id = await film.getAttribute("data-film");
+      check(await page.locator("iframe").count() === 0, `${at}: no video player before a click`);
+      await film.click();
+      const player = page.locator(".filmruta");
+      check(await player.isVisible() && (await player.locator("iframe").getAttribute("src")).startsWith(`https://www.youtube-nocookie.com/embed/${id}?`), `${at}: the film plays on the page`);
+      check(await player.evaluate((el) => el.contains(document.activeElement)) && await onFirstScreen(page, ".filmruta__stang"), `${at}: the close button is reachable`);
+      check(await onFirstScreen(page, ".filmruta__film") && await onFirstScreen(page, ".filmruta .btn--primary"), `${at}: the whole film and the booking button fit on the screen`);
+      if (width === 390) {
+        await page.setViewportSize({ width: 667, height: 375 });
+        check(await page.locator(".filmruta__film").evaluate((el) => el.getBoundingClientRect().height) >= 360, "The film fills the height when the phone is turned");
+        await page.setViewportSize({ width, height });
+      }
+      await page.keyboard.press("Escape");
+      await page.locator("iframe").waitFor({ state: "detached", timeout: 2000 });
+      check(!await player.isVisible() && await page.locator("iframe").count() === 0, `${at}: closing stops the film`);
+      check(await film.evaluate((el) => el === document.activeElement), `${at}: focus returns to the film`);
+      if (width === 1400) {
+        await film.click();
+        await player.locator('a[href*="cal.com"]').click();
+        check(!await player.isVisible() && await page.locator("#bookSheet").evaluate((el) => el.open), "Booking from a film opens the calendar on the page");
+      }
+      await context.close();
+    }
+    const narrow = await newContext({ viewport: { width: 320, height: 640 } });
+    const guide = await narrow.newPage();
+    for (const path of "agent appar arkiv astra banan bilder claude cora github harness hylla lokal lon modell mote muse ova prenumeration rea resa ritning spel tolk trana trappa".split(" ")) {
+      await guide.goto(url + path + "/", { waitUntil: "domcontentloaded" });
+      const book = guide.locator(".jobb a[href*='cal.com']");
+      check(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ": the guide fits a 320 px phone");
+      check((await book.boundingBox()).height >= 44, path + ": the booking link in the offer is easy to tap");
+    }
+    await narrow.close();
+    const noJs = await newContext({ javaScriptEnabled: false });
+    const page = await noJs.newPage();
+    await page.goto(url + "filmer/");
+    check(await page.locator('[data-film][href^="https://www.youtube.com/shorts/"]').count() === await page.locator(".film").count(), "Films open on YouTube without JavaScript");
+    await noJs.close();
+  });
+  await Promise.all(parts.map((part) => part()));
   check(errors.length === 0, `No browser errors: ${errors.join("; ")}`);
   console.log(`Browser tests passed (${checks} checks).`);
 } finally {

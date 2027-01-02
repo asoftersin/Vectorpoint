@@ -236,6 +236,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/johan-cutout.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/filmer.css">
 </head>
 <body>
 
@@ -373,6 +374,66 @@
           <a class="btn btn--primary" href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="cta-uppdrag">Boka 15 min med Johan</a>
         </div>
       </section>
+
+    <!-- FILMER: skrivs av scripts/filmer.mjs ur filmer/filmer.json -->
+    <section class="section" id="filmer">
+      <div class="section__head">
+        <p class="eyebrow">FILMER</p>
+        <h2>Se hur det går till.</h2>
+        <p class="section__sub section__sub--wide">Johan provar AI på vanliga arbetsuppgifter och filmar vad som händer, även när det blir fel. Det kommer en ny film nästan varje dag.</p>
+      </div>
+<!-- filmer:start -->
+        <ul class="filmer filmer--rad">
+          <li class="film">
+            <a class="film__lank" href="https://www.youtube.com/shorts/2qxcMEUw4n8" target="_blank" rel="noreferrer" data-film="2qxcMEUw4n8" data-goatcounter-click="film-motesagenten">
+              <span class="film__bild"><img src="/assets/filmer/motesagenten.webp" alt="" width="432" height="768" loading="lazy" decoding="async"><span class="film__spela"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg><span class="film__dold">Spela, </span>2:58</span></span>
+              <h3 class="film__titel">En agent som förbereder dina möten</h3>
+            </a>
+            <p class="film__text">Varje vardag går den igenom kalendern och mejlen och säger vad som väntar på svar inför varje möte. Den läser bara och skickar ingenting.</p>
+            <a class="film__mer" href="/mote/">Steg för steg<span class="film__dold"> till filmen En agent som förbereder dina möten</span></a>
+          </li>
+          <li class="film">
+            <a class="film__lank" href="https://www.youtube.com/shorts/V6AlP4MUj1g" target="_blank" rel="noreferrer" data-film="V6AlP4MUj1g" data-goatcounter-click="film-tre-mejl">
+              <span class="film__bild"><img src="/assets/filmer/tre-mejl.webp" alt="" width="432" height="768" loading="lazy" decoding="async"><span class="film__spela"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg><span class="film__dold">Spela, </span>1:00</span></span>
+              <h3 class="film__titel">Jag försöker lura min egen AI</h3>
+            </a>
+            <p class="film__text">Tre mejl mot min offertmaskin. Ett bad om ett golv för en krona, men priset stod kvar. Testet hittade två hål i min kontroll och nu är de lagade. Företaget är påhittat, testerna är riktiga.</p>
+            <a class="film__mer" href="/ai-prototyp/">AI-prototyp till fast pris<span class="film__dold"> till filmen Jag försöker lura min egen AI</span></a>
+          </li>
+          <li class="film">
+            <a class="film__lank" href="https://www.youtube.com/shorts/bPcQzmgVYk0" target="_blank" rel="noreferrer" data-film="bPcQzmgVYk0" data-goatcounter-click="film-kollegans-agent">
+              <span class="film__bild"><img src="/assets/filmer/kollegans-agent.webp" alt="" width="432" height="768" loading="lazy" decoding="async"><span class="film__spela"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg><span class="film__dold">Spela, </span>0:57</span></span>
+              <h3 class="film__titel">Din kollegas AI-agent i Teams</h3>
+            </a>
+            <p class="film__text">Microsoft visade Autopilot i november 2026. Du taggar agenten i en chatt och den bokar mötet. Då fanns den bara i Microsofts program för tidig åtkomst.</p>
+            <a class="film__mer" href="/copilot-utbildning/">Copilot-utbildning<span class="film__dold"> till filmen Din kollegas AI-agent i Teams</span></a>
+          </li>
+          <li class="film">
+            <a class="film__lank" href="https://www.youtube.com/shorts/KZWTq8Rate0" target="_blank" rel="noreferrer" data-film="KZWTq8Rate0" data-goatcounter-click="film-forsta-agenten">
+              <span class="film__bild"><img src="/assets/filmer/forsta-agenten.webp" alt="" width="432" height="768" loading="lazy" decoding="async"><span class="film__spela"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg><span class="film__dold">Spela, </span>2:24</span></span>
+              <h3 class="film__titel">En agent som följer upp dina mejl</h3>
+            </a>
+            <p class="film__text">Den hittar mejl i Gmail som aldrig fick svar och sparar en uppföljning som utkast. Läs alltid utkastet innan du skickar.</p>
+            <a class="film__mer" href="/agent/">Steg för steg<span class="film__dold"> till filmen En agent som följer upp dina mejl</span></a>
+          </li>
+          <li class="film">
+            <a class="film__lank" href="https://www.youtube.com/shorts/TTiop6ntQ6Y" target="_blank" rel="noreferrer" data-film="TTiop6ntQ6Y" data-goatcounter-click="film-tjugo-kvitton">
+              <span class="film__bild"><img src="/assets/filmer/tjugo-kvitton.webp" alt="" width="432" height="768" loading="lazy" decoding="async"><span class="film__spela"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg><span class="film__dold">Spela, </span>0:57</span></span>
+              <h3 class="film__titel">AI på din egen dator läser 20 kvitton</h3>
+            </a>
+            <p class="film__text">Under två minuter tog det. Alla summor blev rätt, men ett matkvitto hamnade under fika. Kvittona är påhittade och inget laddas upp.</p>
+            <a class="film__mer" href="/lokal/">Steg för steg<span class="film__dold"> till filmen AI på din egen dator läser 20 kvitton</span></a>
+          </li>
+        </ul>
+<!-- filmer:slut -->
+      <div class="filmer__fot">
+<!-- filmer-antal:start -->
+<a class="btn btn--ghost" href="/filmer/" data-goatcounter-click="filmer-alla">Se alla 44 filmer</a>
+<!-- filmer-antal:slut -->
+        <a class="btn btn--ghost" href="/ai-workshop/" data-goatcounter-click="filmavsnitt-halvdag">Lär er AI på en halvdag</a>
+        <p><a href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="instagram-filmer">Följ nya filmer på Instagram</a>. Filmen hämtas från YouTube när du trycker på den.</p>
+      </div>
+    </section>
 
     <!-- SÅ BYGGER VI: livscykeln som skiljer riktig mjukvara från en demo -->
     <section class="section" id="build">
@@ -907,6 +968,7 @@
         <a href="/ai-forordningen/">AI-förordningen</a>
         <a href="/ai-testning/">AI-testning</a>
         <a href="/guider/">AI-guider</a>
+        <a href="/filmer/">Filmer</a>
       </div>
       <div class="footer__col">
         <h3>Kontakt</h3>
@@ -975,6 +1037,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script defer src="/filmer.js"></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>
 </html>

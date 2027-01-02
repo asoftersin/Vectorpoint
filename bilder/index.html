@@ -136,6 +136,14 @@
       ol.steps > li { padding: 64px 18px 18px; }
       ol.steps > li::before { left: 18px; top: 18px; }
     }
+    .jobb { margin-top: 44px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .jobb h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .jobb p { color: var(--dim); }
+    .jobb__val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+    .jobb .jobb__vem { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
+    .jobb__vem img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .jobb__val .btn { background: transparent; color: var(--text); border: 1px solid #bdb6a8; padding: 12px 20px; }
+    .jobb__val a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -203,12 +211,18 @@
       <div class="safe"><strong>AI:n gissar fel ibland.</strong> I mitt test fick en ekorre heta skunkel. Titta igenom namnen, och behåll originalen tills du är nöjd.</div>
 
 
+      <section class="jobb">
+        <h3>Vill ni köra AI lokalt på jobbet, utan att data lämnar huset?</h3>
+        <p>Boka ett samtal om uppgiften ni vill prova. Den första prototypen bygger vi till fast pris, och ni äger koden, testerna och dokumentationen.</p>
+        <p class="jobb__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="44" height="44" loading="lazy">Johan Studt, som gjort guiden, bygger prototypen.</p>
+        <p class="jobb__val"><a class="btn" href="/ai-prototyp/" data-goatcounter-click="bilder-prototyp">Se vad som ingår</a> <a href="https://cal.com/johan-studt/15min?title=AI-prototyp%20till%20fast%20pris" target="_blank" rel="noreferrer" data-goatcounter-click="bilder-boka">Boka 15 min</a></p>
+      </section>
+
       <section class="cta">
         <h3>Mer lokal AI kommer</h3>
         <p>Jag testar AI på min egen dator och visar vad som faktiskt fungerar, även när det blir fel.</p>
         <a class="btn" href="https://www.instagram.com/johanstudt/" target="_blank" rel="noreferrer" data-goatcounter-click="bilder-folj-ig">Följ @johanstudt på Instagram</a>
-        <p class="small">Vill ni köra AI lokalt på jobbet, utan att data lämnar huset? <a href="https://cal.com/johan-studt/15min" target="_blank" rel="noreferrer" data-goatcounter-click="bilder-boka">Boka 15 minuter med mig</a>.</p>
-        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/tjanster/">Tjänster för företag</a></p>
+        <p class="small" style="margin-top:12px"><a href="/guider/">Alla AI-guider</a> · <a href="/filmer/">Alla filmer</a> · <a href="/tjanster/">Tjänster för företag</a></p>
       </section>
     </main>
   </div>

@@ -47,6 +47,8 @@ const html = await readFile("index.html", "utf8");
 const css = await readFile("styles.css", "utf8");
 const js = await readFile("script.js", "utf8");
 const sitemap = await readFile("sitemap.xml", "utf8");
+const filmData = JSON.parse(await readFile("filmer/filmer.json", "utf8"));
+const filmJs = await readFile("filmer.js", "utf8");
 const robots = await readFile("robots.txt", "utf8");
 const llms = await readFile("llms.txt", "utf8");
 const llmsFull = await readFile("llms-full.txt", "utf8");
@@ -164,6 +166,28 @@ const checks = [
     return cards.length > 0 && cards.length === list.numberOfItems && cards.length === list.itemListElement.length &&
       list.itemListElement.every(({ position, url, name }, i) => position === i + 1 &&
         url === new URL(cards[i][1], siteOrigin).href && name === cards[i][2]);
+  })()],
+  ["films on the pages match filmer.json", (() => {
+    const { startsida, filmer } = filmData;
+    const shown = (page) => [...page.matchAll(/data-film="([\w-]{11})"/g)].map(([, id]) => id);
+    const page = pages.get("filmer/");
+    const videos = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"]
+      .find(n => n.mainEntity).mainEntity.itemListElement.map(({item}) => item);
+    return shown(html).join() === startsida.map(slug => filmer.find(f => f.slug === slug).youtube).join() &&
+      shown(page).length === filmer.length && new Set(shown(page)).size === filmer.length &&
+      videos.map(v => v.embedUrl.split("/").pop()).join() === shown(page).join() &&
+      videos.every(v => page.includes(v.description.replace(/&/g, "&amp;").replace(/"/g, "&quot;"))) &&
+      html.includes(`Se alla ${filmer.length} filmer`) && page.includes(`content="${filmer.length} korta filmer`) &&
+      filmer.every(f => existsSync(`assets/filmer/${f.slug}.webp`));
+  })()],
+  ["film player loads YouTube only after a click", !/<iframe/.test(pages.get("filmer/")) && !html.includes("youtube-nocookie") && filmJs.includes("youtube-nocookie.com/embed/")],
+  ["every film guide shows the offer before the follow button", (() => {
+    const guides = [...pages].filter(([, s]) => s.includes("-folj-ig"));
+    return guides.length >= 25 && guides.every(([path, s]) => {
+      const card = s.match(/<section class="jobb">([\s\S]*?)<\/section>/)?.[1] || "";
+      return s.indexOf('class="jobb"') < s.indexOf("-folj-ig") && card.includes(`-boka"`) &&
+        (card.includes('href="/ai-workshop/"') && card.includes("16&nbsp;500 kr exkl. moms") || card.includes('href="/ai-prototyp/"'));
+    });
   })()],
   ["article dates in schema are visible on the page", subpageChecks.every(({schemas, content}) =>
     schemas.flatMap(s => s["@graph"] || [s]).filter(n => ["TechArticle", "Article"].includes(n["@type"]))

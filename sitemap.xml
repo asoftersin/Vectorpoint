@@ -96,6 +96,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://vectorpoint.se/filmer/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://vectorpoint.se/guider/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
