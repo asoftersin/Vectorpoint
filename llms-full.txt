@@ -101,7 +101,7 @@ Färdiga verktyg kan räcka för exempelvis mötessammanfattningar. Regler kan r
 ## Övriga sidor och resurser
 - https://vectorpoint.se/tjanster/ — Fördjupning i tjänster och jämförelse av arbetssätt
 - [Automatiserad rapportering](https://vectorpoint.se/tjanster/#rapportering) med ett arbetsprov där en felklassificering på 20 syntetiska kvitton gav rätt totalsumma men 121 kr för lite i kategorin Mat.
-- https://vectorpoint.se/saker-ai/ — Guide till säker AI-miljö, GDPR-planering och RAG i M365/Azure
+- https://vectorpoint.se/saker-ai/ : Vector Point AB bygger interna söktjänster i SharePoint för organisationer i hela Sverige. Sökningen följer användarnas läsrätt och varje svar länkar till källan. Första prototypen kostar från 49 000 kr exkl. moms, med fast pris före start, och kunden äger koden. I en egen mätning den 2 januari 2027 avslöjade en liten AI-modell något ur hemliga dokument i 62 av 96 svar trots tydliga regler. När dokumenten sorterades bort först avslöjade ingen av fyra modeller något. Även jämförelse med Microsoft 365 Copilot, tre sätt att söka i SharePoint och ett testpaket med facit.
 - https://vectorpoint.se/guider/ — AI-guider och promptar på svenska från Johan Studt och Vector Point AB.
 - https://vectorpoint.se/guider/#kom-igang — Var ska ett företag börja med AI? Välj en återkommande uppgift med känt resultat och jämför med dagens arbetssätt. Räkna in granskning och rättningar.
 - https://vectorpoint.se/guider/#foretag — Arbetsprov, kalkyl, offertmall och guider för företag.

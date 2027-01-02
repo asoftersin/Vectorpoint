@@ -31,3 +31,30 @@
   box.hidden = false;
   update();
 })();
+
+// Kopierar eller skriver ut tabellen med plats för tre offerter.
+(() => {
+  const table = document.getElementById("offerttabell");
+  const copy = document.getElementById("kopieraTabell");
+  const print = document.getElementById("skrivTabell");
+  const status = copy.closest(".kopiera").querySelector('[role="status"]');
+  const rows = [...table.rows].map(row => [...row.cells].map(cell => cell.textContent.trim()));
+  const say = text => { status.textContent = ""; setTimeout(() => { status.textContent = text; status.scrollIntoView({block: "nearest"}); }, 50); };
+
+  copy.addEventListener("click", async () => {
+    const plain = rows.map(row => row.join("\t")).join("\n");
+    const html = '<table border="1">' + rows.map((row, i) => "<tr>" + row.map((text, j) => i ? `<td>${text}</td>` : `<th${j > 1 ? ' width="18%"' : ''}>${text}</th>`).join("") + "</tr>").join("") + "</table>";
+    try {
+      if (window.ClipboardItem && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({
+        "text/plain": new Blob([plain], {type: "text/plain"}), "text/html": new Blob([html], {type: "text/html"})})]);
+      else await navigator.clipboard.writeText(plain);
+      say("Kopierat. Klistra in tabellen i Excel eller Word.");
+    } catch { say("Det gick inte att kopiera. Skriv ut tabellen i stället."); }
+  });
+  print.addEventListener("click", () => {
+    document.documentElement.classList.add("skriv-tabell");
+    window.print();
+  });
+  addEventListener("afterprint", () => document.documentElement.classList.remove("skriv-tabell"));
+  copy.hidden = print.hidden = false;
+})();

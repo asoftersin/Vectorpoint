@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vad kostar en AI-konsult 2027? Timpris och fast pris</title>
-  <meta name="description" content="En AI-konsult kostar oftast 1 200–2 500 kr i timmen. Se priser för kartläggning, pilot och drift i Sverige 2027, räkna på två offerter och hämta en mall.">
+  <meta name="description" content="En AI-konsult kostar oftast 1 200 till 2 500 kr i timmen. Se vad prototyp och drift kostar i Sverige 2027, jämför tre offerter och hämta en mall.">
   <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Vad kostar en AI-konsult 2027? Timpris och fast pris">
-  <meta property="og:description" content="En AI-konsult kostar oftast 1 200–2 500 kr i timmen. Se priser för kartläggning, pilot och drift i Sverige 2027, räkna på två offerter och hämta en mall.">
+  <meta property="og:description" content="En AI-konsult kostar oftast 1 200 till 2 500 kr i timmen. Se vad prototyp och drift kostar i Sverige 2027, jämför tre offerter och hämta en mall.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/valja-ai-konsult/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <meta property="og:locale" content="sv_SE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vad kostar en AI-konsult 2027? Timpris och fast pris">
+  <meta name="twitter:description" content="En AI-konsult kostar oftast 1 200 till 2 500 kr i timmen. Se vad prototyp och drift kostar i Sverige 2027, jämför tre offerter och hämta en mall.">
+  <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
   <link rel="canonical" href="https://vectorpoint.se/valja-ai-konsult/">
   <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -41,7 +46,7 @@
       "url": "https://vectorpoint.se/valja-ai-konsult/",
       "inLanguage": "sv",
       "headline": "Vad kostar en AI-konsult och hur väljer ni rätt?",
-      "description": "En AI-konsult kostar oftast 1 200–2 500 kr i timmen. Se priser för kartläggning, pilot och drift i Sverige 2027, räkna på två offerter och hämta en mall.",
+      "description": "En AI-konsult kostar oftast 1 200 till 2 500 kr i timmen. Se vad prototyp och drift kostar i Sverige 2027, jämför tre offerter och hämta en mall.",
       "datePublished": "2026-12-14",
       "dateModified": "2027-01-02",
       "image": "https://vectorpoint.se/assets/og-image.png",
@@ -56,6 +61,33 @@
         "@id": "https://vectorpoint.se/#organization",
         "name": "Vector Point AB",
         "url": "https://vectorpoint.se/"
+      },
+      "mentions": {
+        "@id": "https://vectorpoint.se/ai-prototyp/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vectorpoint.se/ai-prototyp/#service",
+      "url": "https://vectorpoint.se/ai-prototyp/",
+      "name": "AI-prototyp till fast pris",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://vectorpoint.se/#organization",
+        "name": "Vector Point AB",
+        "url": "https://vectorpoint.se/"
+      },
+      "areaServed": "Sverige",
+      "offers": {
+        "@type": "Offer",
+        "description": "Gäller en avgränsad uppgift med körbar lösning, tester och dokumentation.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 49000,
+          "priceCurrency": "SEK",
+          "valueAddedTaxIncluded": false
+        },
+        "url": "https://vectorpoint.se/valja-ai-konsult/#pris"
       }
     },
     {
@@ -97,6 +129,22 @@
         },
         {
           "@type": "Question",
+          "name": "Hur lång tid tar ett första uppdrag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Räkna med två till åtta veckor för en prototyp, enligt fem svenska leverantörer. En kartläggning tar från en halv dag till tre veckor. Hos Vector Point sätter vi tidplanen när uppgiften är avgränsad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Är det en risk att anlita en liten AI-konsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, arbetet kan stanna om den som bygger blir sjuk eller slutar. Be därför att få koden, testerna och dokumentationen i er egen miljö, och låt en annan utvecklare starta lösningen innan ni godkänner leveransen. Hos Vector Point äger ni alla tre."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Har ett litet företag råd med en AI-konsult?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -116,6 +164,26 @@
   <style>
     #offertkalkyl input:placeholder-shown:not(:user-invalid) { border-color: #878a90; }
     #offertkalkyl output { overflow-wrap: anywhere; }
+    #offerttabell th:nth-child(n+3) { width: 15%; }
+    #offerttabell td:first-child { font-weight: 600; }
+    #offerttabell td:nth-child(n+3) { border-left: 1px solid var(--line); }
+    .kopiera__val { display: flex; flex-wrap: wrap; gap: 10px; }
+    #kopieraTabell { border: 0; }
+    @media screen and (max-width: 720px) {
+      .tabell--kort td { grid-template-columns: 5.5em minmax(0, 1fr); }
+      #offerttabell td:nth-child(2) { display: block; }
+      #offerttabell td:nth-child(2)::before { content: none; }
+      #offerttabell td:nth-child(n+3) { display: none; }
+    }
+    @media print {
+      .skriv-tabell :is(.topbar, .foot, .bokarad, .kopiera, main > :not(#jamfor), #jamfor > :not(.tabell)) { display: none !important; }
+      .skriv-tabell #offerttabell { font-size: 9.5pt; line-height: 1.35; }
+      .skriv-tabell #offerttabell td { height: 11mm; padding-block: 5px; }
+      .skriv-tabell #offerttabell caption::after { content: " · vectorpoint.se/valja-ai-konsult"; }
+      .skriv-tabell .wrap { max-width: none; padding: 0; }
+      .skriv-tabell #jamfor { page: liggande; margin: 0; }
+      @page liggande { size: A4 landscape; margin: 12mm; }
+    }
     #offertkalkyl .inputs { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
   </style>
   <script defer src="/vagvisare.js"></script>
@@ -136,61 +204,93 @@
     </header>
 
     <main>
-      <p class="eyebrow">Inköpsguide för företag</p>
-      <h1>Vad kostar en <span style="white-space:nowrap">AI-konsult</span> och hur väljer ni rätt?</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
-      <p class="lead">En AI-konsult i Sverige kostar oftast mellan 1&nbsp;200 och 2&nbsp;500 kronor i timmen. En kartläggning kostar från 4&nbsp;995 kronor och ett litet tekniskt prov omkring 30&nbsp;000 kronor, enligt priser som svenska AI-konsulter visar på sina sidor. Hos Vector Point får ni ett fast pris innan utvecklingen börjar, och ni äger koden.</p>
-
-      <p style="margin-bottom:20px"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer" data-goatcounter-click="valja-ai-konsult-topp">Boka 15 min om er uppgift</a></p>
-      <p class="byline" style="margin-bottom:44px"><a href="#pris">Timpris och uppdrag</a> · <a href="#prisjamforelse">Räkna på två offerter</a> · <a href="#fragor">Fem frågor till konsulten</a> · <a href="#offert">Hämta offertmallen</a> · <a href="#vanliga">Vanliga frågor</a></p>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Priser och offertjämförelse</p>
+          <h1>Vad kostar en <span class="belopp">AI-konsult</span> och hur väljer ni rätt?</h1>
+          <p class="lead">En AI-konsult i Sverige kostar oftast 1&nbsp;200 till 2&nbsp;500 kronor i timmen och en prototyp ofta 50&nbsp;000 till 300&nbsp;000 kronor. Välj en konsult där ni träffar den som bygger, får fast pris på första steget och äger koden. Så arbetar Vector Point AB i hela Sverige.</p>
+          <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time>, uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
+        </div>
+        <aside class="erbjudande" aria-label="Pris och bokning">
+          <div class="erbjudande__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="56" height="56"><p><strong>Johan Studt</strong>pratar med er och bygger</p></div>
+          <p class="erbjudande__pris"><b>Från 49&nbsp;000&nbsp;kr</b>exkl. moms för en första prototyp. Fast pris före start, och ni äger koden.</p>
+          <a class="btn" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer" data-goatcounter-click="valja-ai-konsult-topp">Boka 15 min med Johan</a>
+        </aside>
+      </div>
+      <p class="byline" style="margin-bottom:44px"><a href="#pris">Timpris och uppdrag</a> · <a href="#jamfor">Jämför tre offerter</a> · <a href="#prisjamforelse">Räkna på två offerter</a> · <a href="#medelstort">Medelstora företag</a> · <a href="#fragor">Fem frågor till konsulten</a> · <a href="#offert">Offertmall</a> · <a href="#vanliga">Vanliga frågor</a></p>
 
       <section id="pris">
         <h2>Vad kostar det att anlita en AI-konsult?</h2>
-        <p>Räkna med 1&nbsp;200 till 2&nbsp;500 kronor i timmen. Det är medianen av åtta svenska leverantörers egna bedömningar av marknaden, lästa den 1 och 2 januari 2027. Det är ingen statistik, och alla skriver inte om momsen ingår.</p>
+        <p>Räkna med 1&nbsp;200 till 2&nbsp;500 kronor i timmen. Det är medianen av åtta svenska leverantörers egna bedömningar av marknaden, kontrollerade den 2 januari 2027. Det är ingen statistik, och alla skriver inte om momsen ingår.</p>
         <p>En arbetsvecka på 40 timmar kostar då 48&nbsp;000 till 100&nbsp;000 kronor. En månad på 160 timmar kostar 192&nbsp;000 till 400&nbsp;000 kronor.</p>
-        <div class="tabell"><table>
+        <div class="tabell tabell--kort"><table>
           <caption>Vad en AI-konsult kostar per timme och dag, januari 2027</caption>
-          <thead><tr><th scope="col">Vem ni anlitar</th><th scope="col">Lägsta till högsta pris</th><th scope="col">Underlag</th></tr></thead>
+          <thead><tr><th scope="col">Vem ni anlitar</th><th scope="col">Pris</th><th scope="col">Underlag</th></tr></thead>
           <tbody>
-            <tr><td>AI-konsult i allmänhet, frilans eller mindre byrå</td><td>1&nbsp;000–2&nbsp;500&nbsp;kr i timmen</td><td>7&nbsp;bedömningar</td></tr>
-            <tr><td>Medelstort konsulthus</td><td>1&nbsp;800–2&nbsp;800&nbsp;kr i timmen</td><td>1&nbsp;bedömning</td></tr>
-            <tr><td>Stort konsultbolag</td><td>1&nbsp;000–4&nbsp;500&nbsp;kr i timmen</td><td>3&nbsp;bedömningar</td></tr>
-            <tr><td>Dagspris, oavsett storlek</td><td>8&nbsp;000–30&nbsp;000&nbsp;kr per dag</td><td>2&nbsp;bedömningar</td></tr>
+            <tr><td>AI-konsult i allmänhet, frilans eller mindre byrå</td><td data-rubrik="Pris">800–2&nbsp;500&nbsp;kr i timmen</td><td data-rubrik="Underlag">7&nbsp;bedömningar</td></tr>
+            <tr><td>Medelstort eller etablerat konsulthus</td><td data-rubrik="Pris">1&nbsp;700–2&nbsp;800&nbsp;kr i timmen</td><td data-rubrik="Underlag">2&nbsp;bedömningar</td></tr>
+            <tr><td>Stort konsultbolag</td><td data-rubrik="Pris">1&nbsp;000–4&nbsp;500&nbsp;kr i timmen</td><td data-rubrik="Underlag">4&nbsp;bedömningar</td></tr>
+            <tr><td>Dagspris, oavsett storlek</td><td data-rubrik="Pris">8&nbsp;000–30&nbsp;000&nbsp;kr per dag</td><td data-rubrik="Underlag">2&nbsp;bedömningar</td></tr>
           </tbody>
         </table></div>
-        <h3 style="margin:28px 0 8px">Vad kostar ett helt uppdrag?</h3>
-        <p>Här är priser från fjorton svenska AI-konsulter som visar dem på nätet. Beloppen kontrollerades den 1 och 2 januari 2027.</p>
-        <div class="tabell"><table>
-          <caption>Priser som svenska AI-konsulter själva anger, januari 2027</caption>
+        <h3 style="margin:28px 0 8px">Vad tar svenska AI-konsulter betalt?</h3>
+        <p>Här är priser från fjorton svenska AI-konsulter som visar dem på nätet. Vi kontrollerade beloppen den 2 januari 2027.</p>
+        <div class="tabell tabell--kort"><table>
+          <caption>Priser som svenska AI-konsulter själva anger, lägsta till högsta, januari 2027</caption>
           <thead><tr><th scope="col">Typ av hjälp</th><th scope="col">Pris</th><th scope="col">Vad ni får</th><th scope="col">Underlag</th></tr></thead>
           <tbody>
-            <tr><td>Kartläggning</td><td>4&nbsp;995–80&nbsp;000&nbsp;kr</td><td>En genomgång av var AI gör nytta hos er</td><td>5&nbsp;konsulter</td></tr>
-            <tr><td>Tekniskt prov, prototyp eller pilot</td><td>30&nbsp;000–150&nbsp;000&nbsp;kr</td><td>En första version som går att testa</td><td>4&nbsp;konsulter</td></tr>
-            <tr><td>Färdig lösning</td><td>15&nbsp;000&nbsp;kr plus månadsavgift till över 500&nbsp;000&nbsp;kr</td><td>Ett system i daglig drift</td><td>5&nbsp;konsulter</td></tr>
-            <tr><td>Drift eller stöd</td><td>Börjar på 2&nbsp;995–5&nbsp;000&nbsp;kr per månad</td><td>Någon som håller lösningen igång</td><td>3&nbsp;konsulter</td></tr>
-            <tr><td>Abonnemang</td><td>13&nbsp;000–24&nbsp;000&nbsp;kr per vecka eller 29&nbsp;000&nbsp;kr per månad</td><td>En AI-konsult på löpande avtal</td><td>2&nbsp;konsulter</td></tr>
-            <tr><td>Timpris</td><td>700&nbsp;kr till 500&nbsp;euro</td><td>Konsulttid, leverans eller rådgivning</td><td>5&nbsp;konsulter</td></tr>
+            <tr><td>Kartläggning</td><td data-rubrik="Pris">4&nbsp;995–80&nbsp;000&nbsp;kr</td><td data-rubrik="Vad ni får">En genomgång av var AI gör nytta hos er</td><td data-rubrik="Underlag">6&nbsp;konsulter</td></tr>
+            <tr><td>Tekniskt prov, prototyp eller pilot</td><td data-rubrik="Pris">30&nbsp;000–150&nbsp;000&nbsp;kr</td><td data-rubrik="Vad ni får">En första version som går att testa</td><td data-rubrik="Underlag">4&nbsp;konsulter</td></tr>
+            <tr><td>Färdig lösning</td><td data-rubrik="Pris">15&nbsp;000&nbsp;kr plus månadsavgift till över 500&nbsp;000&nbsp;kr</td><td data-rubrik="Vad ni får">Ett system i daglig drift</td><td data-rubrik="Underlag">5&nbsp;konsulter</td></tr>
+            <tr><td>Drift eller stöd</td><td data-rubrik="Pris">Börjar på <span class="belopp">2&nbsp;995–5&nbsp;000&nbsp;kr</span> per månad</td><td data-rubrik="Vad ni får">Någon som håller lösningen igång</td><td data-rubrik="Underlag">3&nbsp;konsulter</td></tr>
+            <tr><td>Abonnemang</td><td data-rubrik="Pris">8&nbsp;000–120&nbsp;000&nbsp;kr per månad</td><td data-rubrik="Vad ni får">Allt från ett möte i månaden till flera dagar i veckan</td><td data-rubrik="Underlag">5&nbsp;konsulter</td></tr>
+            <tr><td>Timpris</td><td data-rubrik="Pris">700&nbsp;kr till 500&nbsp;euro, omkring 5&nbsp;600&nbsp;kr</td><td data-rubrik="Vad ni får">Konsulttid för bygge eller rådgivning</td><td data-rubrik="Underlag">5&nbsp;konsulter</td></tr>
           </tbody>
         </table></div>
-        <p>Några priser anges utan uppgift om moms, och uppdragen är olika stora. Beloppen är konsulternas egna. Det högsta de anger för en prototyp är 150&nbsp;000 kronor, men två av de fyra skriver bara ett lägsta pris. Bedömningar av marknaden når högre. Se <a href="/ai-prototyp/#pris">vad en AI-prototyp kostar</a> och vad som gör den billigare.</p>
+        <p>Uppdragen är olika stora och några priser saknar uppgift om moms. Två av de fyra som säljer prototyper anger bara vad ett bygge kostar som lägst. Räknar man även in bedömningar av marknaden kostar en prototyp ofta 50&nbsp;000 till 300&nbsp;000 kronor. Se <a href="/ai-prototyp/#pris">vad en AI-prototyp kostar</a> och vad som gör den billigare.</p>
+        <h3 style="margin:28px 0 8px">Varför skiljer sig priserna så mycket?</h3>
+        <p>Antalet system, behörigheter och krav på tester påverkar priset. En agent som skriver utkast från ett dokumentbibliotek är ett mindre uppdrag än en som dessutom ska hämta orderstatus i realtid och skriva tillbaka i ett ärendesystem. Se <a href="/vad-kostar-ai-agent/">vad en AI-agent för kundtjänst kostar</a> att bygga och driva.</p>
         <h3 style="margin:28px 0 8px">Så tar Vector Point betalt</h3>
         <ul class="checklist">
-          <li><h3><a href="/ai-prototyp/">AI-prototyp</a></h3><p>Från 49&nbsp;000 kronor exkl. moms. Priset bestäms innan utvecklingen börjar och gäller den omfattning vi har kommit överens om. Ni äger koden, testerna och dokumentationen, även om ni slutar efter prototypen.</p></li>
-          <li><h3><a href="/ai-workshop/#pris">AI-utbildning på en halvdag</a></h3><p>16&nbsp;500 kronor exkl. moms för upp till 12 personer. Förmöte, guide och uppföljning ingår.</p></li>
+          <li><h3><a href="/ai-prototyp/">AI-prototyp</a></h3><p>Från 49&nbsp;000 kronor exkl. moms för en avgränsad uppgift. Ni får en lösning som går att köra, med tester och dokumentation. Priset gäller den omfattning vi har kommit överens om före start.</p></li>
+          <li><h3><a href="/ai-workshop/#pris">AI-utbildning på en halvdag</a></h3><p>16&nbsp;500 kronor exkl. moms för en digital halvdag med upp till 12 personer. Förmöte, guide och uppföljning ingår.</p></li>
         </ul>
-        <h3 style="margin:28px 0 8px">Så jämför ni timpris och fast pris</h3>
-        <p>För att jämföra ett timpris med ett fast pris behöver ni samma omfattning. Be om en uppskattning av antalet timmar och vad som händer om uppskattningen överskrids. Håll isär priset för prototypen, arbetet inför drift och löpande kostnader.</p>
-        <p>En agent som skriver utkast från ett dokumentbibliotek är ett mindre uppdrag än en som dessutom ska hämta orderstatus i realtid och skriva tillbaka i ett ärendesystem. Antalet system, behörigheter och krav på tester påverkar priset. Se <a href="/vad-kostar-ai-agent/">vad en AI-agent för kundtjänst kostar</a> att bygga och driva.</p>
-        <div class="answer-box">
-          <strong>Jämför första året</strong>
-          <p>Lägg ihop prototyp, införande och tolv månaders beräknad drift. Räkna med licenser, modellanrop, underhåll och er egen granskningstid. Använd samma antal ärenden i varje offert och be om kostnaden även vid dubbla volymen.</p>
+        <p style="margin-top:20px"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer" data-goatcounter-click="valja-ai-konsult-pris">Boka 15 min om ert pris</a></p>
+      </section>
+
+      <section id="jamfor">
+        <h2>Hur jämför vi tre offerter från AI-konsulter?</h2>
+        <p>Kontrollera först att alla tre gäller samma uppgift. Leta sedan upp svaren nedan i varje offert. Ett svar som saknas kan bli en kostnad som kommer senare, så fråga innan ni väljer.</p>
+        <p>Kopiera tabellen till Excel eller Word, eller skriv ut den. Då får ni en tom kolumn för varje offert.</p>
+        <div class="tabell tabell--kort"><table id="offerttabell">
+          <caption>Jämför offerter från AI-konsulter</caption>
+          <thead><tr><th scope="col">Jämför</th><th scope="col">Det här ska offerten svara på</th><th scope="col">Offert A</th><th scope="col">Offert B</th><th scope="col">Offert C</th></tr></thead>
+          <tbody>
+            <tr><td>Uppgift</td><td>Vad ska lösningen klara, och vilka system kopplas in?</td><td></td><td></td><td></td></tr>
+            <tr><td>Vem som bygger</td><td>Vem gör jobbet, får ni träffa personen före start, och vem tar över vid sjukdom?</td><td></td><td></td><td></td></tr>
+            <tr><td>Pris för första steget</td><td>Är det fast pris, timpris med tak eller timpris utan tak? Ingår moms och resor?</td><td></td><td></td><td></td></tr>
+            <tr><td>Införande</td><td>Vad kostar det att gå från första versionen till daglig drift?</td><td></td><td></td><td></td></tr>
+            <tr><td>Ändringar</td><td>Vad kostar extra, och vem godkänner det?</td><td></td><td></td><td></td></tr>
+            <tr><td>Tid</td><td>När kan ni börja testa, och hur många timmar behöver ni själva lägga?</td><td></td><td></td><td></td></tr>
+            <tr><td>Godkännande</td><td>Vilka testfall ska lösningen klara, och vad händer om den inte gör det?</td><td></td><td></td><td></td></tr>
+            <tr><td>Drift per månad</td><td>Vad kostar drift, support och rättning av fel?</td><td></td><td></td><td></td></tr>
+            <tr><td>Licenser och modellanrop</td><td>Vad kostar de med er volym, och med dubbelt så många ärenden?</td><td></td><td></td><td></td></tr>
+            <tr><td>Era data</td><td>Vilka tjänster tar emot dem, och var lagras de?</td><td></td><td></td><td></td></tr>
+            <tr><td>Ägande</td><td>Får ni kod, tester och dokumentation, så att någon annan kan ta över?</td><td></td><td></td><td></td></tr>
+            <tr><td>Avslut</td><td>Hur lång är uppsägningstiden, och vad slutar fungera då?</td><td></td><td></td><td></td></tr>
+            <tr><td>Kostnad första året</td><td>Första steget, införandet och tolv månaders drift och licenser, exkl. moms.</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table></div>
+        <div class="kopiera">
+          <div class="kopiera__val"><button type="button" class="btn" id="kopieraTabell" data-goatcounter-click="konsult-offertjamforelse-kopiera" hidden>Kopiera tabellen</button> <button type="button" class="btn btn--ghost" id="skrivTabell" data-goatcounter-click="konsult-offertjamforelse-skriv-ut" hidden>Skriv ut tabellen</button></div>
+          <p role="status"></p>
         </div>
       </section>
 
       <section id="prisjamforelse">
         <h2>När blir fast pris billigare än timpris?</h2>
-        <p>Dela det fasta priset med timpriset om övriga kostnader är lika. Om ett uppdrag tar fler timmar än så blir fast pris billigare. Be om samma krav på tester, kodöverlämning och support i båda offerterna.</p>
-        <p>En skillnad i drift på 500 kr i månaden motsvarar 6&nbsp;000 kr på ett år. Om en offert är 5&nbsp;000 kr billigare vid start men har den högre driftkostnaden blir den 1&nbsp;000 kr dyrare första året. Beloppen är ett räkneexempel.</p>
+        <p>Dela det fasta priset med timpriset. Tar uppdraget fler timmar än så blir fast pris billigare, om övriga kostnader är lika. Ett fast pris på 60&nbsp;000 kronor motsvarar till exempel 40 timmar för 1&nbsp;500 kronor. Be den som tar timpris att uppskatta antalet timmar och berätta vad som händer om de inte räcker.</p>
+        <p>Räkna också med driften. En skillnad på 500&nbsp;kr i månaden motsvarar 6&nbsp;000&nbsp;kr på ett år. Om en offert är 5&nbsp;000&nbsp;kr billigare vid start men har den högre driftkostnaden blir den 1&nbsp;000&nbsp;kr dyrare första året. Alla belopp här är räkneexempel.</p>
         <div class="lab estimates" id="offertkalkyl" hidden>
           <h3>Räkna med era egna offerter</h3>
           <p class="context">Ange hela kronor exkl. moms för samma leverans, inklusive införande. Ta med alla löpande kostnader i månadsbeloppet. Kalkylen räknar med tolv månaders drift. Skriv 0 för kostnader som inte tillkommer.</p>
@@ -214,6 +314,20 @@
           <p role="status"></p>
           <button type="button" class="btn btn--ghost">Rensa kalkylen</button>
         </div>
+      </section>
+
+      <section id="medelstort">
+        <h2>Vilken <span class="belopp">AI-konsult</span> passar ett medelstort företag?</h2>
+        <p>Välj en mindre konsult, till exempel Vector Point AB, när ni vill börja med en avgränsad uppgift och prata direkt med den som bygger. Ett större konsulthus passar när många konsulter ska arbeta samtidigt. Det är vår egen bedömning, och vi är själva en mindre konsult.</p>
+        <p>Många medelstora företag har redan börjat. Bland företag med 50 till 249 anställda använde 65&nbsp;procent AI under 2026, enligt <a href="https://www.scb.se/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/it-anvandning-i-foretag/pong/statistiknyhet/it-anvandning-i-foretag-2026/">SCB</a>.</p>
+        <dl class="cases">
+          <div><dt>Frilans eller mindre byrå</dt><dd>Ni pratar med den som bygger och kan börja i liten skala. Fråga vem som tar över om personen blir sjuk eller slutar.</dd></div>
+          <div><dt>Medelstort konsulthus</dt><dd>Passar när flera personer behöver arbeta heltid i projektet samtidigt. Fråga vilka personer ni får och hur länge de stannar.</dd></div>
+          <div><dt>Stort konsultbolag</dt><dd>Passar när flera verksamheter eller länder ska införa AI på samma gång. Fråga hur stor del av priset som går till samordning.</dd></div>
+        </dl>
+        <h3 style="margin:28px 0 8px">När passar Vector Point AB?</h3>
+        <p>När ni vill bygga och testa en första lösning i era befintliga system. Ni arbetar direkt med Johan Studt, som har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring. Bolaget har säte i Kungsbacka och tar uppdrag <a href="/ai-konsult-goteborg/">på plats i Göteborg och Västsverige</a> samt på distans i hela Sverige.</p>
+        <p>För <a href="/ai-prototyp/">den första prototypen</a> bestämmer vi omfattning, fast pris och mätetal tillsammans före start. Efter testet beslutar ni om ni vill gå vidare. <a href="/ai-prototyp/#offert">Hämta offertmallen för en körbar AI-prototyp</a>.</p>
       </section>
 
       <section class="vp vp-steps" aria-label="Från behov till offert">
@@ -258,54 +372,50 @@
       </section>
 
       <section id="behov">
-        <h2>Vilken typ av AI-hjälp behöver ni?</h2>
+        <h2>Vilken typ av <span class="belopp">AI-hjälp</span> behöver ni?</h2>
         <dl class="cases">
           <div><dt>”Vi vet inte var vi ska börja.”</dt><dd>Välj ett team och följ en uppgift från start till slut. <a href="/ledning/#valj">Jämför tre möjliga AI-projekt</a> utifrån tidsåtgång, risk och tillgång till testdata.</dd></div>
-          <div><dt>”Vi har redan verktygen.”</dt><dd>Då behöver fler öva på sina egna arbetsuppgifter. Det gör de på <a href="/ai-utbildning/">vår digitala halvdag</a>, som kostar 16&nbsp;500 kronor exkl. moms för upp till 12 personer.</dd></div>
+          <div><dt>”Vi har redan verktygen.”</dt><dd>Då behöver fler öva på sina egna arbetsuppgifter. Det gör de på <a href="/ai-utbildning/">vår digitala halvdag</a>, där upp till 12 personer kan vara med.</dd></div>
           <div><dt>”Vi hittar inte svaren i SharePoint.”</dt><dd>Vi bygger intern sökning som visar källan och följer varje användares läsrätt. Se <a href="/saker-ai/#rag-test">de fyra testerna</a> som lösningen bör klara innan ni rullar ut den.</dd></div>
           <div><dt>”Supporten växlar mellan tre system.”</dt><dd>Vi kopplar ihop systemen, testar vad som händer när ett av dem ligger nere och lämnar över koden till er. Se <a href="/ai-agenter/">ett exempel på en supportagent</a>.</dd></div>
         </dl>
       </section>
 
       <section id="fragor">
-        <h2>Fem frågor att ställa till en AI-konsult</h2>
-        <p>Ställ samma frågor till alla ni jämför. Här är också våra egna svar.</p>
+        <h2>Hur väljer vi <span class="belopp">AI-konsult</span>? Ställ fem frågor</h2>
+        <p>Välj den som kan visa vem som bygger, vad som ingår i priset och hur ni tar över lösningen. Ställ samma frågor till alla ni jämför. Här är också våra egna svar.</p>
         <ol class="steps">
           <li><h3>Vem bygger lösningen?</h3><p>Be att få träffa utvecklaren och se ett relevant arbetsprov. Be personen visa vad som händer om ett system slutar svara mitt i ett ärende.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> Johan Studt, som ni också pratar med i första samtalet.</p></li>
           <li><h3>Vad ingår i första leveransen?</h3><p>Be om en lista över datakällor, användargrupper och funktioner. Be också om ett exempel på en ändring som skulle kosta extra.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> En prototyp som ni kan köra, med tester och dokumentation. Omfattning och fast pris bestäms före start.</p></li>
           <li><h3>Vilka uppgifter lämnar våra system?</h3><p>Be konsulten rita upp vägen från användarens fråga till svar och loggar. Markera vilka externa tjänster som tar emot data och vem som godkänner åtkomst. Avtala också om <a href="/ai-forordningen/#roller">rollerna enligt AI-förordningen</a>.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> Vi bygger helst i er egen Microsoft 365- eller Azure-miljö. Före start kommer vi överens om vilka uppgifter och tjänster som får användas.</p></li>
           <li><h3>Hur avgör vi om lösningen duger?</h3><p>Välj exempel där rätt svar är känt och exempel där underlaget saknas. Bestäm vilka fel som stoppar en lansering. Jämför med dagens arbetssätt.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> Vi skriver ner testfall och mätetal tillsammans med er innan vi bygger.</p></li>
-          <li><h3>Vem kan ändra lösningen efteråt?</h3><p>Be om villkor för kod, tester, dokumentation och åtkomst till driftmiljön. Fråga vad som krävs för att en annan utvecklare ska kunna ta över.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> Ni själva eller vem ni vill. Ni äger koden, testerna och dokumentationen, även om ni slutar efter piloten.</p></li>
+          <li><h3>Vem kan ändra lösningen efteråt?</h3><p>Be om villkor för kod, tester, dokumentation och åtkomst till driftmiljön. Fråga vad som krävs för att en annan utvecklare ska kunna ta över.</p><p style="margin-top:8px"><strong>Vårt svar:</strong> Ni själva eller vem ni vill. Ni äger koden, testerna och dokumentationen, även om ni slutar efter prototypen.</p></li>
         </ol>
       </section>
 
       <section id="offert">
         <h2>Mall för en offertförfrågan</h2>
         <p>”Vi vill korta tiden för att hantera leveransfrågor. Första versionen ska läsa orderstatus och skriva utkast. En handläggare skickar alla svar. Visa hur ni testar saknade ordernummer, driftavbrott och dubbla ärenden. Ange separat pris för prototyp, införande och löpande drift.”</p>
-        <p>Skicka samma text till alla ni frågar, så går svaren att jämföra. Vill ni ha svar från Vector Point mejlar ni den till <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a>.</p>
+        <p>Skicka samma text till alla ni frågar och lägg in svaren i <a href="#jamfor">tabellen för tre offerter</a>. Vill ni ha svar från Vector Point mejlar ni den till <a href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a>.</p>
         <p><a href="/valja-ai-konsult/offertforfragan.txt" download data-goatcounter-click="konsult-offertmall">Ladda ner en ifyllbar mall för offertförfrågan (TXT)</a></p>
       </section>
 
       <section id="vanliga">
-        <h2>Vanliga frågor om priset</h2>
+        <h2>Vanliga frågor om AI-konsulter</h2>
         <div class="faq">
           <details><summary>Vad gör en AI-konsult?</summary><p>En AI-konsult hittar arbetsuppgifter där AI kan spara tid, bygger lösningen i företagets system och testar att den fungerar. Några arbetar bara med rådgivning eller utbildning. Fråga därför vem som bygger.</p></details>
-          <details><summary>Vad kostar en AI-konsult per dag?</summary><p>Mellan 8 000 och 30 000 kronor per dag enligt två svenska leverantörer. Priset beror på konsultens erfarenhet och vad som ska göras.</p></details>
+          <details><summary>Vad kostar en AI-konsult per dag?</summary><p>Mellan 8&nbsp;000 och 30&nbsp;000 kronor per dag enligt två svenska leverantörer. Priset beror på konsultens erfarenhet och vad som ska göras.</p></details>
           <details><summary>Är timpris eller fast pris bäst?</summary><p>Fast pris passar när ni kan beskriva uppgiften och hur resultatet ska bedömas. Timpris passar när omfattningen är oklar. Be annars om ett fast pris för ett första avgränsat steg.</p></details>
           <details><summary>Vad tillkommer utöver konsultens pris?</summary><p>Räkna med licenser, modellanrop, drift och er egen tid för att granska svaren. Fråga också om moms och resor ingår.</p></details>
-          <details><summary>Har ett litet företag råd med en AI-konsult?</summary><p>Det beror på hur mycket tid uppgiften tar i dag. Välj en uppgift som återkommer varje vecka och räkna på den först. Vill ni börja med personalen kostar Vector Points digitala halvdag 16 500 kronor exkl. moms för upp till 12 personer.</p></details>
+          <details><summary>Hur lång tid tar ett första uppdrag?</summary><p>Räkna med två till åtta veckor för en prototyp, enligt <a href="/ai-prototyp/#pris">fem svenska leverantörer</a>. En kartläggning tar från en halv dag till tre veckor. Hos Vector Point sätter vi tidplanen när uppgiften är avgränsad.</p></details>
+          <details><summary>Är det en risk att anlita en liten AI-konsult?</summary><p>Ja, arbetet kan stanna om den som bygger blir sjuk eller slutar. Be därför att få koden, testerna och dokumentationen i er egen miljö, och <a href="/ai-prototyp/#overlamning">låt en annan utvecklare starta lösningen</a> innan ni godkänner leveransen. Hos Vector Point äger ni alla tre.</p></details>
+          <details><summary>Har ett litet företag råd med en AI-konsult?</summary><p>Det beror på hur mycket tid uppgiften tar i dag. Välj en uppgift som återkommer varje vecka och räkna på den först. Vill ni börja med personalen kostar Vector Points digitala halvdag 16&nbsp;500 kronor exkl. moms för upp till 12 personer.</p></details>
         </div>
-      </section>
-
-      <section>
-        <h2>När passar Vector Point AB?</h2>
-        <p>Vector Point AB passar när ni behöver bygga och testa en lösning i era befintliga system. Ni arbetar direkt med <a href="/#about">Johan Studt</a>, som har över tolv års erfarenhet av mjukvaruutveckling och kvalitetssäkring. Bolaget har säte i Kungsbacka och tar uppdrag <a href="/ai-konsult-goteborg/">på plats i Göteborg och Västsverige</a> samt på distans i hela Sverige.</p>
-        <p><a href="/ai-prototyp/#offert">Hämta offertmallen för en körbar AI-prototyp</a>. För <a href="/ai-prototyp/">den första prototypen</a> bestämmer vi omfattning, fast pris och mätetal tillsammans före start. Ni äger koden och dokumentationen och beslutar efter utvärderingen om ni vill gå vidare.</p>
       </section>
 
       <div class="cta-panel">
         <div>
-          <h2>Vill ni avgränsa ett första uppdrag?</h2>
+          <h2>Vill ni ha ett fast pris att jämföra med?</h2>
           <p>Ta med en återkommande arbetsuppgift och berätta vad som tar tid i dag. Ni pratar direkt med Johan Studt.</p>
         </div>
         <a class="btn" data-goatcounter-click="valja-ai-konsult-boka" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer">Boka 15 min</a>
@@ -314,10 +424,10 @@
 
     <footer class="foot">
       <span>Vector Point AB · Org.nr 559589-2000 · Säte i Kungsbacka</span>
-      <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="valja-ai-konsult-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
+      <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI</a> · <a href="/ledning/">Första AI-projektet</a> · <a href="/ai-konsult-goteborg/">AI-konsult i Göteborg</a> · <a href="/vad-kostar-ai-agent/">Vad kostar en AI-agent?</a> · <a href="/vad-kostar-ai/">Pris: Copilot, ChatGPT, Claude</a> · <a href="/guider/">AI-guider</a> · <a data-goatcounter-click="valja-ai-konsult-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
-  <div class="bokarad" hidden><span><strong>AI-konsult</strong><br>Berätta om er uppgift</span><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer" data-goatcounter-click="valja-ai-konsult-rad">Boka 15 min</a></div>
+  <div class="bokarad" hidden><span><strong>AI-konsult</strong><br>Prototyp från 49&nbsp;000&nbsp;kr</span><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-konsult" target="_blank" rel="noreferrer" data-goatcounter-click="valja-ai-konsult-rad">Boka 15 min</a></div>
   <script defer src="/bokarad.js"></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>

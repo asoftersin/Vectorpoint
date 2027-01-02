@@ -129,7 +129,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
 .kopiera { display: grid; justify-items: start; gap: 6px; margin-top: 16px; }
 .kopiera:has(.btn[hidden]) { display: none; }
 .kopiera [role=status] { min-height: 1.5em; font-size: .92rem; line-height: 1.5; color: var(--dim); }
-@media (max-width: 720px) { html:has(.bokarad:not([hidden])) { scroll-padding-bottom: 90px; } .byline a { display: inline-block; padding: 6px 0; } }
+@media (max-width: 720px) { html:has(.bokarad:not([hidden])) { scroll-padding-bottom: 120px; } .byline a { display: inline-block; padding: 6px 0; } }
 .kopiera .btn { font-family: inherit; cursor: pointer; }
 .kopiera .btn[hidden] { display: none; }
 
@@ -168,7 +168,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .navlinks .btn { position: absolute; top: 0; right: 0; min-height: 44px; }
 }
 /* Tabeller i mobilen. Skuggan visar att det finns mer i sidled, tabell--kort gör varje rad till ett kort. */
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .tabell th, .tabell td { padding: 10px 12px; }
   .tabell th { white-space: normal; vertical-align: bottom; }
   .tabell {
@@ -191,9 +191,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #357fdb; outline-off
   .tabell--kort td:first-child:has(> strong + br) { font-weight: 400; }
   .estimates .tabell--kort caption, .estimates .tabell--kort tr { padding-inline: 0; }
 }
+@media screen and (max-width: 359px) { .tabell--kort td { grid-template-columns: 6.5em minmax(0, 1fr); } }
+/* Utskrift på stående A4. Rubrikerna får radbrytas så att hela tabellen ryms. */
+@media print { .tabell table { font-size: .8rem; } .tabell th { white-space: normal; } .tabell th, .tabell td { padding: 7px 9px; min-width: 0; } }
 /* En lång tabell i en details delar ram med den, och i mobilen tar varje rad två rader i stället för ett kort. */
 details > .tabell:last-child { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .tabell--lista tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .tabell--lista td, .tabell--lista td:first-child { display: block; padding: 0; }
   .tabell--lista td::before { content: none; }
@@ -251,3 +254,4 @@ section > ol:not([class]) li + li { margin-top: 8px; }
 @media (max-width: 720px) { .foot a { display: inline-block; padding: 10px 0; font-size: .85rem; } .foot > span:last-child { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 0; } }
 .cta-panel p a { color: #fff; }
 .note + .cta-panel { margin-top: 28px; }
+details > .cases { margin: 0 20px 18px; border-top: 0; }

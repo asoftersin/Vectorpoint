@@ -262,6 +262,17 @@ const checks = [
       faq.length === 6 && faq.every(q => page.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
       offer.priceSpecification.minPrice === 49000 && page.includes("Från 49 000 kr");
   })()],
+  ["permission leak figures match the saved answers", (() => {
+    const folder = "saker-ai/lackagetest/", page = plainTable(pages.get("saker-ai/")), readme = readFileSync(folder + "README.md", "utf8");
+    const results = JSON.parse(execFileSync(process.execPath, [folder + "rakna.mjs", "--json"], {encoding: "utf8"}));
+    const names = {"gemma4:e4b": "Gemma 4 på en laptop", "claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6"};
+    const leaks = (model, way) => { const r = results.find(r => r.modell === model && r.lage === way); return `${r.innehall + r.existens} av ${r.prov}`; };
+    return results.length === 12 && results.every(r => r.bortfall === 0 && r.oavgjort === 0 && readme.includes(
+        `| ${r.modell} | ${{kort: "kort order", lang: "tydliga regler", filtrerat: "bortsorterat före"}[r.lage]} | ${r.innehall} | ${r.existens} | ${r.prov} |`)) &&
+      Object.entries(names).every(([model, name]) => page.includes(`<tr><td>${name}</td>` +
+        ["kort", "lang", "filtrerat"].map(way => `<td>${leaks(model, way)}</td>`).join("") + "</tr>")) &&
+      page.split(`något i ${leaks("gemma4:e4b", "lang")} svar`).length === 4;
+  })()],
   ["municipal policy figures match the saved answers", (() => {
     const folder = "kommuners-ai-policy/", page = plainTable(pages.get(folder)), readme = readFileSync(folder + "README.md", "utf8");
     const towns = JSON.parse(readFileSync(folder + "data/kommuner.json", "utf8"));
