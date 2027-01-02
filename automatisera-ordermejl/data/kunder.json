@@ -1,0 +1,10 @@
+[
+  {"kund":"K1001","namn":"Ekorrbackens Mekaniska","mejldoman":"ekorrbacken.example"},
+  {"kund":"K1002","namn":"Månskärets Båtvarv","mejldoman":"manskaret.example"},
+  {"kund":"K1003","namn":"Hjortronmossens Bygg","mejldoman":"hjortronmossen.example"},
+  {"kund":"K1004","namn":"Granvädrets Snickeri","mejldoman":"granvadret-snickeri.example"},
+  {"kund":"K1005","namn":"Granvädrets Städ","mejldoman":"granvadret-stad.example"},
+  {"kund":"K1006","namn":"Kopparugglans El","mejldoman":"kopparugglan.example"},
+  {"kund":"K1007","namn":"Sillerviks Fastigheter","mejldoman":"sillervik.example"},
+  {"kund":"K1008","namn":"Tussmyrens Verkstad","mejldoman":"tussmyren.example"}
+]
