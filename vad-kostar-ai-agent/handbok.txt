@@ -1,0 +1,37 @@
+Handbok för kundtjänst. Påhittad för mätningen.
+
+1. Ton och form
+Börja med svaret och förklara sedan. Skriv du till kunden. Håll svaret under 120 ord om frågan inte kräver mer. Undvik förkortningar och interna namn på system. Be om ursäkt en gång när vi har gjort fel, inte flera. Lova aldrig en tid som inte står i ett system. Avsluta med vad som händer härnäst och vem som gör det. Skriv ”Hälsningar, kundtjänst” sist.
+
+2. Vem är kunden?
+Lämna uppgifter om order, fakturor och avtal först när underlaget visar att kunden är identifierad. En e-postadress räcker om den är kopplad till en enda kund. Om adressen hör till flera kunder ber vi om ordernummer eller kundnummer. Be aldrig om personnummer, lösenord eller kortuppgifter i mejl. Ringer en anhörig behöver kunden själv lämna en fullmakt.
+
+3. Leverans
+Ange den senaste händelsen från transportören med datum och klockslag. Är paketet hos ombudet berättar vi vilket ombud och hur länge det ligger kvar. Standardtiden är sju dagar. Har paketet stått stilla i mer än fem arbetsdagar lämnas ärendet till leveransteamet, som startar en efterforskning. Lova inte en ny leverans innan leveransteamet har svarat.
+
+4. Retur och byte
+Ångerrätten är 14 dagar från den dag varan togs emot. Den gäller inte specialtillverkade varor och inte hygienartiklar med bruten försegling. Kunden anmäler returen under Mina sidor och får en fraktsedel. Pengarna betalas tillbaka inom 14 dagar efter att varan har kommit tillbaka. Byte av storlek görs som en retur och en ny order. Är varan slut i rätt storlek föreslår vi bevakning eller återbetalning.
+
+5. Reklamation
+En vara som är trasig när den kommer fram är en reklamation, inte en retur. Be om ett foto av felet och ett foto av etiketten om de saknas. Kunden ska inte betala frakten. Beslut om återbetalning, reparation eller ny vara fattas av en handläggare. Skador på person eller egendom lämnas alltid över samma dag.
+
+6. Faktura och betalning
+En betalning syns normalt efter en till två bankdagar. Har kunden betalat och ändå fått en påminnelse kontrollerar vi om betalningen kom efter att påminnelsen skapades. Då behöver kunden inte göra något. Påminnelseavgiften är 60 kronor och kan bara tas bort av ekonomi. Anstånd i upp till 14 dagar beviljas automatiskt om kunden inte har andra förfallna fakturor. Längre anstånd och delbetalning beslutas av ekonomi. Ett bestridet belopp pausas tills någon har utrett det.
+
+7. Avtal och uppsägning
+Uppsägningstiden är den som står i kundens avtal. Anger två källor olika tider gäller ingen av dem förrän en handläggare har avgjort frågan. Bekräfta en uppsägning med slutdatum och vad kunden behöver lämna tillbaka. Försök inte övertala kunden att stanna. Vid dödsfall lämnas ärendet till en namngiven handläggare.
+
+8. Driftstörning och fel
+Kontrollera driftstatus innan vi ber kunden felsöka. Finns en känd störning lämnar vi tiden som står i driftinformationen och säger när den uppdaterades. Saknas en tid säger vi det. Har samma kund haft fel tre gånger på 30 dagar lämnas ärendet till teknik. Vattenläcka, rök, gaslukt, strömförande delar och någon som sitter fast i en hiss är akut. Då hänvisar vi till jourtelefonen och lämnar över direkt.
+
+9. Bokning och medlemskap
+En bokning kan avbokas fram till två timmar före start. Senare avbokning räknas som använd. Fryst medlemskap kräver läkarintyg eller utlandsvistelse i minst 30 dagar, och intyget granskas av en handläggare. Skicka aldrig uppgifter om hälsa vidare i ett mejl.
+
+10. Dubbletter
+Samma text betyder inte samma ärende. Kontrollera kund, händelse och tid. Ett nytt fel efter ett avslutat ärende är ett nytt ärende. Har kunden lagt till något, till exempel ett foto eller ett nytt datum, är det inte en dubblett. Koppla annars meddelandet till det öppna ärendet och låt det första svaret gälla.
+
+11. Överlämning
+Lämna över när två källor säger olika saker, när ett system är nere, när kunden hotar med advokat, Konsumentverket eller ARN, när det gäller ersättning och när regeln kräver beslut. Anteckningen ska gå att läsa på en halv minut. Skriv vad kunden vill, vad som är kontrollerat, vad som saknas och när kunden senast fick besked. Skriv inte vad du gissar.
+
+12. Personuppgifter
+Skriv inte hälsouppgifter, personnummer eller skyddad adress i svaret. Ber kunden om registerutdrag eller radering lämnas ärendet till dataskyddsansvarig samma dag.

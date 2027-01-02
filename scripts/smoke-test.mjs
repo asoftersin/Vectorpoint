@@ -34,6 +34,9 @@ const requiredFiles = [
   "valja-ai-konsult/offertforfragan.txt",
   "vad-kostar-ai/index.html",
   "vad-kostar-ai/rakna.js",
+  "vad-kostar-ai-agent/index.html",
+  "vad-kostar-ai-agent/kalkyl.js",
+  "vad-kostar-ai-agent/README.md",
   "404.html",
 ];
 
@@ -428,6 +431,27 @@ const checks = [
       pages.get("ai-workshop/")?.includes("16&nbsp;500") && ["10&nbsp;000", "35&nbsp;000"].every(price => training.includes(price) && pages.get("ai-workshop/").includes(price)) &&
       ["ai-utbildning/", "ai-utbildning-kommun/"].every(path => pages.get(path).includes('href="/ai-workshop/"')) &&
       pages.get("ai-workshop/").includes('id="boka"');
+  })()],
+  ["AI agent costs match the saved measurement, the schema and the llms files", (() => {
+    const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/\s+/g, " ");
+    const html = pages.get("vad-kostar-ai-agent/"), agent = pages.get("ai-agenter/");
+    if (!html) return false;
+    const rows = [...html.matchAll(/<tr role="row">([^]*?)<\/tr>/g)].map(([, cells]) => clean(cells).trim());
+    const results = JSON.parse(execFileSync(process.execPath, ["vad-kostar-ai-agent/rakna.mjs", "--json"], {encoding: "utf8"}));
+    const ore = (value) => value.toFixed(1).replace(".", ",") + " öre";
+    const calculator = readFileSync("vad-kostar-ai-agent/kalkyl.js", "utf8");
+    return results.length === 3 && results.every(r => r.arenden === 60 &&
+        rows.includes(`${r.namn} ${ore(r.ore)} ${r.kr_per_1000} kr`) && clean(html).includes(`rätt beslut i ${r.ratt} av 60 ärenden`) &&
+        [llms, llmsFull].every(file => file.includes(ore(r.ore)))) &&
+      calculator.includes(`const model = ${results[1].kr_per_1000 / 1000};`) &&
+      [html, agent].every(page => {
+        const faq = [...page.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
+          .flatMap(([, json]) => JSON.parse(json)["@graph"] || []).find(n => n["@type"] === "FAQPage");
+        const plain = page.replaceAll("&nbsp;", " ");
+        return faq.mainEntity.length >= 5 && faq.mainEntity.every(q => plain.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)) &&
+          plain.includes("Från 49 000 kr") && plain.includes("1 till 22 öre per ärende") &&
+          [...page.matchAll(/"minPrice"/g)].length === [...page.matchAll(/"name": "Första prototyp av en AI-agent för kundtjänst"/g)].length;
+      });
   })()],
   ["AI licence prices, sums and savings agree on the page and wherever they are repeated", (() => {
     const clean = (text) => text.replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/\s+/g, " ");

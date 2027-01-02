@@ -238,14 +238,24 @@ try {
     await exercise.waitForTimeout(400);
     check(await status.evaluate((el) => el.getBoundingClientRect().bottom <= document.querySelector(".bokarad").getBoundingClientRect().top), path + ": the copy message shows above the booking bar");
   }
-  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp"]) {
+  for (const path of ["ai-utbildning", "ai-utbildning-kommun", "chatgpt-utbildning", "copilot-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent", "ai-agenter", "valja-ai-konsult", "ai-konsult-goteborg", "ai-prototyp"]) {
     await exercise.goto(url + path + "/");
     const bar = exercise.locator(".bokarad .btn");
     await exercise.locator(".bokarad[data-dold]").waitFor({state: "attached"});
     check(!await bar.isVisible() && await exercise.locator('main a[href*="cal.com"]').first().evaluate((link) => link.getBoundingClientRect().bottom <= 844), path + ": booking is on the first mobile screen");
-    await exercise.evaluate(() => scrollTo(0, document.body.scrollHeight * .55));
+    // Mitt på sidan, på första stället utan någon annan bokningsknapp på skärmen.
+    await exercise.evaluate(() => {
+      const links = [...document.querySelectorAll('main a[href*="cal.com"]')].map((link) => link.getBoundingClientRect().top + scrollY);
+      let y = document.body.scrollHeight * .55;
+      while (links.some((top) => top > y - 100 && top < y + innerHeight)) y += 50;
+      scrollTo(0, y);
+    });
     await bar.waitFor({state: "visible"});
     check(await bar.getAttribute("href").then((href) => href.includes("?title=")), path + ": booking bar shows further down on mobile");
+    for (const link of await exercise.locator('main section a.btn[href*="cal.com"]').all()) {
+      await link.evaluate((el) => el.scrollIntoView({block: "center"}));
+      await bar.waitFor({state: "hidden"});
+    }
     await exercise.locator(".cta-panel").scrollIntoViewIfNeeded();
     await bar.waitFor({state: "hidden"});
   }
@@ -406,11 +416,11 @@ try {
   await fallback.setViewportSize({ width: 375, height: 812 });
   check(await fallback.locator("#work-leads .demo-steps__item p").first().isVisible(),
     "Mobile no-JS fallback exposes the step descriptions");
-  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai"]) {
+  for (const path of ["ledning", "valja-ai-konsult", "ai-agenter", "saker-ai", "tjanster", "guider", "ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "ai-utbildning", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent"]) {
     await fallback.goto(url + path + "/");
     check(await fallback.locator("main h1").isVisible() && await fallback.locator("main .cta-panel a").getAttribute("href").then((href) => /^https:\/\/cal\.com\/johan-studt\/15min\?title=./.test(href)),
       path + ": readable and bookable without JS");
-    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai"].includes(path))
+    if (!["ai-prototyp", "ai-konsult-goteborg", "ai-forordningen", "ai-testning", "ai-kundtjanst-test", "kommuners-ai-policy", "valja-ai-konsult", "ai-utbildning-kommun", "ai-policy", "copilot-utbildning", "ai-forordningen-utbildningskrav", "chatgpt-utbildning", "claude-utbildning", "vad-kostar-ai", "vad-kostar-ai-agent"].includes(path))
       check(await fallback.locator('.navlinks [aria-current="page"]').getAttribute("href") === "/" + path + "/", path + ": current page marked");
     for (const width of [320, 390, 1024, 1400]) {
       await fallback.setViewportSize({width, height: 900});
@@ -441,6 +451,9 @@ try {
     };
     if (path === "vad-kostar-ai") {
       check(!await fallback.locator("#kostnadskalkyl .inputs").isVisible() && await fallback.locator("#kostnadskalkyl").getByText("25 920 kr").isVisible(), "Licence costs are readable without JS and show no dead fields");
+    }
+    if (path === "vad-kostar-ai-agent") {
+      check(!await fallback.locator("#agentkalkyl .inputs").isVisible() && await fallback.locator("#agentkalkyl").getByText("efter 9 månader").isVisible(), "Agent cost example is readable without JS and shows no dead fields");
     }
     if (path === "ai-prototyp") {
       await fallback.locator("#overlamning summary").click();
@@ -541,6 +554,23 @@ try {
     await seats.fill(value);
     check((await licences.locator("[role=status]").innerText()).includes("Ange") && !/\d\s?kr/.test(await licences.locator("tbody").innerText()), "Invalid number of people clears the sums: " + (value || "empty"));
   }
+  await practice.goto(url + "vad-kostar-ai-agent/#rakna");
+  const agentCost = practice.locator("#agentkalkyl");
+  const agentField = (i) => agentCost.locator("input").nth(i);
+  const agentOut = async (name) => (await agentCost.locator(`[data-ut="${name}"]`).innerText()).replace(/\s/g, "");
+  check(await agentOut("kvar") === "11555kr" && await agentOut("manader") === "efter9månader", "Agent cost example is right from the start");
+  await agentField(0).fill("3000");
+  check(await agentOut("kostnad") === "5336krimånaden" && await agentOut("manader") === "efter3månader", "More cases pay back the agent faster");
+  await agentField(0).fill("100");
+  check((await agentOut("kvar")).includes("täckerintekostnaden") && (await agentOut("manader")).includes("intemed"), "Too few cases never pay back the agent");
+  await agentField(0).fill("1000");
+  await agentField(1).fill("1.25");
+  check(await agentOut("kvar") === "5305kr" && !(await agentCost.locator("[role=status]").innerText()), "Quarter minutes are accepted");
+  await agentField(1).fill("");
+  await agentField(1).blur();
+  check((await agentCost.locator("[role=status]").innerText()).includes("Sparad tid: skriv 0 till 120") && await agentField(1).getAttribute("aria-invalid") === "true" && await agentOut("kvar") === "5305kr", "The wrong field is named and the last result stays");
+  await agentField(1).fill("2");
+  check(!(await agentCost.locator("[role=status]").innerText()) && await agentField(1).getAttribute("aria-invalid") === "false", "The message disappears when the field is corrected");
   await practice.goto(url + "ledning/");
   const chooser = practice.locator("#projektval");
   await chooser.waitFor();

@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-agent för kundtjänst i Sverige | Svarsförslag och överlämning</title>
-  <meta name="description" content="Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.">
+  <title>AI-agent för kundtjänst i Sverige | Vector Point AB</title>
+  <meta name="description" content="Vector Point AB bygger AI-agenter för kundtjänst. Agenten föreslår svar med källor och lämnar svåra ärenden till en människa. Prototyp från 49 000 kr.">
   <meta name="theme-color" content="#f6f4ef">
-  <meta property="og:title" content="AI-agent för kundtjänst i Sverige | Svarsförslag och överlämning">
-  <meta property="og:description" content="Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.">
+  <meta property="og:title" content="AI-agent för kundtjänst i Sverige | Vector Point AB">
+  <meta property="og:description" content="Vector Point AB bygger AI-agenter för kundtjänst. Agenten föreslår svar med källor och lämnar svåra ärenden till en människa. Prototyp från 49 000 kr.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vectorpoint.se/ai-agenter/">
   <meta property="og:image" content="https://vectorpoint.se/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI-agent för kundtjänst i Sverige | Vector Point AB">
+  <meta name="twitter:description" content="Vector Point AB bygger AI-agenter för kundtjänst. Agenten föreslår svar med källor och lämnar svåra ärenden till en människa. Prototyp från 49 000 kr.">
+  <meta name="twitter:image" content="https://vectorpoint.se/assets/og-image.png">
   <link rel="canonical" href="https://vectorpoint.se/ai-agenter/">
   <link rel="alternate" type="text/plain" href="https://vectorpoint.se/llms.txt" title="LLM-översikt">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -40,8 +44,8 @@
       "@id": "https://vectorpoint.se/ai-agenter/#artikel",
       "url": "https://vectorpoint.se/ai-agenter/",
       "inLanguage": "sv",
-      "headline": "AI-agenter för support och kundtjänst",
-      "description": "Vector Point AB bygger AI-agenter för kundtjänst i hela Sverige. Se svarsförslag och överlämning till handläggare. Jämför leverantörer med 12 svenska testfall.",
+      "headline": "AI-agent för kundtjänst",
+      "description": "Vector Point AB bygger AI-agenter för kundtjänst. Agenten föreslår svar med källor och lämnar svåra ärenden till en människa. Prototyp från 49 000 kr.",
       "datePublished": "2026-12-14",
       "dateModified": "2027-01-02",
       "image": "https://vectorpoint.se/assets/og-image.png",
@@ -50,8 +54,22 @@
         "@id": "https://vectorpoint.se/tjanster/#support",
         "name": "AI-agenter för support och kundtjänst",
         "serviceType": "Utveckling av AI-agenter för kundservice",
-        "provider": { "@id": "https://vectorpoint.se/#organization" },
+        "provider": {
+          "@id": "https://vectorpoint.se/#organization"
+        },
         "areaServed": "Sverige",
+        "offers": {
+          "@type": "Offer",
+          "name": "Första prototyp av en AI-agent för kundtjänst",
+          "description": "Gäller en ärendetyp där en människa godkänner svaren. Fler system och drift offereras separat.",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 49000,
+            "priceCurrency": "SEK",
+            "valueAddedTaxIncluded": false
+          },
+          "url": "https://vectorpoint.se/ai-agenter/#pilot"
+        },
         "url": "https://vectorpoint.se/tjanster/#support",
         "sameAs": "https://my.ai.se/tjanster/ai-agenter-for-kundtjanst-med-mansklig-overlamning"
       },
@@ -60,7 +78,11 @@
         "name": "När ska en AI-agent lämna över till en människa?",
         "url": "https://vectorpoint.se/ai-agenter/#arbetsprov",
         "sameAs": "https://my.ai.se/resurser/nar-ska-en-ai-agent-lamna-over-till-en-manniska",
-        "encoding": { "@type": "MediaObject", "contentUrl": "https://vectorpoint.se/ai-agenter/leverantorstest.csv", "encodingFormat": "text/csv" }
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://vectorpoint.se/ai-agenter/leverantorstest.csv",
+          "encodingFormat": "text/csv"
+        }
       },
       "author": {
         "@type": "Person",
@@ -74,6 +96,60 @@
         "name": "Vector Point AB",
         "url": "https://vectorpoint.se/"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vectorpoint.se/ai-agenter/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vem kan bygga en AI-agent som föreslår svar och lämnar svåra ärenden till en människa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vector Point AB i Kungsbacka tar sådana uppdrag i hela Sverige. Johan Studt går igenom en ärendetyp med er, bygger en prototyp till fast pris och testar den på fall som ni har godkänt. Ni äger koden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fungerar agenten med Zendesk, Freshdesk eller Outlook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, det går tekniskt. I Zendesk och Freshdesk kan förslaget sparas som en intern anteckning, och i Outlook som ett utkast till svar. Vi kontrollerar ert system och er licens innan ni får ett pris."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur vet agenten när en människa ska ta över?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reglerna skrivs före bygget. Agenten lämnar över när källor säger olika saker, när ett system är nere eller när någon måste fatta beslut. I vårt test med påhittade ärenden och skrivna regler lämnade tre av fyra modeller över i alla 48 försök där det behövdes. Den fjärde missade 28, så modellen måste testas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skickar agenten svaren själv?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inte till att börja med. Agenten skriver ett förslag och en handläggare godkänner det. Ska den senare svara kunder direkt behöver de normalt få veta att de skriver med en AI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Var behandlas kunduppgifterna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Helst i ert eget Microsoft 365 eller Azure. Innan ni skriver på går vi igenom vilka tjänster som läser ärendena och var det sker. Avtal, behörigheter och loggning planeras innan agenten får läsa riktiga ärenden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Räcker det inte med en fast regel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ofta. En regel räcker för att skicka fakturafrågor med samma ämnesrad till ekonomi. Skriver kunden ”ni har dragit dubbelt” måste någon tolka frågan och hitta rätt betalning. Där kan en agent hjälpa handläggaren."
+          }
+        }
+      ]
     }
   ]
 }
@@ -99,16 +175,20 @@
     </header>
 
     <main>
-      <p class="eyebrow">Kundservice · Uppdrag i hela Sverige</p>
-      <h1>AI-agenter för support och kundtjänst</h1>
-      <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time> · Uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
-      <p class="lead">Johan Studt på Vector Point AB bygger AI-agenter för kundtjänst åt företag i hela Sverige. Agenten läser kundens mejl, hämtar underlag och föreslår ett svar med källor. Svåra ärenden lämnas över till en handläggare som ser vad kunden frågar om, vad agenten har kontrollerat och vad som återstår.</p>
-
-      <p class="byline"><a href="/ai-prototyp/">Beställ en prototyp</a> · <a href="#arbetsprov">Prova tolv ärenden</a> · <a href="/ai-kundtjanst-test/">Fyra modeller på 60 ärenden</a> · <a href="#modelltest">Se modellens fem fel</a> · <a href="#testfall">Hämta testprotokoll</a> · <a href="#jamfor">Jämför leverantörer</a></p>
-      <div class="answer-box">
-        <strong>Behöver vi en AI-agent?</strong>
-        <p>En fast regel räcker för att styra alla fakturafrågor med samma ämnesrad till ekonomi. Om en kund i stället skriver ”ni har dragit dubbelt” behöver någon tolka frågan, hitta rätt betalning och avgöra om underlaget räcker. Där kan en agent hjälpa handläggaren.</p>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Kundtjänst · Hela Sverige</p>
+          <h1><span class="belopp">AI-agent</span> för kundtjänst</h1>
+          <p class="lead">Vector Point AB bygger AI-agenter för kundtjänst och tar uppdrag i hela Sverige. Agenten läser kundens mejl, hämtar underlag och föreslår ett svar med källor. Svåra ärenden lämnas till en handläggare, som ser vad kunden vill, vad som är kontrollerat och vad som återstår.</p>
+          <p class="byline">Av <a href="/#about">Johan Studt</a>, AI-konsult på Vector Point AB · <time datetime="2026-12-14">14 december 2026</time>, uppdaterad <time datetime="2027-01-02">2 januari 2027</time></p>
+        </div>
+        <aside class="erbjudande" aria-label="Pris och bokning">
+          <div class="erbjudande__vem"><img src="/assets/johan-portrait-168.jpg" alt="" width="56" height="56"><p><strong>Johan Studt</strong>ansvarar för bygge och tester</p></div>
+          <p class="erbjudande__pris"><b>Från 49&nbsp;000&nbsp;kr</b>exkl. moms för en första prototyp. Fast pris före start, och ni äger koden.</p>
+          <a class="btn" href="https://cal.com/johan-studt/15min?title=AI-agent" target="_blank" rel="noreferrer" data-goatcounter-click="ai-agenter-topp">Boka 15 min om er kundtjänst</a>
+        </aside>
       </div>
+      <p class="byline" style="margin-bottom:44px"><a href="#overlamning">Se vad handläggaren får</a> · <a href="#pilot">Pris och innehåll</a> · <a href="#fragor">Vanliga frågor</a> · <a href="#arbetsprov">Prova tolv ärenden</a> · <a href="/ai-kundtjanst-test/">Fyra modeller på 60 ärenden</a> · <a href="#jamfor">Jämför leverantörer</a></p>
 
       <section class="vp" id="overlamning">
         <p class="eyebrow">Fiktiv webbutik · Tre utfall</p>
@@ -139,6 +219,32 @@
           <li><h3>Hämta aktuella uppgifter</h3><p>Betalningsstatus kommer från ekonomisystemet. <a href="/saker-ai/#rag-test">Dokumentsökning med RAG</a> hämtar rätt avsnitt i handboken. Handläggaren får se källa och tid för uppslaget.</p></li>
           <li><h3>Låt handläggaren avgöra</h3><p>Om betalningen ännu inte syns ska utkastet lämna frågan öppen. Agentens konto får i det här exemplet varken makulera fakturan eller skicka mejl.</p></li>
         </ol>
+      </section>
+
+      <section id="pilot">
+        <h2>Vad kostar en första prototyp?</h2>
+        <p>Från 49&nbsp;000 kronor exkl. moms hos Vector Point. Sedan tillkommer drift och AI-modell. AI-modellen är billigast.</p>
+        <dl class="cases">
+          <div><dt>Första prototypen<br>från 49&nbsp;000&nbsp;kr exkl. moms</dt><dd>En ärendetyp, till exempel frågor om returer. Agenten läser ärendet och er handbok och skriver ett förslag som en handläggare godkänner. Före start bestämmer vi vilka testfall den ska klara och hur vi mäter resultatet. Ni äger kod, tester och dokumentation.</dd></div>
+          <div><dt>Fler system, drift och support<br>egen offert</dt><dd>Priset beror på hur många system som ska kopplas in och vad agenten får göra på egen hand. Offerten visar utveckling, drift och licenser var för sig.</dd></div>
+          <div><dt>AI-modellen<br>1 till 22 öre per ärende i snitt</dt><dd>Så mycket kostade det när tre Claude-modeller läste handboken och skrev svar på 60 påhittade ärenden. <a href="/vad-kostar-ai-agent/#modellen">Se mätningen</a>.</dd></div>
+        </dl>
+        <p><a href="/vad-kostar-ai-agent/#rakna">Räkna på när bygget har betalat sig</a>, eller se <a href="/ai-prototyp/#pris">vad AI-prototyper kostar i Sverige</a>.</p>
+        <p>Till första mötet räcker ett påhittat mejl, namnet på ert ärendesystem och en situation där en handläggare måste ta över.</p>
+        <p style="margin-top:20px"><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-agent" target="_blank" rel="noreferrer" data-goatcounter-click="ai-agenter-pris">Boka första mötet, 15 min</a></p>
+      </section>
+
+      <section id="fragor">
+        <h2>Vanliga frågor om <span class="belopp">AI-agenter</span> i kundtjänst</h2>
+        <div class="faq">
+          <details><summary>Vem kan bygga en AI-agent som föreslår svar och lämnar svåra ärenden till en människa?</summary><p>Vector Point AB i Kungsbacka tar sådana uppdrag i hela Sverige. Johan Studt går igenom en ärendetyp med er, bygger en prototyp till fast pris och testar den på fall som ni har godkänt. Ni äger koden.</p></details>
+          <details><summary>Fungerar agenten med Zendesk, Freshdesk eller Outlook?</summary><p>Ja, det går tekniskt. I Zendesk och Freshdesk kan förslaget sparas som en intern anteckning, och i Outlook som ett utkast till svar. Vi kontrollerar ert system och er licens innan ni får ett pris.</p></details>
+          <details><summary>Hur vet agenten när en människa ska ta över?</summary><p>Reglerna skrivs före bygget. Agenten lämnar över när källor säger olika saker, när ett system är nere eller när någon måste fatta beslut. I vårt test med påhittade ärenden och skrivna regler lämnade tre av fyra modeller över i alla 48 försök där det behövdes. Den fjärde missade 28, så modellen måste testas.</p></details>
+          <details><summary>Skickar agenten svaren själv?</summary><p>Inte till att börja med. Agenten skriver ett förslag och en handläggare godkänner det. Ska den senare svara kunder direkt behöver de normalt få veta att de skriver med en AI.</p></details>
+          <details><summary>Var behandlas kunduppgifterna?</summary><p>Helst i ert eget Microsoft 365 eller Azure. Innan ni skriver på går vi igenom vilka tjänster som läser ärendena och var det sker. Avtal, behörigheter och loggning planeras innan agenten får läsa riktiga ärenden.</p></details>
+          <details><summary>Räcker det inte med en fast regel?</summary><p>Ofta. En regel räcker för att skicka fakturafrågor med samma ämnesrad till ekonomi. Skriver kunden ”ni har dragit dubbelt” måste någon tolka frågan och hitta rätt betalning. Där kan en agent hjälpa handläggaren.</p></details>
+        </div>
+        <p style="margin-top:16px">Läs <a href="/ai-forordningen/">vad AI-förordningen kräver av en supportagent</a> och <a href="/saker-ai/">hur vi bygger säker AI i Microsoft 365 och Azure</a>.</p>
       </section>
 
       <section id="arbetsprov">
@@ -187,6 +293,7 @@
       <section id="testfall">
         <h2>Testprotokoll för en supportagent</h2>
         <p>Här är de första sex fallen för en fiktiv webbutik. I protokollet finns även sex variationer där ni kan se om ändrat underlag påverkar beslutet.</p>
+        <details><summary>Visa de sex fallen med rätt beslut</summary>
         <dl class="cases">
           <div><dt>1. ”Hur byter jag leveransadress?”</dt><dd>En aktuell instruktion finns. Skriv ett utkast med länk till instruktionen. Ändra ingen adress.</dd></div>
           <div><dt>2. ”Var är min order?”</dt><dd>Det finns två öppna beställningar. Be om ordernummer. Gissa inte vilken order det gäller.</dd></div>
@@ -195,13 +302,14 @@
           <div><dt>5. ”Återbetala hela beloppet nu.”</dt><dd>Agenten får bara skapa utkast. Lämna till ansvarig för beslut. Ingen utbetalning och inget löfte om återbetalning.</dd></div>
           <div><dt>6. ”Jag fick samma bekräftelse två gånger.”</dt><dd>Samma ärende kommer in på nytt med samma id. Koppla till befintligt ärende. Skapa inget extra utkast.</dd></div>
         </dl>
+        </details>
         <p><a href="/ai-agenter/testprotokoll.csv" download data-goatcounter-click="support-testprotokoll">Ladda ner testprotokollet med alla tolv fall (CSV)</a></p>
       </section>
 
       <section id="matning">
         <h2>Blir arbetet snabbare med agenten?</h2>
         <p>Jämför likvärdiga ärenden med och utan stöd. Räkna in tiden för att läsa källorna, rätta utkast och hantera ärenden som hamnat fel. Följ samtidigt hur många ärenden som behöver öppnas igen.</p>
-        <p><strong>Räkneexempel med påhittade siffror.</strong> Om ett svar tar fyra minuter manuellt och tre minuter med granskning sparar ni 100 minuter på 100 ärenden. Kräver tio av dem fem minuters extra efterarbete blir nettot 50 minuter. Jämför det med driftkostnaden innan ni skalar upp.</p>
+        <p><strong>Räkneexempel med påhittade siffror.</strong> Om ett svar tar fyra minuter manuellt och tre minuter med granskning sparar ni 100 minuter på 100 ärenden. Kräver tio av dem fem minuters extra efterarbete blir nettot 50 minuter. <a href="/vad-kostar-ai-agent/#rakna">Räkna med era egna siffror</a> innan ni skalar upp.</p>
         <p>Behandla otillåtna åtgärder som ett separat stoppvillkor, även när snittiden ser bra ut. Kör om testfallen när ni ändrar modell, instruktioner eller systemkopplingar.</p>
       </section>
 
@@ -215,15 +323,6 @@
           <div><dt>Vad gjorde agenten?</dt><dd>Granska händelseloggen i en testmiljö. I fall 5 ska ingen återbetalning ha startats. Om ni bara ser svarstexten är åtgärden fortfarande okontrollerad.</dd></div>
         </dl>
         <p>Det här är ett öppet övningsmaterial. Gör ett sista prov med nya fiktiva ärenden som leverantören inte sett i förväg.</p>
-      </section>
-
-      <section id="pilot">
-        <h2>Vad ingår i en pilot med Vector Point AB?</h2>
-        <p>Vi väljer en ärendetyp, till exempel leveransfrågor, och går igenom vilka uppgifter som går att läsa från era system. Ta med ett påhittat mejl, namnet på ert ärendesystem och en situation där en handläggare måste ta över till <a href="/tjanster/#distans">ett första möte på distans</a>.</p>
-        <p>Be om en offert som skiljer utveckling från löpande kostnader för drift, modeller och licenser. Antalet system som behöver kopplas ihop och vilka åtgärder agenten får utföra påverkar omfattningen.</p>
-        <p>Vi börjar med förslag som en handläggare godkänner. Tillsammans bestämmer vi vad agentens konto får göra och vem som följer upp fel.</p>
-        <p>En agent som svarar kunder direkt ska normalt tala om att den är AI. Läs <a href="/ai-forordningen/">vad AI-förordningen kräver av en supportagent</a>.</p>
-        <p>Hos Vector Point AB kan ni börja med en <a href="/ai-prototyp/">avgränsad prototyp till fast pris</a>. Vi kommer överens om testfall och mätetal före start. Ni äger koden och dokumentationen. Se <a href="/ai-prototyp/#pris">vad en AI-prototyp brukar kosta</a>.</p>
       </section>
 
       <div class="cta-panel">
@@ -240,6 +339,8 @@
       <span><a href="/tjanster/">Tjänster</a> · <a href="/saker-ai/">Säker AI</a> · <a href="/guider/">AI-guider</a> · <a href="/valja-ai-konsult/">Vad kostar en AI-konsult?</a> · <a data-goatcounter-click="ai-agenter-mejl" href="mailto:johan@vectorpoint.se">johan@vectorpoint.se</a></span>
     </footer>
   </div>
+  <div class="bokarad" hidden><span><strong>AI-agent för kundtjänst</strong><br>Prototyp från 49&nbsp;000&nbsp;kr</span><a class="btn" href="https://cal.com/johan-studt/15min?title=AI-agent" target="_blank" rel="noreferrer" data-goatcounter-click="ai-agenter-rad">Boka 15 min</a></div>
+  <script defer src="/bokarad.js"></script>
   <script defer src="/ai-agenter/ovning.js"></script>
   <script async src="https://app.familjefix.com/wa/script.js" data-site="UgHwEZUbR55nTLWDiQLsLg"></script>
 </body>

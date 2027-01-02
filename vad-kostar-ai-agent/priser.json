@@ -1,0 +1,11 @@
+{
+  "kontrollerat": "2027-01-02",
+  "priskalla": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "sek_per_usd": 10.5997,
+  "kurs": "Riksbanken, 30 december 2026",
+  "modeller": [
+    {"modell": "claude-haiku-5-5", "namn": "Claude Haiku 5.5", "indata": 0.10, "utdata": 0.50},
+    {"modell": "claude-sonnet-5-6", "namn": "Claude Sonnet 5.6", "indata": 2, "utdata": 10},
+    {"modell": "claude-opus-5-6", "namn": "Claude Opus 5.6", "indata": 4, "utdata": 20}
+  ]
+}
